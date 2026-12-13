@@ -459,7 +459,7 @@
        "slot": "",
        "weapons": [
         {
-         "name": "무기 1",
+         "name": "FG300-SG-1150",
          "ship": {
           "type": "physical",
           "damage": "30",
@@ -470,20 +470,29 @@
           "roundtrip": 0,
           "coop": 100
          },
-         "aa": null
+         "aa": {
+          "type": "physical",
+          "damage": "80",
+          "weapons": 1,
+          "attacks": "3",
+          "cooldown": "4",
+          "duration": "3",
+          "roundtrip": 0,
+          "coop": 100
+         }
         },
         {
          "name": "무기 2",
          "ship": null,
          "aa": {
           "type": "physical",
-          "damage": "15",
+          "damage": "45",
           "weapons": 1,
           "attacks": 1,
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "45"
+          "coop": "150"
          }
         }
        ]
@@ -492,7 +501,7 @@
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797177018166
+   "updatedAt": 1797177136337
   }
  ],
  "comparisons": [],
