@@ -97,7 +97,8 @@ const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'ko');
 $('f_kind').innerHTML=KINDS.map(k=>`<option>${k}</option>`).join('');$('fk').innerHTML='<option value="">전체</option>'+KINDS.map(k=>`<option>${k}</option>`).join('');
 /* 계산 */
 const shipOf=l=>S.ships.find(s=>s.id===l.sid);
-const bsum=l=>{const o={};['d','c','u','r'].forEach(k=>o[k]=N(l.own[k])+N(l.car[k]));return o};
+const AIR=['전투기','호위정'],isAir=k=>AIR.includes(k);
+const bsum=l=>{const o={},sh=shipOf(l),air=!!sh&&isAir(sh.kind);['d','c','u','r'].forEach(k=>o[k]=N(l.own[k])+(air?N(l.car[k]):0));return o};
 function sysOf(sh,l){const v=l&&l.variant&&(sh.variants||[]).find(x=>x.label===l.variant);return v&&v.systems?v.systems:sh.systems}
 const firstMod=(list,k)=>(list.find(s=>s.mod&&(s.slot||s.label)===k)||{}).label;
 function used(sh,l){const pick=l.pick||{},off=l.off||{},list=sysOf(sh,l)||[];return list.filter(s=>{if(!s.mod)return !off[s.label];const k=s.slot||s.label,p=pick[k];return(p===undefined?firstMod(list,k):p)===s.label})}
@@ -168,7 +169,7 @@ $('addKind').onchange=e=>{addSel.kind=e.target.value;addSel.sid='';renderAdd()};
 $('addShip').onchange=e=>{addSel.sid=e.target.value;addSel.variant='';renderAdd()};
 $('addVar').onchange=e=>{addSel.variant=e.target.value};
 function sysBuffHTML(sh,l,i){const us=used(sh,l);if(!us.length)return'';
- return `<div class="group" style="margin-top:10px"><h3>시스템별 추가 버프</h3><p class="note" style="margin:0 0 8px">위의 자체·모함 버프에 더해서 시스템(모듈)마다 따로 적용돼요. 필요한 시스템만 열어서 입력하세요.</p>`+us.map(sy=>{const v=(l.sysBuff||{})[sy.label]||{},any=['d','c','u','r'].some(k=>N(v[k]));
+ return `<div class="group" style="margin-top:10px"><h3>시스템별 추가 버프</h3><p class="note" style="margin:0 0 8px">위의 ${isAir(sh.kind)?'자체·모함 버프':'자체 버프'}에 더해서 시스템(모듈)마다 따로 적용돼요. 필요한 시스템만 열어서 입력하세요.</p>`+us.map(sy=>{const v=(l.sysBuff||{})[sy.label]||{},any=['d','c','u','r'].some(k=>N(v[k]));
   return `<details class="item" ${any?'open':''} style="margin:6px 0"><summary><b>${sy.mod?'모듈':'시스템'} ${esc(sy.label)}</b>${any?' <span class="badge">버프 있음</span>':''}</summary><div class="grid" style="margin-top:8px">`+[['d','대미지 증가 (%)'],['c','쿨타임 감소 (%)'],['u','지속시간 감소 (%)'],['r','왕복시간 감소 (%)']].map(([f,n])=>`<div><label>${n}</label><input type="number" step="any" data-sb="${i}" data-l="${esc(sy.label)}" data-k="${f}" value="${esc(v[f]??0)}"></div>`).join('')+'</div></details>'}).join('')+'</div>'}
 function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||[];const sbh=sysBuffHTML(sh,l,i);
  const vsel0=(sh.variants&&sh.variants.length)?`<select data-var="${i}" style="flex:0 0 96px">${[['',sh.vlabel||'A'],...sh.variants.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${(l.variant||'')===v?'selected':''}>${esc(n)}형</option>`).join('')}</select>`:'';
@@ -178,7 +179,7 @@ function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||
  const base=list.filter(s=>!s.mod).map(s=>`<label class="itemline" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-off="${i}" data-l="${esc(s.label)}" ${l.off[s.label]?'':'checked'}> ${esc(s.label)}</label>`).join('');
  const slots=[...new Set(list.filter(s=>s.mod).map(s=>s.slot||s.label))];
  const mods=slots.map(k=>{const ms=list.filter(s=>s.mod&&(s.slot||s.label)===k),c=l.pick[k]!==undefined?l.pick[k]:ms[0].label;return `<div><label>모듈 슬롯 ${esc(k)}</label><select data-pick="${i}" data-s="${esc(k)}">${ms.map(m=>`<option value="${esc(m.label)}" ${m.label===c?'selected':''}>${esc(m.label)}</option>`).join('')}<option value="" ${c===''?'selected':''}>사용 안 함</option></select></div>`}).join('');
- return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid">${g('own','함선 / 함재기 자체 버프')}${g('car','모함 버프')}</div>${sbh}</div>`}
+ return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid" ${isAir(sh.kind)?'':'style="grid-template-columns:1fr"'}>${g('own',isAir(sh.kind)?'함재기 자체 버프':'함선 자체 버프')}${isAir(sh.kind)?g('car','모함 버프'):''}</div>${sbh}</div>`}
 function renderLines(){renderAdd();$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
 $('target').onchange=e=>{target=e.target.value;draw()};
 $('axis').onchange=e=>{axis=e.target.value;draw();$('fixLabel').textContent=axis==='shield'?'고정 장갑 수치':'고정 실드치 (%)'};
