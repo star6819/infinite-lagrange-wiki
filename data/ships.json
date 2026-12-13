@@ -188,24 +188,40 @@
      "slot": "",
      "weapons": [
       {
-       "name": "무기 1",
+       "name": "'부유'",
        "ship": {
         "type": "energy",
-        "damage": 100,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 10,
-        "duration": 0,
+        "damage": "60",
+        "weapons": "2",
+        "attacks": "4",
+        "cooldown": "8",
+        "duration": "4",
         "roundtrip": 0,
         "coop": 100
        },
-       "aa": null
-      },
+       "aa": {
+        "type": "energy",
+        "damage": "80",
+        "weapons": "2",
+        "attacks": "4",
+        "cooldown": "8",
+        "duration": "4",
+        "roundtrip": 0,
+        "coop": 100
+       }
+      }
+     ]
+    },
+    {
+     "label": "A",
+     "mod": false,
+     "slot": "",
+     "weapons": [
       {
-       "name": "무기 2",
+       "name": "SG-1080",
        "ship": {
         "type": "energy",
-        "damage": 100,
+        "damage": "60",
         "weapons": 1,
         "attacks": 1,
         "cooldown": 10,
@@ -213,14 +229,23 @@
         "roundtrip": 0,
         "coop": 100
        },
-       "aa": null
+       "aa": {
+        "type": "energy",
+        "damage": "80",
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": "7",
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100
+       }
       }
      ]
     }
    ],
    "variants": [],
    "vlabel": "A 돌격형",
-   "updatedAt": 1797174915840
+   "updatedAt": 1797176106404
   }
  ],
  "comparisons": [],
