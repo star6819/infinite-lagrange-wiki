@@ -360,6 +360,121 @@
    ],
    "vlabel": "A 돌격",
    "updatedAt": 1797176621463
+  },
+  {
+   "id": "a65d2335-69da-47aa-9e39-db0ccc8ce8a6",
+   "name": "FG300",
+   "kind": "호위함",
+   "squad": "1",
+   "rating": "",
+   "desc": "",
+   "systems": [
+    {
+     "label": "M",
+     "mod": false,
+     "slot": "",
+     "weapons": [
+      {
+       "name": "무기 1",
+       "ship": {
+        "type": "physical",
+        "damage": "30",
+        "weapons": 1,
+        "attacks": "3",
+        "cooldown": "4",
+        "duration": "3",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "label": "B",
+     "systems": [
+      {
+       "label": "M",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "무기 1",
+         "ship": {
+          "type": "physical",
+          "damage": "30",
+          "weapons": 1,
+          "attacks": "3",
+          "cooldown": "4",
+          "duration": "3",
+          "roundtrip": 0,
+          "coop": 100
+         },
+         "aa": null
+        },
+        {
+         "name": "무기 2",
+         "ship": null,
+         "aa": {
+          "type": "physical",
+          "damage": "15",
+          "weapons": "2",
+          "attacks": 1,
+          "cooldown": "3",
+          "duration": 0,
+          "roundtrip": 0,
+          "coop": "45"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "C",
+     "systems": [
+      {
+       "label": "M",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "무기 1",
+         "ship": {
+          "type": "physical",
+          "damage": "30",
+          "weapons": 1,
+          "attacks": "3",
+          "cooldown": "4",
+          "duration": "3",
+          "roundtrip": 0,
+          "coop": 100
+         },
+         "aa": null
+        },
+        {
+         "name": "무기 2",
+         "ship": null,
+         "aa": {
+          "type": "physical",
+          "damage": "15",
+          "weapons": 1,
+          "attacks": 1,
+          "cooldown": "3",
+          "duration": 0,
+          "roundtrip": 0,
+          "coop": "45"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vlabel": "A",
+   "updatedAt": 1797176681823
   }
  ],
  "comparisons": [],
