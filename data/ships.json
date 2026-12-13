@@ -482,7 +482,7 @@
          }
         },
         {
-         "name": "무기 2",
+         "name": "SG-330B",
          "ship": null,
          "aa": {
           "type": "physical",
@@ -501,7 +501,7 @@
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797177136337
+   "updatedAt": 1797177282505
   }
  ],
  "comparisons": [],
