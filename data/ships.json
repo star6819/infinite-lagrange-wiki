@@ -2,38 +2,6 @@
  "version": 2,
  "ships": [
   {
-   "id": "53a2002b-b15d-4414-ac68-3e4fc133df68",
-   "name": "비타스-B010-폭격기",
-   "kind": "전투기",
-   "squad": "2",
-   "rating": "",
-   "desc": "",
-   "updatedAt": 1797171790933,
-   "systems": [
-    {
-     "label": "M",
-     "mod": false,
-     "slot": "",
-     "weapons": [
-      {
-       "name": "CIM-778D",
-       "ship": {
-        "type": "energy",
-        "damage": "650",
-        "weapons": "2",
-        "attacks": "1",
-        "cooldown": "6",
-        "duration": "10",
-        "roundtrip": "18",
-        "coop": "100"
-       },
-       "aa": null
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "e72f5555-39f2-4104-ba67-305d6e944c6e",
    "name": "콘스탄티누스 대제급-종합 전투순양함",
    "kind": "전투순양함",
@@ -150,8 +118,48 @@
     }
    ],
    "updatedAt": 1797172300945
+  },
+  {
+   "id": "5ecf3527-44b6-4463-a0b1-2720d43a0a01",
+   "name": "제노스팅어급-전술 호위함",
+   "kind": "호위함",
+   "squad": "1",
+   "rating": "",
+   "desc": "",
+   "systems": [
+    {
+     "label": "M",
+     "mod": false,
+     "slot": "",
+     "weapons": [
+      {
+       "name": "\"스팅어\"",
+       "ship": {
+        "type": "energy",
+        "damage": "350",
+        "weapons": "4",
+        "attacks": 1,
+        "cooldown": "12",
+        "duration": "3",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      }
+     ]
+    }
+   ],
+   "variants": [],
+   "vlabel": "A 특수형",
+   "updatedAt": 1797174803440
   }
  ],
  "comparisons": [],
- "deleted": []
+ "deleted": [
+  {
+   "c": "ships",
+   "id": "53a2002b-b15d-4414-ac68-3e4fc133df68",
+   "t": 1797174465157
+  }
+ ]
 }
