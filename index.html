@@ -18,13 +18,13 @@ input:focus,select:focus{outline:2px solid #69b7ff88;border-color:var(--blue)}.g
 .item{padding:11px;border:1px solid var(--line);border-radius:11px;background:#0d1929;margin:8px 0}.itemline{display:flex;align-items:center;gap:8px}.itemline input[type=checkbox]{width:20px;height:20px;flex:0 0 20px}.itemline .name{flex:1}.badge{font-size:11px;background:#263b55;padding:3px 7px;border-radius:20px;color:#d2e5f6}
 .note{font-size:12px;line-height:1.6;color:var(--muted)}.metricrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.danger{background:#482a32;border-color:#8b4655}.secondary{background:#202e43}.result{background:linear-gradient(130deg,#17354d,#164235);border:1px solid #34765f}
 @media(max-width:560px){main{padding:13px 9px 38px}.panel{padding:12px}.grid3,.metricrow{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-wrap{height:290px}.tab{flex:1;padding:10px 7px;font-size:14px}}
-textarea{width:100%;min-height:92px;border:1px solid #435570;border-radius:10px;background:#0c1728;color:var(--txt);font:inherit;font-size:15px;padding:9px;resize:vertical}.wide{grid-column:1/-1}.click{cursor:pointer}details>summary{cursor:pointer}</style></head>
+textarea{width:100%;min-height:92px;border:1px solid #435570;border-radius:10px;background:#0c1728;color:var(--txt);font:inherit;font-size:15px;padding:9px;resize:vertical}.wide{grid-column:1/-1}.click{cursor:pointer}details>summary{cursor:pointer}.tblwrap{overflow-x:auto;margin:6px 0 12px}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap;vertical-align:top}.tbl th{color:var(--muted);font-weight:600}.tbl th:first-child,.tbl td:first-child{text-align:left}.chg{color:var(--gold);font-weight:700}.chg small{color:var(--muted);font-weight:400}.txt{white-space:pre-wrap;word-break:break-word;color:var(--txt)}.libhd{margin:16px 0 6px;color:var(--blue)}</style></head>
 <body><main>
 <h1>함선 DPM 위키 · 그래프</h1>
-<div class="tabs"><button class="tab active" data-tab="wiki">① 함선 위키</button><button class="tab" data-tab="graph">② DPM 그래프</button><button class="tab" data-tab="saved">③ 저장·관리</button></div>
+<div class="tabs"><button class="tab active" data-tab="wiki">① 정보 수정</button><button class="tab" data-tab="lib">② 위키</button><button class="tab" data-tab="graph">③ DPM 그래프</button><button class="tab" data-tab="saved">④ 저장·관리</button></div>
 
 <section id="wiki" class="view">
-<div class="panel"><h2>함선 목록</h2>
+<div class="panel"><h2>함선 목록 · 정보 수정</h2>
 <div class="grid"><div><label>이름 검색</label><input id="q"></div><div><label>분류</label><select id="fk"></select></div></div>
 <div id="shipList"></div><div class="actions"><button class="primary" id="newShip">+ 새 함선</button></div></div>
 <div class="panel hidden" id="editor"><h2 id="edTitle"></h2>
@@ -38,10 +38,20 @@ textarea{width:100%;min-height:92px;border:1px solid #435570;border-radius:10px;
 <div class="actions"><button class="primary" id="saveShip">저장</button><button id="toGraph">그래프에 추가</button><button class="danger" id="delShip">삭제</button><button id="closeEd">닫기</button></div><p class="note" id="msg"></p></div>
 </section>
 
+<section id="lib" class="view hidden">
+<div class="panel" id="libListBox"><h2>함선 위키</h2><p class="note">스탯, 평가, 설명을 보기만 하는 화면이에요. 수정은 ① 정보 수정에서 해요.</p>
+<div class="grid"><div><label>이름 검색</label><input id="libQ"></div><div><label>분류</label><select id="libK"></select></div></div>
+<div id="libList"></div></div>
+<div class="panel hidden" id="libView"></div>
+</section>
+
 <section id="graph" class="view hidden">
 <div class="panel"><h2 id="gTitle">DPM 그래프</h2>
-<div class="grid"><div><label>공격 대상</label><select id="target"><option value="ship">대함 DPM</option><option value="aa">대공 DPM</option></select></div><div><label>가로축</label><select id="axis"><option value="shield">실드치 (0~100%)</option><option value="armor">장갑 수치 (0~1000)</option></select></div><div><label id="fixLabel">고정 장갑 수치</label><input id="fixV" type="number" min="0" step="any" value="0"></div><div style="align-self:end"><button class="primary" id="addLine" style="width:100%">+ 함선 추가</button></div></div>
+<div class="grid"><div><label>공격 대상</label><select id="target"><option value="ship">대함 DPM</option><option value="aa">대공 DPM</option></select></div><div><label>가로축</label><select id="axis"><option value="shield">실드치 (0~100%)</option><option value="armor">장갑 수치 (0~1000)</option></select></div><div><label id="fixLabel">고정 장갑 수치</label><input id="fixV" type="number" min="0" step="any" value="0"></div></div>
 <p class="note">에너지 대미지 무기는 실드치, 실탄 대미지 무기는 장갑을 적용해요. 가로축이 아닌 쪽은 고정값으로 계산합니다.</p></div>
+<div class="panel"><h3>그래프에 함선 추가</h3>
+<div class="grid3"><div><label>분류</label><select id="addKind"></select></div><div><label>함선 / 함재기</label><select id="addShip"></select></div><div id="addVarBox" class="hidden"><label>변형</label><select id="addVar"></select></div></div>
+<div class="actions"><button class="primary" id="addLine">+ 이 함선 그래프에 추가</button></div><p class="note" id="addMsg"></p></div>
 <div id="lineList"></div>
 <div class="panel"><div class="chart-wrap"><canvas id="chart"></canvas></div><div class="legend" id="legend"></div><div class="note" id="probe"></div>
 <div class="grid" style="margin-top:12px"><div><label>비교 세트 이름</label><input id="cmpName"></div><div style="align-self:end"><button class="primary" id="saveCmp" style="width:100%">비교 세트 저장</button></div></div><p class="note" id="cmpMsg"></p></div>
@@ -144,19 +154,32 @@ $('varBar').oninput=e=>{if(e.target.dataset.vname===undefined)return;const v=e.t
 $('toGraph').onclick=()=>{if(!saveShip())return;lines.push(newLine(draft.id));switchTab('graph')};
 /* 그래프 */
 const newLine=sid=>({sid,variant:'',own:{d:0,c:0,u:0,r:0},car:{d:0,c:0,u:0,r:0},off:{},pick:{}});
+const OTHER='기타';
+function shipOptions(sel,kind){const out=[];const groups=[...KINDS,OTHER];groups.forEach(k=>{if(kind&&kind!==k)return;const a=S.ships.filter(x=>(KINDS.includes(x.kind)?x.kind:OTHER)===k).sort(byName);if(a.length)out.push(`<optgroup label="${esc(k)}">${a.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`)});return out.join('')}
+const addSel={kind:'',sid:'',variant:''};
+function renderAdd(){const kinds=KINDS.filter(k=>S.ships.some(x=>x.kind===k));
+ $('addKind').innerHTML='<option value="">전체 분류</option>'+kinds.map(k=>`<option ${addSel.kind===k?'selected':''}>${k}</option>`).join('');
+ if(addSel.kind&&!kinds.includes(addSel.kind))addSel.kind='';
+ const pool=S.ships.filter(x=>!addSel.kind||x.kind===addSel.kind);if(!pool.some(x=>x.id===addSel.sid)){addSel.sid=(pool.slice().sort(byName)[0]||{}).id||'';addSel.variant=''}
+ $('addShip').innerHTML=shipOptions(addSel.sid,addSel.kind)||'<option value="">등록된 함선이 없어요</option>';
+ const sh=S.ships.find(x=>x.id===addSel.sid),vs=(sh&&sh.variants)||[];$('addVarBox').classList.toggle('hidden',!vs.length);
+ if(vs.length){if(addSel.variant&&!vs.some(v=>v.label===addSel.variant))addSel.variant='';$('addVar').innerHTML=[['',sh.vlabel||'A'],...vs.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${addSel.variant===v?'selected':''}>${esc(n)}형</option>`).join('')}}
+$('addKind').onchange=e=>{addSel.kind=e.target.value;addSel.sid='';renderAdd()};
+$('addShip').onchange=e=>{addSel.sid=e.target.value;addSel.variant='';renderAdd()};
+$('addVar').onchange=e=>{addSel.variant=e.target.value};
 function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||[];
  const vsel=(sh.variants&&sh.variants.length)?`<select data-var="${i}" style="flex:0 0 96px">${[['',sh.vlabel||'A'],...sh.variants.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${(l.variant||'')===v?'selected':''}>${esc(n)}형</option>`).join('')}</select>`:'';
- const opt=S.ships.slice().sort(byName).map(s=>`<option value="${esc(s.id)}" ${s.id===l.sid?'selected':''}>${esc(s.name)} (${esc(s.kind)})</option>`).join('');
+ const opt=shipOptions(l.sid,'');
  const g=(k,t)=>`<div class="group"><h3>${t}</h3><div class="grid">`+[['d','대미지 증가 (%)'],['c','쿨타임 감소 (%)'],['u','지속시간 감소 (%)'],['r','왕복시간 감소 (%)']].map(([f,n])=>`<div><label>${n}</label><input type="number" step="any" data-li="${i}" data-g="${k}" data-k="${f}" value="${esc(l[k][f])}"></div>`).join('')+'</div></div>';
  const base=list.filter(s=>!s.mod).map(s=>`<label class="itemline" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-off="${i}" data-l="${esc(s.label)}" ${l.off[s.label]?'':'checked'}> ${esc(s.label)}</label>`).join('');
  const slots=[...new Set(list.filter(s=>s.mod).map(s=>s.slot||s.label))];
  const mods=slots.map(k=>{const ms=list.filter(s=>s.mod&&(s.slot||s.label)===k),c=l.pick[k]!==undefined?l.pick[k]:ms[0].label;return `<div><label>모듈 슬롯 ${esc(k)}</label><select data-pick="${i}" data-s="${esc(k)}">${ms.map(m=>`<option value="${esc(m.label)}" ${m.label===c?'selected':''}>${esc(m.label)}</option>`).join('')}<option value="" ${c===''?'selected':''}>사용 안 함</option></select></div>`}).join('');
  return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid">${g('own','함선 / 함재기 자체 버프')}${g('car','모함 버프')}</div></div>`}
-function renderLines(){$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
+function renderLines(){renderAdd();$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
 $('target').onchange=e=>{target=e.target.value;draw()};
 $('axis').onchange=e=>{axis=e.target.value;draw();$('fixLabel').textContent=axis==='shield'?'고정 장갑 수치':'고정 실드치 (%)'};
 $('fixV').oninput=e=>{fixV=N(e.target.value);draw()};
-$('addLine').onclick=()=>{const s=S.ships.slice().sort(byName)[0];if(!s){$('probe').textContent='위키에 함선을 먼저 등록해 주세요.';return}lines.push(newLine(s.id));renderLines()};
+$('addLine').onclick=()=>{if(!addSel.sid){$('addMsg').textContent='위키에 함선을 먼저 등록해 주세요.';return}$('addMsg').textContent='';const l=newLine(addSel.sid);l.variant=addSel.variant||'';lines.push(l);renderLines()};
 $('lineList').oninput=e=>{const d=e.target.dataset;if(d.li!==undefined){lines[+d.li][d.g][d.k]=e.target.value;draw()}};
 $('lineList').onchange=e=>{const d=e.target.dataset,t=e.target;
  if(d.sel!==undefined){const l=lines[+d.sel];l.sid=t.value;l.variant='';l.off={};l.pick={};renderLines()}
@@ -187,7 +210,41 @@ $('saveCmp').onclick=()=>{const n=$('cmpName').value.trim();if(!n){toast('cmpMsg
  put('comparisons',{id:uid(),name:n,axis,target,fixV,lines:JSON.parse(JSON.stringify(lines))});toast('cmpMsg','저장했어요. 저장·관리 탭에서 볼 수 있어요.')};
 function renderSaved(){$('cmpList').innerHTML=S.comparisons.length?S.comparisons.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(c=>`<div class="item"><b>${esc(c.name)}</b><br><small>${esc(c.lines.map(l=>(S.ships.find(s=>s.id===l.sid)||{name:'(삭제된 함선)'}).name).join(' · '))}</small><div class="row" style="margin-top:6px"><button data-load="${esc(c.id)}">불러오기</button><button class="danger" data-del="${esc(c.id)}">삭제</button></div></div>`).join(''):'<p>저장된 비교 세트가 없어요.</p>'}
 $('cmpList').onclick=e=>{const d=e.target.dataset;if(d.load){const c=S.comparisons.find(x=>x.id===d.load);if(c){axis=c.axis||'shield';target=c.target||'ship';fixV=c.fixV||0;lines=JSON.parse(JSON.stringify(c.lines));switchTab('graph')}}if(d.del)arm(e.target,()=>{drop('comparisons',d.del);renderSaved()})};
-function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));if(id==='graph')renderLines();if(id==='saved')renderSaved();if(id==='wiki')renderShips()}
+let libSel=null;
+const TYPE={energy:'에너지',physical:'실탄'};
+function statCell(v,bv,diff){const t=fmt(v);return diff&&String(Number(v))!==String(Number(bv))?`<td class="chg">${t}<br><small>(기준 ${fmt(bv)})</small></td>`:`<td>${t}</td>`}
+function sysTable(sys,base){const rows=[],gone=[];
+ (sys.weapons||[]).forEach((w,j)=>['ship','aa'].forEach(k=>{const m=w[k];if(!m)return;const bw=base&&(base.weapons||[])[j],b=bw&&bw[k];
+  const tag=base&&!b?' <span class="chg">(신규)</span>':'';
+  const tc=base&&b&&b.type!==m.type?`<td class="chg">${TYPE[m.type]||esc(m.type)}<br><small>(기준 ${TYPE[b.type]||esc(b.type)})</small></td>`:`<td>${TYPE[m.type]||esc(m.type)}</td>`;
+  const c=f=>statCell(m[f],b?b[f]:0,!!b);
+  rows.push(`<tr><td>${esc(w.name||'무기 '+(j+1))} · ${k==='ship'?'대함':'대공'}${tag}</td>${tc}${c('damage')}${c('weapons')}${c('attacks')}${c('cooldown')}${c('duration')}${c('roundtrip')}${k==='aa'?c('coop'):'<td>-</td>'}</tr>`)}));
+ if(base)(base.weapons||[]).forEach((bw,j)=>['ship','aa'].forEach(k=>{if(bw[k]&&!(((sys.weapons||[])[j]||{})[k]))gone.push((bw.name||'무기 '+(j+1))+' '+(k==='ship'?'대함':'대공'))}));
+ return `<div class="tblwrap"><table class="tbl"><tr><th>무기</th><th>대미지 유형</th><th>단발 대미지</th><th>무기 수</th><th>공격 횟수</th><th>쿨타임(초)</th><th>지속시간(초)</th><th>왕복시간(초)</th><th>방공 협약(%)</th></tr>${rows.join('')||'<tr><td colspan="9">등록된 무기가 없어요</td></tr>'}</table></div>${gone.length?`<p class="note">기준에서 빠진 무기: ${esc(gone.join(', '))}</p>`:''}`}
+function sysBlocks(list,baseList){let h='';const slots=[];
+ list.forEach(sy=>{if(sy.mod){const k=sy.slot||sy.label;if(!slots.includes(k))slots.push(k)}});
+ list.filter(sy=>!sy.mod).forEach(sy=>{const b=baseList?baseList.find(x=>!x.mod&&x.label===sy.label):null;h+=`<h3 class="libhd">시스템 ${esc(sy.label)}${baseList&&!b?' <span class="chg">(신규)</span>':''}</h3>`+sysTable(sy,b)});
+ slots.forEach(k=>{const ms=list.filter(x=>x.mod&&(x.slot||x.label)===k);h+=`<h3 class="libhd">모듈 슬롯 ${esc(k)}${ms.length>1?' (교체 가능: '+esc(ms.map(m=>m.label).join(' / '))+')':''}</h3>`;
+  ms.forEach((m,i)=>{const b=i>0?ms[0]:(baseList?baseList.find(x=>x.mod&&x.label===m.label):null);h+=`<p class="note" style="margin:8px 0 0"><b>모듈 ${esc(m.label)}</b>${i>0?' (모듈 '+esc(ms[0].label)+' 대비 변경값 강조)':''}</p>`+sysTable(m,b)})});
+ return h||'<p class="note">등록된 무기 시스템이 없어요.</p>'}
+function renderLib(){const q=$('libQ').value.trim().toLowerCase(),k=$('libK').value;
+ if(!$('libK').options.length)$('libK').innerHTML='<option value="">전체</option>'+KINDS.map(x=>`<option>${x}</option>`).join('');
+ if(libSel){const sh=S.ships.find(x=>x.id===libSel);if(sh){renderLibView(sh);return}libSel=null}
+ $('libView').classList.add('hidden');$('libListBox').classList.remove('hidden');
+ let h='';[...KINDS,OTHER].forEach(g=>{if(k&&k!==g)return;const a=S.ships.filter(x=>(KINDS.includes(x.kind)?x.kind:OTHER)===g&&(!q||String(x.name).toLowerCase().includes(q))).sort(byName);if(!a.length)return;
+  h+=`<h3 class="libhd">${esc(g)} (${a.length})</h3>`+a.map(x=>`<div class="item click" data-lib="${esc(x.id)}"><b>${esc(x.name)}</b>${(x.variants||[]).length?` <span class="badge">변형 ${x.variants.length+1}</span>`:''}<br><small>${esc(String(x.rating||'').slice(0,70))||'평가 없음'}</small></div>`).join('')});
+ $('libList').innerHTML=h||'<p>등록된 함선이 없어요.</p>'}
+function renderLibView(sh){$('libListBox').classList.add('hidden');const v=$('libView');v.classList.remove('hidden');
+ const vars=[{label:sh.vlabel||'A',systems:sh.systems||[],base:true},...(sh.variants||[]).map(x=>({label:x.label,systems:x.systems||[]}))];
+ v.innerHTML=`<div class="actions" style="margin:0 0 10px"><button id="libBack" style="flex:0 0 auto">← 목록</button></div><h2>${esc(sh.name)} <span class="badge">${esc(sh.kind)}</span></h2>${sh.kind==='전투기'?`<p>편대 구성 수: <b style="color:var(--txt)">${esc(sh.squad)}</b></p>`:''}
+ <h3 class="libhd">평가</h3><div class="txt">${esc(sh.rating)||'<span class="muted">평가가 없어요.</span>'}</div>
+ <h3 class="libhd">설명</h3><div class="txt">${esc(sh.desc)||'<span class="muted">설명이 없어요.</span>'}</div>
+ <h3 class="libhd" style="margin-top:20px">스탯</h3>${vars.length>1?'<p class="note">변형 B 이후는 A형과 값이 다른 칸이 노란색으로 표시돼요.</p>':''}`+
+ vars.map((x,i)=>vars.length>1?`<details class="group" ${i===0?'open':''} style="margin:8px 0"><summary><b>${esc(x.label)}형${x.base?' (기본형)':''}</b></summary>${sysBlocks(x.systems,x.base?null:vars[0].systems)}</details>`:sysBlocks(x.systems,null)).join('')}
+$('libList').onclick=e=>{const d=e.target.closest('[data-lib]');if(d){libSel=d.dataset.lib;renderLib();window.scrollTo(0,0)}};
+$('libView').onclick=e=>{if(e.target.id==='libBack'){libSel=null;renderLib()}};
+$('libQ').oninput=renderLib;$('libK').onchange=renderLib;
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));if(id==='graph')renderLines();if(id==='saved')renderSaved();if(id==='wiki')renderShips();if(id==='lib')renderLib()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 /* GitHub 공용 데이터 */
 const ghMsg=t=>$('ghMsg').textContent=t;
@@ -196,7 +253,7 @@ function applyRemote(a){const arr=Array.isArray(a);mergeShared('ships',(arr?a:a.
 async function loadShared(){try{const res=await fetch('data/ships.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;const a=await res.json();
  applyRemote(a);ghMsg('공용 데이터를 불러왔어요. (함선 '+SH.ships.size+'개)')}
  catch{ghMsg('공용 데이터를 불러오지 못했어요. (data/ships.json 없음 또는 로컬 실행)')}
- renderShips();renderSaved();if(!$('graph').classList.contains('hidden'))renderLines()}
+ renderShips();renderSaved();if(!$('lib').classList.contains('hidden'))renderLib();if(!$('graph').classList.contains('hidden'))renderLines()}
 async function ghPush(){const repo=$('ghRepo').value.trim(),br=$('ghBranch').value.trim()||'main',path=$('ghPath').value.trim()||'data/ships.json',tk=$('ghToken').value.trim();
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!tk){ghMsg('저장소(아이디/저장소이름)와 토큰을 입력해 주세요.');return}
  localStorage.setItem('ghRepo',repo);localStorage.setItem('ghBranch',br);localStorage.setItem('ghPath',path);
