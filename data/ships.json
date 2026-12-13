@@ -425,7 +425,7 @@
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "45"
+          "coop": "150"
          }
         }
        ]
@@ -465,7 +465,7 @@
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "45"
+          "coop": "150"
          }
         }
        ]
@@ -474,7 +474,7 @@
     }
    ],
    "vlabel": "A",
-   "updatedAt": 1797176681823
+   "updatedAt": 1797176802952
   }
  ],
  "comparisons": [],
