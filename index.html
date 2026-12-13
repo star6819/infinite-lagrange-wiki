@@ -107,7 +107,7 @@ function modeDpm(m,b,sh,ar){const raw=N(m.damage)*(1+b.d/100),def=m.type==='ener
  return hit*N(m.weapons)*N(m.attacks)*60/(cd+du+rt)*(target==='aa'?N(m.coop)/100:1)}
 const AA_RATE={'전투기':.6,'호위정':.6};const aaRate=k=>AA_RATE[k]??.15;
 function shipDpm(sh,l,b,x){const e=axis==='shield'?x:fixV,a=axis==='armor'?x:fixV,sq=sh.kind==='전투기'?Math.max(1,N(sh.squad)):1;let t=0;
- used(sh,l).forEach(s=>(s.weapons||[]).forEach(w=>{const m=w[target];if(m)t+=modeDpm(m,b,e,a)}));return Math.floor(t*sq*(target==='aa'?aaRate(sh.kind):1)+1e-7)}
+ used(sh,l).forEach(s=>{const x=(l.sysBuff||{})[s.label],bb=x?{d:b.d+N(x.d),c:b.c+N(x.c),u:b.u+N(x.u),r:b.r+N(x.r)}:b;(s.weapons||[]).forEach(w=>{const m=w[target];if(m)t+=modeDpm(m,bb,e,a)})});return Math.floor(t*sq*(target==='aa'?aaRate(sh.kind):1)+1e-7)}
 /* 위키 */
 function renderShips(){const q=$('q').value.trim().toLowerCase(),k=$('fk').value;
  const a=S.ships.filter(s=>(!k||s.kind===k)&&(!q||String(s.name).toLowerCase().includes(q))).sort(byName);
@@ -153,7 +153,7 @@ $('varBar').onclick=e=>{const d=e.target.dataset;
 $('varBar').oninput=e=>{if(e.target.dataset.vname===undefined)return;const v=e.target.value;if(vi===0)draft.vlabel=v;else draft.variants[vi-1].label=v;const b=$('varBar').querySelector('[data-vi="'+vi+'"]');if(b)b.textContent=v};
 $('toGraph').onclick=()=>{if(!saveShip())return;lines.push(newLine(draft.id));switchTab('graph')};
 /* 그래프 */
-const newLine=sid=>({sid,variant:'',own:{d:0,c:0,u:0,r:0},car:{d:0,c:0,u:0,r:0},off:{},pick:{}});
+const newLine=sid=>({sid,sysBuff:{},variant:'',own:{d:0,c:0,u:0,r:0},car:{d:0,c:0,u:0,r:0},off:{},pick:{}});
 const OTHER='기타';
 function shipOptions(sel,kind){const out=[];const groups=[...KINDS,OTHER];groups.forEach(k=>{if(kind&&kind!==k)return;const a=S.ships.filter(x=>(KINDS.includes(x.kind)?x.kind:OTHER)===k).sort(byName);if(a.length)out.push(`<optgroup label="${esc(k)}">${a.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`)});return out.join('')}
 const addSel={kind:'',sid:'',variant:''};
@@ -167,7 +167,10 @@ function renderAdd(){const kinds=KINDS.filter(k=>S.ships.some(x=>x.kind===k));
 $('addKind').onchange=e=>{addSel.kind=e.target.value;addSel.sid='';renderAdd()};
 $('addShip').onchange=e=>{addSel.sid=e.target.value;addSel.variant='';renderAdd()};
 $('addVar').onchange=e=>{addSel.variant=e.target.value};
-function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||[];
+function sysBuffHTML(sh,l,i){const us=used(sh,l);if(!us.length)return'';
+ return `<div class="group" style="margin-top:10px"><h3>시스템별 추가 버프</h3><p class="note" style="margin:0 0 8px">위의 자체·모함 버프에 더해서 시스템(모듈)마다 따로 적용돼요. 필요한 시스템만 열어서 입력하세요.</p>`+us.map(sy=>{const v=(l.sysBuff||{})[sy.label]||{},any=['d','c','u','r'].some(k=>N(v[k]));
+  return `<details class="item" ${any?'open':''} style="margin:6px 0"><summary><b>${sy.mod?'모듈':'시스템'} ${esc(sy.label)}</b>${any?' <span class="badge">버프 있음</span>':''}</summary><div class="grid" style="margin-top:8px">`+[['d','대미지 증가 (%)'],['c','쿨타임 감소 (%)'],['u','지속시간 감소 (%)'],['r','왕복시간 감소 (%)']].map(([f,n])=>`<div><label>${n}</label><input type="number" step="any" data-sb="${i}" data-l="${esc(sy.label)}" data-k="${f}" value="${esc(v[f]??0)}"></div>`).join('')+'</div></details>'}).join('')+'</div>'}
+function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||[];const sbh=sysBuffHTML(sh,l,i);
  const vsel0=(sh.variants&&sh.variants.length)?`<select data-var="${i}" style="flex:0 0 96px">${[['',sh.vlabel||'A'],...sh.variants.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${(l.variant||'')===v?'selected':''}>${esc(n)}형</option>`).join('')}</select>`:'';
  const vsel=`<div style="flex:0 0 112px"><label>변형</label>${vsel0||'<select disabled><option>변형 없음</option></select>'}</div>`;
  const opt=shipOptions(l.sid,'');
@@ -175,24 +178,25 @@ function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||
  const base=list.filter(s=>!s.mod).map(s=>`<label class="itemline" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-off="${i}" data-l="${esc(s.label)}" ${l.off[s.label]?'':'checked'}> ${esc(s.label)}</label>`).join('');
  const slots=[...new Set(list.filter(s=>s.mod).map(s=>s.slot||s.label))];
  const mods=slots.map(k=>{const ms=list.filter(s=>s.mod&&(s.slot||s.label)===k),c=l.pick[k]!==undefined?l.pick[k]:ms[0].label;return `<div><label>모듈 슬롯 ${esc(k)}</label><select data-pick="${i}" data-s="${esc(k)}">${ms.map(m=>`<option value="${esc(m.label)}" ${m.label===c?'selected':''}>${esc(m.label)}</option>`).join('')}<option value="" ${c===''?'selected':''}>사용 안 함</option></select></div>`}).join('');
- return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid">${g('own','함선 / 함재기 자체 버프')}${g('car','모함 버프')}</div></div>`}
+ return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid">${g('own','함선 / 함재기 자체 버프')}${g('car','모함 버프')}</div>${sbh}</div>`}
 function renderLines(){renderAdd();$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
 $('target').onchange=e=>{target=e.target.value;draw()};
 $('axis').onchange=e=>{axis=e.target.value;draw();$('fixLabel').textContent=axis==='shield'?'고정 장갑 수치':'고정 실드치 (%)'};
 $('fixV').oninput=e=>{fixV=N(e.target.value);draw()};
 $('addLine').onclick=()=>{if(!addSel.sid){$('addMsg').textContent='위키에 함선을 먼저 등록해 주세요.';return}$('addMsg').textContent='';const l=newLine(addSel.sid);l.variant=addSel.variant||'';lines.push(l);renderLines()};
-$('lineList').oninput=e=>{const d=e.target.dataset;if(d.li!==undefined){lines[+d.li][d.g][d.k]=e.target.value;draw()}};
+$('lineList').oninput=e=>{const d=e.target.dataset;if(d.li!==undefined){lines[+d.li][d.g][d.k]=e.target.value;draw()}
+ if(d.sb!==undefined){const l=lines[+d.sb];l.sysBuff=l.sysBuff||{};const v=l.sysBuff[d.l]=l.sysBuff[d.l]||{d:0,c:0,u:0,r:0};v[d.k]=e.target.value;draw()}};
 $('lineList').onchange=e=>{const d=e.target.dataset,t=e.target;
- if(d.sel!==undefined){const l=lines[+d.sel];l.sid=t.value;l.variant='';l.off={};l.pick={};renderLines()}
- else if(d.var!==undefined){const l=lines[+d.var];l.variant=t.value;l.off={};l.pick={};renderLines()}
- else if(d.off!==undefined){lines[+d.off].off[d.l]=!t.checked;draw()}
- else if(d.pick!==undefined){lines[+d.pick].pick[d.s]=t.value;draw()}};
+ if(d.sel!==undefined){const l=lines[+d.sel];l.sid=t.value;l.variant='';l.off={};l.pick={};l.sysBuff={};renderLines()}
+ else if(d.var!==undefined){const l=lines[+d.var];l.variant=t.value;l.off={};l.pick={};l.sysBuff={};renderLines()}
+ else if(d.off!==undefined){lines[+d.off].off[d.l]=!t.checked;renderLines()}
+ else if(d.pick!==undefined){lines[+d.pick].pick[d.s]=t.value;renderLines()}};
 $('lineList').onclick=e=>{const r=e.target.dataset.rm;if(r!==undefined){lines.splice(+r,1);renderLines()}};
 function draw(){const cv=$('chart'),wp=cv.parentElement,w=wp.clientWidth-16,h=wp.clientHeight-16,dpr=window.devicePixelRatio||1;if(w<=0)return;
  cv.width=w*dpr;cv.height=h*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
  const en=axis==='shield',maxX=en?100:1000,step=en?10:100;$('gTitle').textContent=(en?'실드치':'장갑 수치')+'에 따른 '+(target==='aa'?'대공':'대함')+' DPM';
  const ser=lines.map((l,i)=>({l,s:shipOf(l),color:colors[i%colors.length]})).filter(o=>o.s);
- ser.forEach(o=>{o.b=bsum(o.l);const b=o.b,p=[];if(b.d)p.push('대미지+'+fmt(b.d)+'%');if(b.c)p.push('쿨−'+fmt(b.c)+'%');if(b.u)p.push('지속−'+fmt(b.u)+'%');if(b.r)p.push('왕복−'+fmt(b.r)+'%');o.label=o.s.name+((o.s.variants&&o.s.variants.length)?' '+(o.l.variant||o.s.vlabel||'A')+'형':'')+' ['+used(o.s,o.l).map(x=>x.label).join('+')+']'+(p.length?' ('+p.join(' ')+')':'')});
+ ser.forEach(o=>{o.b=bsum(o.l);const b=o.b,p=[];if(b.d)p.push('대미지+'+fmt(b.d)+'%');if(b.c)p.push('쿨−'+fmt(b.c)+'%');if(b.u)p.push('지속−'+fmt(b.u)+'%');if(b.r)p.push('왕복−'+fmt(b.r)+'%');o.label=o.s.name+((o.s.variants&&o.s.variants.length)?' '+(o.l.variant||o.s.vlabel||'A')+'형':'')+' ['+used(o.s,o.l).map(x=>x.label).join('+')+']'+(p.length?' ('+p.join(' ')+')':'')+(Object.values(o.l.sysBuff||{}).some(v=>['d','c','u','r'].some(k=>N(v[k])))?' +시스템별 버프':'')});
  let maxY=1;ser.forEach(o=>{for(let x=0;x<=maxX;x+=maxX/50)maxY=Math.max(maxY,shipDpm(o.s,o.l,o.b,x))});maxY*=1.12;
  const L=58,R=13,T=14,B=42,gw=w-L-R,gh=h-T-B;c.font='11px system-ui';c.lineWidth=1;c.strokeStyle='#2a3a50';c.fillStyle='#a9b7ca';
  for(let i=0;i<=5;i++){const y=T+gh*i/5;c.beginPath();c.moveTo(L,y);c.lineTo(L+gw,y);c.stroke();c.textAlign='right';c.fillText(fmt(maxY*(1-i/5)),L-7,y+4)}
