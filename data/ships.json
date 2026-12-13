@@ -1,30 +1,91 @@
-[
- {
-  "name": "비타스-B010-폭격기",
-  "kind": "전투기",
-  "squad": "2",
-  "type": "energy",
-  "attack": "ship",
-  "damage": "650",
-  "weapons": "2",
-  "attacks": "1",
-  "cooldown": "6",
-  "duration": "10",
-  "roundtrip": "18",
-  "armor": "0",
-  "shield": "0",
-  "coop": "100",
-  "ownDamage": "0",
-  "ownCd": "0",
-  "ownDur": "0",
-  "ownRt": "0",
-  "carrierDamage": "0",
-  "carrierCd": "0",
-  "carrierDur": "0",
-  "carrierRt": "0",
-  "description": "",
-  "evaluation": "",
-  "id": "53a2002b-b15d-4414-ac68-3e4fc133df68",
-  "updatedAt": 1797164417852
- }
-]
+{
+ "version": 2,
+ "ships": [
+  {
+   "id": "53a2002b-b15d-4414-ac68-3e4fc133df68",
+   "name": "비타스-B010-폭격기",
+   "kind": "전투기",
+   "squad": "2",
+   "rating": "",
+   "desc": "",
+   "updatedAt": 1797165669827,
+   "systems": [
+    {
+     "label": "M1",
+     "mod": false,
+     "slot": "",
+     "weapons": [
+      {
+       "name": "무기 1",
+       "ship": {
+        "type": "energy",
+        "damage": "650",
+        "weapons": "2",
+        "attacks": "1",
+        "cooldown": "6",
+        "duration": "10",
+        "roundtrip": "18",
+        "coop": "100"
+       },
+       "aa": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e72f5555-39f2-4104-ba67-305d6e944c6e",
+   "name": "콘스탄티누스 대제급-종합 전투순양함",
+   "kind": "전투순양함",
+   "squad": "1",
+   "rating": "",
+   "desc": "",
+   "systems": [
+    {
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "weapons": [
+      {
+       "name": "\"헬륨 플래시\" CI-2x700T",
+       "ship": {
+        "type": "energy",
+        "damage": "400",
+        "weapons": "1",
+        "attacks": "6",
+        "cooldown": "10",
+        "duration": "6",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "weapons": [
+      {
+       "name": "\"감마 스톰\"-CT-2x600",
+       "ship": {
+        "type": "energy",
+        "damage": "1200",
+        "weapons": 1,
+        "attacks": "2",
+        "cooldown": "15",
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      }
+     ]
+    }
+   ],
+   "updatedAt": 1797167605009
+  }
+ ],
+ "comparisons": []
+}
