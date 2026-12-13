@@ -1,0 +1,30 @@
+[
+ {
+  "name": "비타스-B010-폭격기",
+  "kind": "전투기",
+  "squad": "2",
+  "type": "energy",
+  "attack": "ship",
+  "damage": "650",
+  "weapons": "2",
+  "attacks": "1",
+  "cooldown": "6",
+  "duration": "10",
+  "roundtrip": "18",
+  "armor": "0",
+  "shield": "0",
+  "coop": "100",
+  "ownDamage": "0",
+  "ownCd": "0",
+  "ownDur": "0",
+  "ownRt": "0",
+  "carrierDamage": "0",
+  "carrierCd": "0",
+  "carrierDur": "0",
+  "carrierRt": "0",
+  "description": "",
+  "evaluation": "",
+  "id": "53a2002b-b15d-4414-ac68-3e4fc133df68",
+  "updatedAt": 1797164417852
+ }
+]
