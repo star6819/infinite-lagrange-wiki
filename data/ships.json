@@ -375,7 +375,7 @@
      "slot": "",
      "weapons": [
       {
-       "name": "무기 1",
+       "name": "FG300-SG-1150",
        "ship": {
         "type": "physical",
         "damage": "30",
@@ -386,14 +386,23 @@
         "roundtrip": 0,
         "coop": 100
        },
-       "aa": null
+       "aa": {
+        "type": "physical",
+        "damage": "80",
+        "weapons": 1,
+        "attacks": "3",
+        "cooldown": "4",
+        "duration": "3",
+        "roundtrip": 0,
+        "coop": "200"
+       }
       }
      ]
     }
    ],
    "variants": [
     {
-     "label": "B",
+     "label": "B 장갑",
      "systems": [
       {
        "label": "M",
@@ -401,25 +410,34 @@
        "slot": "",
        "weapons": [
         {
-         "name": "무기 1",
+         "name": "FG300-SG-1150",
          "ship": {
           "type": "physical",
           "damage": "30",
-          "weapons": 1,
+          "weapons": "2",
           "attacks": "3",
           "cooldown": "4",
           "duration": "3",
           "roundtrip": 0,
           "coop": 100
          },
-         "aa": null
+         "aa": {
+          "type": "physical",
+          "damage": "50",
+          "weapons": "2",
+          "attacks": "3",
+          "cooldown": "4",
+          "duration": "3",
+          "roundtrip": 0,
+          "coop": "150"
+         }
         },
         {
-         "name": "무기 2",
+         "name": "SG-330B",
          "ship": null,
          "aa": {
           "type": "physical",
-          "damage": "15",
+          "damage": "45",
           "weapons": "2",
           "attacks": 1,
           "cooldown": "3",
@@ -433,7 +451,7 @@
      ]
     },
     {
-     "label": "C",
+     "label": "C 정찰",
      "systems": [
       {
        "label": "M",
@@ -465,7 +483,7 @@
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "150"
+          "coop": "45"
          }
         }
        ]
@@ -473,8 +491,8 @@
      ]
     }
    ],
-   "vlabel": "A",
-   "updatedAt": 1797176802952
+   "vlabel": "A 다기능",
+   "updatedAt": 1797177018166
   }
  ],
  "comparisons": [],
