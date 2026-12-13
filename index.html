@@ -50,7 +50,7 @@ textarea{width:100%;min-height:92px;border:1px solid #435570;border-radius:10px;
 <div class="grid"><div><label>공격 대상</label><select id="target"><option value="ship">대함 DPM</option><option value="aa">대공 DPM</option></select></div><div><label>가로축</label><select id="axis"><option value="shield">실드치 (0~100%)</option><option value="armor">장갑 수치 (0~1000)</option></select></div><div><label id="fixLabel">고정 장갑 수치</label><input id="fixV" type="number" min="0" step="any" value="0"></div></div>
 <p class="note">에너지 대미지 무기는 실드치, 실탄 대미지 무기는 장갑을 적용해요. 가로축이 아닌 쪽은 고정값으로 계산합니다.</p></div>
 <div class="panel"><h3>그래프에 함선 추가</h3>
-<div class="grid3"><div><label>분류</label><select id="addKind"></select></div><div><label>함선 / 함재기</label><select id="addShip"></select></div><div id="addVarBox" class="hidden"><label>변형</label><select id="addVar"></select></div></div>
+<div class="grid3"><div><label>분류</label><select id="addKind"></select></div><div><label>함선 / 함재기</label><select id="addShip"></select></div><div id="addVarBox"><label>변형</label><select id="addVar"></select></div></div>
 <div class="actions"><button class="primary" id="addLine">+ 이 함선 그래프에 추가</button></div><p class="note" id="addMsg"></p></div>
 <div id="lineList"></div>
 <div class="panel"><div class="chart-wrap"><canvas id="chart"></canvas></div><div class="legend" id="legend"></div><div class="note" id="probe"></div>
@@ -162,13 +162,14 @@ function renderAdd(){const kinds=KINDS.filter(k=>S.ships.some(x=>x.kind===k));
  if(addSel.kind&&!kinds.includes(addSel.kind))addSel.kind='';
  const pool=S.ships.filter(x=>!addSel.kind||x.kind===addSel.kind);if(!pool.some(x=>x.id===addSel.sid)){addSel.sid=(pool.slice().sort(byName)[0]||{}).id||'';addSel.variant=''}
  $('addShip').innerHTML=shipOptions(addSel.sid,addSel.kind)||'<option value="">등록된 함선이 없어요</option>';
- const sh=S.ships.find(x=>x.id===addSel.sid),vs=(sh&&sh.variants)||[];$('addVarBox').classList.toggle('hidden',!vs.length);
+ const sh=S.ships.find(x=>x.id===addSel.sid),vs=(sh&&sh.variants)||[];$('addVar').disabled=!vs.length;if(!vs.length){$('addVar').innerHTML='<option value="">변형 없음</option>';addSel.variant=''}
  if(vs.length){if(addSel.variant&&!vs.some(v=>v.label===addSel.variant))addSel.variant='';$('addVar').innerHTML=[['',sh.vlabel||'A'],...vs.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${addSel.variant===v?'selected':''}>${esc(n)}형</option>`).join('')}}
 $('addKind').onchange=e=>{addSel.kind=e.target.value;addSel.sid='';renderAdd()};
 $('addShip').onchange=e=>{addSel.sid=e.target.value;addSel.variant='';renderAdd()};
 $('addVar').onchange=e=>{addSel.variant=e.target.value};
 function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||[];
- const vsel=(sh.variants&&sh.variants.length)?`<select data-var="${i}" style="flex:0 0 96px">${[['',sh.vlabel||'A'],...sh.variants.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${(l.variant||'')===v?'selected':''}>${esc(n)}형</option>`).join('')}</select>`:'';
+ const vsel0=(sh.variants&&sh.variants.length)?`<select data-var="${i}" style="flex:0 0 96px">${[['',sh.vlabel||'A'],...sh.variants.map(v=>[v.label,v.label])].map(([v,n])=>`<option value="${esc(v)}" ${(l.variant||'')===v?'selected':''}>${esc(n)}형</option>`).join('')}</select>`:'';
+ const vsel=`<div style="flex:0 0 112px"><label>변형</label>${vsel0||'<select disabled><option>변형 없음</option></select>'}</div>`;
  const opt=shipOptions(l.sid,'');
  const g=(k,t)=>`<div class="group"><h3>${t}</h3><div class="grid">`+[['d','대미지 증가 (%)'],['c','쿨타임 감소 (%)'],['u','지속시간 감소 (%)'],['r','왕복시간 감소 (%)']].map(([f,n])=>`<div><label>${n}</label><input type="number" step="any" data-li="${i}" data-g="${k}" data-k="${f}" value="${esc(l[k][f])}"></div>`).join('')+'</div></div>';
  const base=list.filter(s=>!s.mod).map(s=>`<label class="itemline" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-off="${i}" data-l="${esc(s.label)}" ${l.off[s.label]?'':'checked'}> ${esc(s.label)}</label>`).join('');
@@ -208,7 +209,7 @@ window.addEventListener('resize',()=>{if(!$('graph').classList.contains('hidden'
 /* 비교 세트 */
 $('saveCmp').onclick=()=>{const n=$('cmpName').value.trim();if(!n){toast('cmpMsg','세트 이름을 입력해 주세요.');return}if(!lines.length){toast('cmpMsg','저장할 선이 없어요.');return}
  put('comparisons',{id:uid(),name:n,axis,target,fixV,lines:JSON.parse(JSON.stringify(lines))});toast('cmpMsg','저장했어요. 저장·관리 탭에서 볼 수 있어요.')};
-function renderSaved(){$('cmpList').innerHTML=S.comparisons.length?S.comparisons.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(c=>`<div class="item"><b>${esc(c.name)}</b><br><small>${esc(c.lines.map(l=>(S.ships.find(s=>s.id===l.sid)||{name:'(삭제된 함선)'}).name).join(' · '))}</small><div class="row" style="margin-top:6px"><button data-load="${esc(c.id)}">불러오기</button><button class="danger" data-del="${esc(c.id)}">삭제</button></div></div>`).join(''):'<p>저장된 비교 세트가 없어요.</p>'}
+function renderSaved(){$('cmpList').innerHTML=S.comparisons.length?S.comparisons.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(c=>`<div class="item"><b>${esc(c.name)}</b><br><small>${esc(c.lines.map(l=>{const sh=S.ships.find(s=>s.id===l.sid);if(!sh)return'(삭제된 함선)';return sh.name+((sh.variants||[]).length?' '+(l.variant||sh.vlabel||'A')+'형':'')}).join(' · '))}</small><div class="row" style="margin-top:6px"><button data-load="${esc(c.id)}">불러오기</button><button class="danger" data-del="${esc(c.id)}">삭제</button></div></div>`).join(''):'<p>저장된 비교 세트가 없어요.</p>'}
 $('cmpList').onclick=e=>{const d=e.target.dataset;if(d.load){const c=S.comparisons.find(x=>x.id===d.load);if(c){axis=c.axis||'shield';target=c.target||'ship';fixV=c.fixV||0;lines=JSON.parse(JSON.stringify(c.lines));switchTab('graph')}}if(d.del)arm(e.target,()=>{drop('comparisons',d.del);renderSaved()})};
 let libSel=null;
 const TYPE={energy:'에너지',physical:'실탄'};
