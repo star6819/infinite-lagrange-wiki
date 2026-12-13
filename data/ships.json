@@ -8,10 +8,10 @@
    "squad": "2",
    "rating": "",
    "desc": "",
-   "updatedAt": 1797165669827,
+   "updatedAt": 1797167852993,
    "systems": [
     {
-     "label": "M1",
+     "label": "M",
      "mod": false,
      "slot": "",
      "weapons": [
@@ -39,7 +39,7 @@
    "kind": "전투순양함",
    "squad": "1",
    "rating": "",
-   "desc": "",
+   "desc": "A2 방공 수치 수정 필요",
    "systems": [
     {
      "label": "M1",
@@ -82,9 +82,74 @@
        "aa": null
       }
      ]
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "weapons": [
+      {
+       "name": "\"감마 스톰\"-CM-8x608A",
+       "ship": {
+        "type": "physical",
+        "damage": "850",
+        "weapons": "2",
+        "attacks": "8",
+        "cooldown": "26",
+        "duration": "8",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "weapons": [
+      {
+       "name": "\"감마 스톰\"-CM-8x608",
+       "ship": {
+        "type": "energy",
+        "damage": "700",
+        "weapons": "2",
+        "attacks": "8",
+        "cooldown": "25",
+        "duration": "12",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": null
+      },
+      {
+       "name": "CM-12x550",
+       "ship": {
+        "type": "physical",
+        "damage": "350",
+        "weapons": "2",
+        "attacks": "12",
+        "cooldown": "40",
+        "duration": "12",
+        "roundtrip": 0,
+        "coop": 100
+       },
+       "aa": {
+        "type": "physical",
+        "damage": "350",
+        "weapons": "2",
+        "attacks": "12",
+        "cooldown": "40",
+        "duration": "12",
+        "roundtrip": 0,
+        "coop": "150"
+       }
+      }
+     ]
     }
    ],
-   "updatedAt": 1797167605009
+   "updatedAt": 1797168460706
   }
  ],
  "comparisons": []
