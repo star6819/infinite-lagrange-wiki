@@ -39,7 +39,7 @@
    "kind": "전투순양함",
    "squad": "1",
    "rating": "",
-   "desc": "A2 방공 수치 수정 필요",
+   "desc": "",
    "systems": [
     {
      "label": "M1",
@@ -149,7 +149,7 @@
      ]
     }
    ],
-   "updatedAt": 1797168460706
+   "updatedAt": 1797172300945
   }
  ],
  "comparisons": [],
