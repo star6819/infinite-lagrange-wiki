@@ -160,19 +160,85 @@
         "damage": "15",
         "weapons": "2",
         "attacks": "2",
-        "cooldown": "2",
+        "cooldown": "5",
         "duration": 0,
         "roundtrip": 0,
         "coop": 100
        },
-       "aa": null
+       "aa": {
+        "type": "physical",
+        "damage": "15",
+        "weapons": "2",
+        "attacks": "2",
+        "cooldown": "5",
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": "150"
+       }
       }
      ]
     }
    ],
-   "variants": [],
-   "vlabel": "A 특수형",
-   "updatedAt": 1797175049732
+   "variants": [
+    {
+     "label": "B 방공",
+     "systems": [
+      {
+       "label": "M",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "\"스팅어\"",
+         "ship": null,
+         "aa": {
+          "type": "energy",
+          "damage": "65",
+          "weapons": 1,
+          "attacks": "5",
+          "cooldown": "8",
+          "duration": "12",
+          "roundtrip": 0,
+          "coop": 100
+         }
+        }
+       ]
+      },
+      {
+       "label": "A",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "\"포트리스\" MK1-BG-245",
+         "ship": {
+          "type": "physical",
+          "damage": "15",
+          "weapons": "2",
+          "attacks": "2",
+          "cooldown": "5",
+          "duration": 0,
+          "roundtrip": 0,
+          "coop": 100
+         },
+         "aa": {
+          "type": "physical",
+          "damage": "15",
+          "weapons": "2",
+          "attacks": "2",
+          "cooldown": "5",
+          "duration": 0,
+          "roundtrip": 0,
+          "coop": "150"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vlabel": "A 특수",
+   "updatedAt": 1797176486041
   },
   {
    "id": "e57334e6-caee-43f3-be5a-5c00ec11166f",
@@ -224,7 +290,7 @@
         "damage": "60",
         "weapons": 1,
         "attacks": 1,
-        "cooldown": 10,
+        "cooldown": "7",
         "duration": 0,
         "roundtrip": 0,
         "coop": 100
@@ -243,9 +309,57 @@
      ]
     }
    ],
-   "variants": [],
-   "vlabel": "A 돌격형",
-   "updatedAt": 1797176106404
+   "variants": [
+    {
+     "label": "B 특수",
+     "systems": [
+      {
+       "label": "M",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "'부유'",
+         "ship": {
+          "type": "energy",
+          "damage": "100",
+          "weapons": "2",
+          "attacks": "4",
+          "cooldown": "8",
+          "duration": "3",
+          "roundtrip": 0,
+          "coop": 100
+         },
+         "aa": null
+        }
+       ]
+      },
+      {
+       "label": "A",
+       "mod": false,
+       "slot": "",
+       "weapons": [
+        {
+         "name": "BR-1400A",
+         "ship": {
+          "type": "physical",
+          "damage": "500",
+          "weapons": 1,
+          "attacks": 1,
+          "cooldown": "20",
+          "duration": 0,
+          "roundtrip": 0,
+          "coop": 100
+         },
+         "aa": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vlabel": "A 돌격",
+   "updatedAt": 1797176621463
   }
  ],
  "comparisons": [],
