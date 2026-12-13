@@ -8,7 +8,7 @@
    "squad": "2",
    "rating": "",
    "desc": "",
-   "updatedAt": 1797167852993,
+   "updatedAt": 1797171790933,
    "systems": [
     {
      "label": "M",
@@ -16,7 +16,7 @@
      "slot": "",
      "weapons": [
       {
-       "name": "무기 1",
+       "name": "CIM-778D",
        "ship": {
         "type": "energy",
         "damage": "650",
