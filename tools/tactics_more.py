@@ -38,6 +38,114 @@ def handle_more(t):
         return F, E, '함재기 정비·수리 장갑 개수의 기본값 자료가 없어 시뮬레이터에는 해당 없음', '해당 없음'
     if re.search(r'(提升|增加|加|\+|延长|缩短)0(%|秒|。|$)', t):
         return F, E, '원문 수치가 0이라 효과 없음', '해당 없음'
+
+    # ── 조건부(체력·시간) 효과 — 예전엔 상시 효과로 잘못 들어가던 것
+    SHIPS = ['호위함', '구축함', '순양함', '전투순양함', '항공모함', '전투함', '지원함']
+    m = re.match(r'^自身结构值低于(\d+)%时，降低(\d+)%命中，并提升自身(\d+)%闪避，持续(\d+)秒。单场战斗只生效一次。$', t)
+    if m:
+        h, a, b, d = map(int, m.group(1, 2, 3, 4))
+        return [{'who': 'self', 'hp': h, 'once': True, 'dur': d, 'eff': [S(s='hit', v=-a), S(s='evade', v=b)]}], E, f'내구도 {h}% 미만이 되면 {d}초 동안 자신의 명중 -{a}%, 회피 +{b}%(전투당 1회)', '반영'
+    m = re.match(r'^战斗开始后，前(\d+)轮攻击的锁定时间延长(\d+)%，主武器命中率提升(\d+)%。$', t)
+    if m:
+        n, _, v = map(int, m.group(1, 2, 3)); return me(S(s='firstN', n=n, main=True, hit=v)), E, f'주무기 첫 {n}라운드 명중 +{v}%(록온 시간 증가는 생략)', '근사'
+    m = re.match(r'^战斗开始后，系统内武器前(\d+)轮攻击的持续时间缩短(\d+)%，冷却时间延长(\d+)%。$', t)
+    if m:
+        n, a, c = map(int, m.group(1, 2, 3)); return me(S(s='firstN', n=n, dur=a, cd=-c)), E, f'첫 {n}라운드 공격 시간 -{a}%, 쿨타임 +{c}%', '반영'
+    m = re.match(r'^战斗开始后(\d+)秒内，系统内鱼雷发射器换装快速鱼雷，打击被拦截概率降低(\d+)%，命中系统时，对系统伤害提升(\d+)%$', t)
+    if m:
+        d, a, b = map(int, m.group(1, 2, 3)); return me(S(s='antiIcpt', v=a, wk=['어뢰']), S(s='sysDmg', v=b, wk=['어뢰']), dur=d), E, f'전투 시작 {d}초 동안 어뢰 피요격 -{a}%, 시스템 피해 +{b}%', '반영'
+    m = re.match(r'^战斗开始后(\d+)秒内，模块工作期间，为目标的防空武器额外提升(\d+)%命中率$', t)
+    if m:
+        d, v = int(m.group(1)), int(m.group(2)); return [{'who': 'ally', 'dur': d, 'eff': [S(s='hit', v=v, vsAir=True)]}], E, f'전투 시작 {d}초 동안 아군 방공 명중 +{v}%(지원 대상 수 제한은 생략)', '근사'
+    m = re.match(r'^战斗开始后(\d+)秒内，优先攻击主力舰，且对系统造成的伤害提升(\d+)%。$', t)
+    if m:
+        d, v = int(m.group(1)), int(m.group(2)); return me(S(s='prio', cls=SHIPS), S(s='sysDmg', v=v), dur=d), E, f'전투 시작 {d}초 동안 함선 우선, 시스템 피해 +{v}%', '반영'
+    m = re.match(r'^战斗开始后(\d+)秒内，令所有武器锁定临近排范围内的护航艇进行攻击，并提升对护航艇命中率(\d+)%。$', t)
+    if m:
+        d, v = int(m.group(1)), int(m.group(2)); return me(S(s='prio', cls=['호위정']), S(s='hit', v=v, vs=['호위정']), dur=d), E, f'전투 시작 {d}초 동안 호위정 우선, 호위정 명중 +{v}%(인접 열 제한은 생략)', '근사'
+    m = re.match(r'^护卫舰结构值低于(\d+)%时，无人机伤害提升(\d+)%；护卫舰结构值低于(\d+)%时，无人机伤害提升为(\d+)%；护卫舰结构值低于(\d+)%后，无人机伤害提升为(\d+)%，同时冷却时间减少(\d+)%$', t)
+    if m:
+        h1, v1, h2, v2, h3, v3, c = map(int, m.group(*range(1, 8))); wk = ['무인기']
+        F = [{'who': 'self', 'hp': h1, 'once': True, 'eff': [S(s='dmg', v=v1, wk=wk)]}, {'who': 'self', 'hp': h2, 'once': True, 'eff': [S(s='dmg', v=v2 - v1, wk=wk)]},
+             {'who': 'self', 'hp': h3, 'once': True, 'eff': [S(s='dmg', v=v3 - v2, wk=wk), S(s='cd', v=c, wk=wk)]}]
+        return F, E, f'내구도 {h1}%/{h2}%/{h3}% 미만에서 무인기 대미지 +{v1}/{v2}/{v3}%, 마지막 구간 쿨타임 -{c}%', '반영'
+    m = re.match(r'^护卫舰结构值低于(\d+)%时，命中系统时，对系统伤害提升(\d+)%；护卫舰结构值低于(\d+)%时，命中系统时，对系统伤害提升(\d+)%', t)
+    if m:
+        h1, v1, h2, v2 = map(int, m.group(1, 2, 3, 4))
+        return [{'who': 'self', 'hp': h1, 'once': True, 'eff': [S(s='sysDmg', v=v1)]}, {'who': 'self', 'hp': h2, 'once': True, 'eff': [S(s='sysDmg', v=v2 - v1)]}], E, f'내구도 {h1}%/{h2}% 미만에서 시스템 피해 +{v1}/{v2}%(격침 시 자폭은 생략)', '근사'
+    m = re.match(r'^自身结构值低于(\d+)%时，(能量|物理)伤害抵抗提高(\d+)%?；结构值低于(\d+)%时，\2伤害抵抗提高(\d+)%?；结构值低于(\d+)%后，\2伤害抵抗提高(\d+)%?。$', t)
+    if m:
+        st = 'shield' if m.group(2) == '能量' else 'armor'
+        h1, v1, h2, v2, h3, v3 = map(int, (m.group(1), m.group(3), m.group(4), m.group(5), m.group(6), m.group(7)))
+        F = [{'who': 'self', 'hp': h1, 'once': True, 'eff': [S(s=st, v=v1)]}, {'who': 'self', 'hp': h2, 'once': True, 'eff': [S(s=st, v=v2 - v1)]}, {'who': 'self', 'hp': h3, 'once': True, 'eff': [S(s=st, v=v3 - v2)]}]
+        lab = '실드' if st == 'shield' else '장갑'
+        return F, E, f'내구도 {h1}%/{h2}%/{h3}% 미만에서 {lab} +{v1}/{v2}/{v3}', '반영'
+    m = re.match(r'^系统内导弹每运行(\d+)轮，发动(\d+)轮精确打击，提升(\d+)%命中率，并优先选择1个结构值低于35%的中后排目标进行打击。$', t)
+    if m:
+        n, k, v = map(int, m.group(1, 2, 3)); return me(S(s='nth', n=n, wk=['미사일'], hit=v, extra=1)), E, f'미사일 {n}라운드마다 명중 +{v}%, 추가 목표 1개 타격(정밀 타격 {k}라운드를 근사)', '근사'
+    m = re.match(r'^战斗开始后，系统内主武器每运行(\d+)轮，下一轮系统内武器命中率提升(\d+)%。$', t)
+    if m:
+        n, v = int(m.group(1)), int(m.group(2)); return me(S(s='nth', n=n, main=True, hit=v)), E, f'주무기 {n}라운드마다 다음 라운드 명중 +{v}%', '반영'
+    m = re.match(r'^系统内武器攻击结构值低于(\d+)%的舰载机目标时，将有(\d+)%概率额外造成(\d+)%的暴击伤害$', t)
+    if m:
+        h, p_, d = map(int, m.group(1, 2, 3)); return me(S(s='execCrit', v=p_, hp=h, d=d, air=True)), E, f'내구도 {h}% 미만 함재기에 치명타율 +{p_}%(피해 {d}%)', '반영'
+    m = re.match(r'^目标结构值低于(\d+)%时，系统武器命中时造成的暴击伤害提高(\d+)%。$', t)
+    if m:
+        h, v = int(m.group(1)), int(m.group(2)); return me(S(s='execCritDmg', v=v, hp=h)), E, f'목표 내구도 {h}% 미만이면 치명타 피해 +{v}%', '반영'
+    m = re.match(r'^目标结构值高于(\d+)%时，系统内武器命中率提高(\d+)%。$', t)
+    if m:
+        h, v = int(m.group(1)), int(m.group(2)); return me(S(s='execHit', v=v, hp=h, above=True)), E, f'목표 내구도 {h}% 초과면 명중 +{v}%', '반영'
+    m = re.match(r'^战斗开始后(\d+)秒，本机库内舰载机引导主系统武器攻击目标。在攻击时武器防空范围扩大为整个舰队，同时提升(\d+)%防空武器锁定效率，有(\d+)%几率造成额外(\d+)%伤害。$', t)
+    if m:
+        d, le, p_, v = map(int, m.group(1, 2, 3, 4)); x = round(p_ * v / 100)
+        return me(S(s='lockEff', v=le), S(s='dmg', v=x, vsAir=True), start=d, dur=99999), E, f'전투 시작 {d}초 후 방공 록온 효율 +{le}%, 함재기 대상 대미지 +{x}%(확률 평균, 방공 범위 확대는 생략)', '근사'
+
+    m = re.match(r'^每(\d+)秒时，(系统内|系统内所有|舰船所有|系统内主)武器锁定战舰临近排范围内对方战机(?:并)?进行攻击，并提高对战机命中率(\d+)%，持续(\d+)秒。$', t)
+    if m:
+        P, v, d = int(m.group(1)), int(m.group(3)), int(m.group(4)); main = m.group(2) == '系统内主'
+        e1 = S(s='prio', cls=['전투기', '호위정']); e2 = S(s='hit', v=v, vsAir=True)
+        if main: e1['main'] = True; e2['main'] = True
+        return me(e1, e2, period=P, dur=d, start=0), E, f'{P}초마다 {d}초 동안 {"주무기가 " if main else ""}함재기 우선, 함재기 명중 +{v}%(인접 열 제한은 생략)', '근사'
+    m = re.match(r'^系统内主武器每运行一轮后，其下一轮攻击对系统造成的伤害提升(\d+)%。$', t)
+    if m:
+        v = int(m.group(1)); return me(S(s='nth', n=1, main=True, sysDmg=v)), E, f'주무기 격라운드마다 시스템 피해 +{v}%', '반영'
+    m = re.match(r'^每(\d+)秒时，关闭其他所有武器，每轮攻击增加(\d+)次伤害，延长.*?连续射击时间(\d+)%，命中率提升(\d+)%，持续(\d+)秒，冷却(\d+)秒。$', t)
+    if m:
+        P, r, l, h, d, _ = map(int, m.group(1, 2, 3, 4, 5, 6))
+        return me(S(s='mute'), S(s='rep', v=r, main=True), S(s='dur', v=-l, main=True), S(s='hit', v=h, main=True), period=P, dur=d, start=0), E, f'{P}초마다 {d}초 동안 다른 무기 정지, 주무기 타격 +{r}·공격 시간 +{l}%·명중 +{h}%', '반영'
+    m = re.match(r'^每(\d+)秒时，主炮每轮攻击增加(\d+)次伤害，命中率提升(\d+)%，期间能量抵抗减少(\d+)%，持续(\d+)秒，冷却(\d+)秒。$', t)
+    if m:
+        P, r, h, sh, d, _ = map(int, m.group(1, 2, 3, 4, 5, 6))
+        return me(S(s='rep', v=r, main=True), S(s='hit', v=h, main=True), S(s='shield', v=-sh), period=P, dur=d, start=0), E, f'{P}초마다 {d}초 동안 주무기 타격 +{r}·명중 +{h}%, 실드 -{sh}%', '반영'
+    m = re.match(r'^每(\d+)秒，提升维修效率，系统内维修无人机下一轮维修持续时间缩短(\d+)%$', t)
+    if m:
+        P, v = int(m.group(1)), int(m.group(2)); return me(S(s='dur', v=v, wk=['수리 무인기']), period=P, start=P, dur=P / 2), E, f'{P}초마다 수리 무인기 다음 라운드 지속시간 -{v}%(적용 구간 {P//2}초로 가정)', '근사'
+    m = re.match(r'^每(\d+)秒令系统内武器优先对护卫舰和驱逐舰进行打击，同时开启机动姿态，提高对其命中率(\d+)%，舰船闪避率提高(\d+)%，持续(\d+)秒。$', t)
+    if m:
+        P, h, e_, d = map(int, m.group(1, 2, 3, 4)); c = ['호위함', '구축함']
+        return me(S(s='prio', cls=c), S(s='hit', v=h, vs=c), S(s='evade', v=e_), period=P, dur=d, start=0), E, f'{P}초마다 {d}초 동안 호위함·구축함 우선, 그 대상 명중 +{h}%, 회피 +{e_}%', '반영'
+    m = re.match(r'^当舰队舰载机力量居于劣势时，舰队内具备防空能力的武器优先攻击舰载机目标，且命中率提升(\d+)%$', t)
+    if m:
+        v = int(m.group(1)); return [{'who': 'ally', 'eff': [S(s='hit', v=v, vsAir=True)]}], E, f'아군 방공 무기의 함재기 명중 +{v}%(함재기 열세 조건과 우선 공격은 생략)', '근사'
+    m = re.match(r'^全舰离子和脉冲炮连续命中同一目标时下一次攻击伤害提高(\d+)%，最多提高(\d+)%$', t)
+    if m:
+        v, c = int(m.group(1)), int(m.group(2)); return me(S(s='streak', n=1, v=v, cap=c, wk=['이온 캐논', '펄스 캐논'])), E, f'이온·펄스 캐논이 같은 목표를 연속으로 칠 때 대미지 +{v}%씩(최대 {c}%)', '반영'
+    m = re.match(r'^本系统机库内舰载机每工作1轮，下一轮攻击引导主系统武器攻击目标，并为主武器提升(\d+)%命中率$', t)
+    if m:
+        v = int(m.group(1)); return me(S(s='hit', v=v // 2, main=True)), E, f'주무기 명중 +{v//2}%(격라운드 +{v}%를 평균으로 환산)', '근사'
+    m = re.match(r'^机库内无人机每工作1轮，下一轮进行范围校射支援，命中率提升效果额外影响(\d+)个目标', t)
+    if m:
+        v = int(m.group(1)); return me(S(s='fxCount', who='ally', v=v)), E, f'명중 지원 대상 +{v}(격라운드 조건은 생략)', '근사'
+
+    m = re.match(r'^舰船站位调整为中排，战斗开始后逐渐进入弱点攻击状态，对敌方的攻击可能造成暴击，暴击后造成额外(\d+)%伤害，每经过(\d+)秒，系统内武器命中时造成暴击的概率增加(\d+)%，共生效(\d+)次。系统内武器伤害提升(\d+)%。$', t)
+    if m:
+        d, P, v, n, dm = map(int, m.group(1, 2, 3, 4, 5))
+        F = [{'who': 'self', 'start': P * (i + 1), 'dur': 99999, 'eff': [S(s='crit', v=v, d=d)]} for i in range(n)]
+        return F, [{'t': 'row', 'v': ['중열']}, {'t': 'dmg', 'v': [dm]}], f'중열로 이동, {P}초마다 치명타율 +{v}%(피해 {d}%, 최대 {n}회), 대미지 +{dm}%', '반영'
+
+    m = re.match(r'^主武器优先锁定超主力舰，武器打击时间降低(\d+)%，武器冷却时间降低(\d+)%。$', t)
+    if m:
+        a, c = int(m.group(1)), int(m.group(2)); return me(S(s='prio', cls=SUPER, main=True), S(s='dur', v=a, main=True), S(s='cd', v=c, main=True)), E, f'주무기가 초주력함 우선, 공격 시간 -{a}%·쿨타임 -{c}%', '반영'
     # ── 받는 수리
     m = re.match(r'^每点抵挡伤害提供的受维修效果提高(\d+)%$', t)
     if m:
@@ -58,6 +166,10 @@ def handle_more(t):
     if m:
         v = pc(m.group(2)); s = 'critDmg' if '暴击' in m.group(1) else 'evD'
         return me(S(s='fxGive', who='ally', st=s, v=v)), E, ('지원할 때 대상 치명타 피해 +' if s == 'critDmg' else '지원할 때 대상 직사 무기 회피 +') + f'{v:g}%', '근사'
+    m = re.match(r'^对目标进行支援时，目标(命中率|防空武器锁定效率)额外提升(\d+)%$', t)
+    if m:
+        st = 'hit' if m.group(1) == '命中率' else 'lockEff'; v = pc(m.group(2))
+        return me(S(s='fxGive', who='ally', st=st, v=v)), E, ('지원할 때 대상 명중 +' if st == 'hit' else '지원할 때 대상 방공 록온 효율 +') + f'{v:g}%', '반영'
     if t == '干扰更多的目标':
         return me(S(s='fxCount', who='enemy', v=1)), E, '방해 대상 +1', '반영'
     m = re.match(r'^优先搜寻战场中火力最高且未被施加效果的舰载机目标。对目标进行干扰时，每个无人机额外干扰(\d+)个目标', t)

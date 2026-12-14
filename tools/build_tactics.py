@@ -57,7 +57,7 @@ def res_levels(g):
 def fill(g):
     P = {1: g.get('seP')}
     rows = g.get('fxRows') or []
-    for i in range(2, 6):
+    for i in range(2, 9):
         P[i] = g.get(f'p{i}')
         if P[i] is None and len(rows) >= i and rows[i - 1].get('p') is not None and '{%d' % i in (g.get('seD') or ''):
             P[i] = rows[i - 1]['p']

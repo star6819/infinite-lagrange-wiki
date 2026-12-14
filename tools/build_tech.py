@@ -20,9 +20,15 @@ def wk_filter(text):
     if '所有武器' in text or '系统内武器' in text and not any(k in text for k, _ in WK):
         return None
     for k, v in WK:
-        if k in text:
+        if '/' in k and k in text:
             return v
-    return None
+    out = []
+    for k, v in WK:
+        if '/' not in k and k in text and not any(x in out for x in v):
+            if k == '无人机' and '载机/无人机' in text:
+                continue
+            out += v
+    return out or None
 
 
 def levels(n, val_at_max, mx):
@@ -34,15 +40,33 @@ def levels(n, val_at_max, mx):
     pl = None
     for r in n.get('fxRows', []):
         if r.get('pl'): pl = r['pl']; break
-    if pl:
+    if pl and max(float(x) for x in pl.values()) < 10000:
         return [round(float(pl[str(i)]), 3) for i in range(1, mx + 1) if str(i) in pl]
     return [round(val_at_max * (i + 1) / mx, 3) for i in range(mx)]
+
+
+def pval(n, t):
+    """문구의 첫 자리표시자({101}, {102} …)에 맞춰 seP를 풀어요. 1015 + {102} → 15"""
+    p = n.get('seP') or 0
+    m = re.search(r'\{1(0[123])\}', t)
+    if m and p >= 1000:
+        return p // 1000 if m.group(1) == '01' else p % 1000
+    return p
+
+
+COND = re.compile(r'(结构值|结构比例)(低于|降至|高于)|每\d+秒|每\{P\}秒|战斗开始后|持续\d+秒|单场战斗|一场战斗|对目标进行支援时|对目标进行干扰时|居于劣势|掩护|特种维修|每工作|每运行|连续命中|多支舰队|每存在')
 
 
 def effects(n):
     t = n.get('seD') or ''
     mx = n.get('max') or 1
-    p = n.get('seP') or 0
+    p = pval(n, t)
+    if p >= 100000:
+        return []  # 다른 표를 가리키는 번호라 수치가 아니에요
+    if 100 < p < 10000 and not re.search(r'抵抗|结构值提升', t):
+        p = p / 100  # 500 → 5%
+    if COND.search(t):
+        return []  # 조건·시간 효과는 build_fx / build_tactics 가 fx로 만들어요
     rows = n.get('fxRows') or []
     E = []
     def add(tp, vmax, **kw):
@@ -108,7 +132,9 @@ for sid, s in D.items():
         systems.append({'id': sy['id'], 'name': sy['name'], 'lim': sy.get('lim'), 'hp': sy.get('hp')})
     nodes = []
     for k, n in s['ingr'].items():
-        if n.get('innate') or n['kind'] == 'tune' or n.get('peak'): continue
+        if n.get('innate') or n['kind'] == 'tune': continue
+        gate = s.get('pkGate', {}).get(k)
+        if n.get('peak') and not gate: continue
         e = effects(n)
         if '机库' in (n.get('seD') or '') or '舰载机' in (n.get('seD') or ''):
             for x in e: x['hangar'] = True; x.pop('f', None)
@@ -117,9 +143,15 @@ for sid, s in D.items():
                       'cost': n.get('cost') or [], 'par': [str(x) for x in (next((nd['par'] for sy in s['systems'] for nd in sy.get('nodes', []) if str(nd['k']) == k), []))],
                       'nm': next((nd['nm'] for sy in s['systems'] for nd in (sy.get('nodes', []) + sy.get('unlocks', [])) if str(nd['k']) == k), ''),
                       'd': desc, 'e': e})
+        if gate:
+            nodes[-1]['peak'] = {str(lv): g for lv, g in gate.items()}
+            if not nodes[-1]['nm']:
+                nodes[-1]['nm'] = '정점 강화'
     out[sid] = {'systems': systems, 'nodes': nodes}
+    if s.get('pkAdds'):
+        out[sid]['peakHp'] = [s['pkAdds'][str(i)].get('hp', 0) for i in range(1, len(s['pkAdds']) + 1)]
 
-json.dump({'meta': {'source': 'wiki.biligame.com/wjdlglr MediaWiki:EnhTreeData1~8.js', 'note': '정점(巅峰)·조정(调校) 제외. e=시뮬레이터가 읽는 효과, v=레벨별 값'}, 'ships': out},
+json.dump({'meta': {'source': 'wiki.biligame.com/wjdlglr MediaWiki:EnhTreeData1~8.js', 'note': '조정(调校) 제외. peak = 정점 등급별 강화 가능 레벨. e=시뮬레이터가 읽는 효과, v=레벨별 값'}, 'ships': out},
           open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 G = json.load(open(game_path, encoding='utf-8'))
 RK=[('主力','주력'),('输出','딜러'),('主攻','주공'),('主C','메인딜'),('副C','서브딜'),('承伤','탱커'),('坦克','탱커'),('防御','방어'),('主T','메인탱'),('副T','서브탱'),
