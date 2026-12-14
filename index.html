@@ -114,7 +114,7 @@ function modeDpm(m,b,sh,ar,o){o=o||{dmg:0,cd:0,dur:0,rt:0,hit:0};const raw=N(m.d
  const hit=m.type==='energy'?raw*(1-Math.min(100,def)/100):Math.max(raw-def,raw*.1);
  const cd=Math.max(.01,N(m.cooldown)*(1-(b.c+o.cd)/100)),du=Math.max(0,N(m.duration)*(1-(b.u+o.dur)/100));let rt=N(m.roundtrip)||N(m.out)+N(m.inb);rt=rt>0?Math.max(1,rt*(1-(b.r+o.rt)/100)):0;
  const hc=hitCls?Math.min(1,(m[hitCls]!==undefined&&m[hitCls]!==''?N(m[hitCls]):100)/100*(1+o.hit/100)):1;
- return hit*hc*N(m.weapons)*N(m.attacks)*60/(cd+du+rt)*(target==='aa'?N(m.coop)/100:1)}
+ return hit*hc*N(m.weapons)*(N(m.attacks)+N(o.rep))*60/(cd+du+rt)*(target==='aa'?N(m.coop)/100:1)}
 const AA_RATE={'전투기':.6,'호위정':.6};const aaRate=k=>AA_RATE[k]??.15;
 function shipDpm(sh,l,b,x){const e=axis==='shield'?x:fixV,a=axis==='armor'?x:fixV,sq=sh.kind==='전투기'?Math.max(1,N(sh.squad)):1;let t=0;
  used(sh,l).forEach(s=>{const x=(l.sysBuff||{})[s.label],bb=x?{d:b.d+N(x.d),c:b.c+N(x.c),u:b.u+N(x.u),r:b.r+N(x.r)}:b;(s.weapons||[]).forEach(w=>{const m=w[target];if(m)t+=modeDpm(m,bb,e,a,window.lineTechO?lineTechO(sh,l,s,m,hitCls):null)})});return Math.floor(t*sq*(target==='aa'&&!hitCls?aaRate(sh.kind):1)+airDpm(sh,l,e,a)+1e-7)}

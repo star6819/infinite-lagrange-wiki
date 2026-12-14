@@ -16,6 +16,7 @@ python3 tools/extract.py raw raw_all.json                     # JS를 실행하�
 python3 tools/build_game_data.py raw_all.json names.txt raw/pages game_data.json
 python3 tools/build_tech.py raw_all.json names.txt raw/pages game_data.json tech.json
 python3 tools/build_fx.py raw_all.json game_data.json tech.json   # raw_all.json 옆에 names.txt, raw/pages가 있어야 해요
+python3 tools/build_tactics.py raw_all.json tech.json             # 특수 전술 테크(우선 타격·주기 버프·배치 변경 등)를 시뮬 효과로
 cp game_data.json tech.json data/
 
 # 3) (선택) 위키 함선에 반영
