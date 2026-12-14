@@ -24,11 +24,19 @@
         "cooldown": "10",
         "duration": "6",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "이온 캐논",
+        "lock": 6.0,
+        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
+        "hitS": 80,
+        "hitM": 85,
+        "hitL": 85
        },
        "aa": null
       }
-     ]
+     ],
+     "sysHp": 19800,
+     "sysType": "주무기"
     },
     {
      "label": "M2",
@@ -45,11 +53,21 @@
         "cooldown": "15",
         "duration": 0,
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "어뢰",
+        "lock": 6.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 55,
+        "hitM": 65,
+        "hitL": 65,
+        "crit": 15,
+        "critDmg": 170
        },
        "aa": null
       }
-     ]
+     ],
+     "sysHp": 19800,
+     "sysType": "주무기"
     },
     {
      "label": "A1",
@@ -66,11 +84,19 @@
         "cooldown": "26",
         "duration": "8",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 6.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 70,
+        "hitM": 80,
+        "hitL": 80
        },
        "aa": null
       }
-     ]
+     ],
+     "sysHp": 19800,
+     "sysType": "무기"
     },
     {
      "label": "A2",
@@ -87,7 +113,13 @@
         "cooldown": "25",
         "duration": "12",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 6.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 70,
+        "hitM": 80,
+        "hitL": 80
        },
        "aa": null
       },
@@ -101,7 +133,15 @@
         "cooldown": "40",
         "duration": "12",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 5.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기,순양함,전투순양함,전투함,항공모함 > 지원함",
+        "hitS": 70,
+        "hitM": 80,
+        "hitL": 80,
+        "hitF": 4,
+        "hitC": 10
        },
        "aa": {
         "type": "physical",
@@ -111,13 +151,35 @@
         "cooldown": "40",
         "duration": "12",
         "roundtrip": 0,
-        "coop": "150"
+        "coop": "150",
+        "wk": "미사일",
+        "lock": 5.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기,순양함,전투순양함,전투함,항공모함 > 지원함",
+        "hitS": 70,
+        "hitM": 80,
+        "hitL": 80,
+        "hitF": 4,
+        "hitC": 10
        }
       }
-     ]
+     ],
+     "sysHp": 19800,
+     "sysType": "무기"
     }
    ],
-   "updatedAt": 1797172300945
+   "updatedAt": 1797234995506,
+   "def": {
+    "hp": 141550,
+    "armor": 160,
+    "shield": 25,
+    "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #60401 新君士坦丁大帝级-综合战列巡洋舰",
+    "row": "중열",
+    "armorSysHp": 18000,
+    "powerSysHp": 18000,
+    "cmdSysHp": 18000,
+    "energySysHp": 15750,
+    "hangarSysHp": 18000
+   }
   },
   {
    "id": "5ecf3527-44b6-4463-a0b1-2720d43a0a01",
@@ -142,11 +204,19 @@
         "cooldown": "12",
         "duration": "3",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 8.0,
+        "prio": "전투순양함,항공모함 > 지원함 > 호위함,구축함,순양함,전투함",
+        "hitS": 85,
+        "hitM": 95,
+        "hitL": 90
        },
        "aa": null
       }
-     ]
+     ],
+     "sysHp": 3250,
+     "sysType": "주무기"
     },
     {
      "label": "A",
@@ -163,7 +233,15 @@
         "cooldown": "5",
         "duration": 0,
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 2.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 90,
+        "hitL": 90,
+        "hitF": 12,
+        "hitC": 20
        },
        "aa": {
         "type": "physical",
@@ -173,10 +251,20 @@
         "cooldown": "5",
         "duration": 0,
         "roundtrip": 0,
-        "coop": "150"
+        "coop": "150",
+        "wk": "캐논",
+        "lock": 2.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 90,
+        "hitL": 90,
+        "hitF": 12,
+        "hitC": 20
        }
       }
-     ]
+     ],
+     "sysHp": 2700,
+     "sysType": "무기"
     }
    ],
    "variants": [
@@ -199,10 +287,17 @@
           "cooldown": "8",
           "duration": "12",
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "무인기",
+          "lock": 8.0,
+          "prio": "전투기,호위정,무인기",
+          "hitF": 60,
+          "hitC": 95
          }
         }
-       ]
+       ],
+       "sysHp": 3250,
+       "sysType": "주무기"
       },
       {
        "label": "A",
@@ -219,7 +314,15 @@
           "cooldown": "5",
           "duration": 0,
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "캐논",
+          "lock": 2.0,
+          "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 90,
+          "hitL": 90,
+          "hitF": 12,
+          "hitC": 20
          },
          "aa": {
           "type": "physical",
@@ -229,16 +332,48 @@
           "cooldown": "5",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "150"
+          "coop": "150",
+          "wk": "캐논",
+          "lock": 2.0,
+          "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 90,
+          "hitL": 90,
+          "hitF": 12,
+          "hitC": 20
          }
         }
-       ]
+       ],
+       "sysHp": 2700,
+       "sysType": "무기"
       }
-     ]
+     ],
+     "def": {
+      "hp": 10530,
+      "armor": 5,
+      "shield": 0,
+      "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #30402 刺水母级-防御护卫舰",
+      "row": "후열",
+      "armorSysHp": 3950,
+      "powerSysHp": 3600,
+      "cmdSysHp": 2500,
+      "energySysHp": 2150
+     }
     }
    ],
    "vlabel": "A 특수",
-   "updatedAt": 1797176486041
+   "updatedAt": 1797234995506,
+   "def": {
+    "hp": 10530,
+    "armor": 5,
+    "shield": 0,
+    "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #30401 刺水母级-战术护卫舰",
+    "row": "후열",
+    "armorSysHp": 3950,
+    "powerSysHp": 3600,
+    "cmdSysHp": 2500,
+    "energySysHp": 2150
+   }
   },
   {
    "id": "e57334e6-caee-43f3-be5a-5c00ec11166f",
@@ -263,7 +398,15 @@
         "cooldown": "8",
         "duration": "4",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 5.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 95,
+        "hitM": 95,
+        "hitL": 100,
+        "hitF": 65,
+        "hitC": 95
        },
        "aa": {
         "type": "energy",
@@ -273,10 +416,20 @@
         "cooldown": "8",
         "duration": "4",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 5.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 95,
+        "hitM": 95,
+        "hitL": 100,
+        "hitF": 65,
+        "hitC": 95
        }
       }
-     ]
+     ],
+     "sysHp": 3750,
+     "sysType": "주무기"
     },
     {
      "label": "A",
@@ -293,7 +446,15 @@
         "cooldown": "7",
         "duration": 0,
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85,
+        "hitF": 8,
+        "hitC": 15
        },
        "aa": {
         "type": "energy",
@@ -303,10 +464,20 @@
         "cooldown": "7",
         "duration": 0,
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85,
+        "hitF": 8,
+        "hitC": 15
        }
       }
-     ]
+     ],
+     "sysHp": 2700,
+     "sysType": "무기"
     }
    ],
    "variants": [
@@ -328,11 +499,19 @@
           "cooldown": "8",
           "duration": "3",
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "무인기",
+          "lock": 5.0,
+          "prio": "전투순양함,항공모함 > 지원함 > 호위함,구축함,순양함,전투함",
+          "hitS": 85,
+          "hitM": 95,
+          "hitL": 90
          },
          "aa": null
         }
-       ]
+       ],
+       "sysHp": 3750,
+       "sysType": "주무기"
       },
       {
        "label": "A",
@@ -349,17 +528,47 @@
           "cooldown": "20",
           "duration": 0,
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "레일건",
+          "lock": 3.0,
+          "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
+          "hitS": 70,
+          "hitM": 75,
+          "hitL": 75
          },
          "aa": null
         }
-       ]
+       ],
+       "sysHp": 2700,
+       "sysType": "무기"
       }
-     ]
+     ],
+     "def": {
+      "hp": 13400,
+      "armor": 5,
+      "shield": 0,
+      "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #31902 锆石级-特种护卫舰",
+      "row": "중열",
+      "armorSysHp": 3950,
+      "powerSysHp": 3600,
+      "cmdSysHp": 3750,
+      "energySysHp": 2150
+     }
     }
    ],
    "vlabel": "A 돌격",
-   "updatedAt": 1797176621463
+   "updatedAt": 1797234995506,
+   "def": {
+    "hp": 13400,
+    "armor": 5,
+    "shield": 0,
+    "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #31901 锆石级-突击护卫舰",
+    "row": "중열",
+    "armorSysHp": 3950,
+    "powerSysHp": 3600,
+    "cmdSysHp": 3750,
+    "energySysHp": 2150
+   }
   },
   {
    "id": "a65d2335-69da-47aa-9e39-db0ccc8ce8a6",
@@ -384,7 +593,15 @@
         "cooldown": "4",
         "duration": "3",
         "roundtrip": 0,
-        "coop": 100
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85,
+        "hitF": 8,
+        "hitC": 15
        },
        "aa": {
         "type": "physical",
@@ -394,10 +611,20 @@
         "cooldown": "4",
         "duration": "3",
         "roundtrip": 0,
-        "coop": "200"
+        "coop": "200",
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85,
+        "hitF": 8,
+        "hitC": 15
        }
       }
-     ]
+     ],
+     "sysHp": 2700,
+     "sysType": "주무기"
     }
    ],
    "variants": [
@@ -419,7 +646,15 @@
           "cooldown": "4",
           "duration": "3",
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "캐논",
+          "lock": 3.0,
+          "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 85,
+          "hitL": 85,
+          "hitF": 8,
+          "hitC": 15
          },
          "aa": {
           "type": "physical",
@@ -429,7 +664,15 @@
           "cooldown": "4",
           "duration": "3",
           "roundtrip": 0,
-          "coop": "150"
+          "coop": "150",
+          "wk": "캐논",
+          "lock": 3.0,
+          "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 85,
+          "hitL": 85,
+          "hitF": 8,
+          "hitC": 15
          }
         },
         {
@@ -443,12 +686,30 @@
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "150"
+          "coop": "150",
+          "wk": "캐논",
+          "lock": 2.0,
+          "prio": "전투기,호위정,무인기",
+          "hitF": 30,
+          "hitC": 50
          }
         }
-       ]
+       ],
+       "sysHp": 3600,
+       "sysType": "주무기"
       }
-     ]
+     ],
+     "def": {
+      "hp": 12540,
+      "armor": 15,
+      "shield": 0,
+      "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #30102 FG300型-装甲护卫舰",
+      "row": "전열",
+      "armorSysHp": 4300,
+      "powerSysHp": 2900,
+      "cmdSysHp": 2150,
+      "energySysHp": 2150
+     }
     },
     {
      "label": "C 정찰",
@@ -468,7 +729,15 @@
           "cooldown": "4",
           "duration": "3",
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "캐논",
+          "lock": 3.0,
+          "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 85,
+          "hitL": 85,
+          "hitF": 8,
+          "hitC": 15
          },
          "aa": {
           "type": "physical",
@@ -478,7 +747,15 @@
           "cooldown": "4",
           "duration": "3",
           "roundtrip": 0,
-          "coop": 100
+          "coop": 100,
+          "wk": "캐논",
+          "lock": 3.0,
+          "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+          "hitS": 70,
+          "hitM": 85,
+          "hitL": 85,
+          "hitF": 8,
+          "hitC": 15
          }
         },
         {
@@ -492,16 +769,46 @@
           "cooldown": "3",
           "duration": 0,
           "roundtrip": 0,
-          "coop": "150"
+          "coop": "150",
+          "wk": "캐논",
+          "lock": 2.0,
+          "prio": "전투기,호위정,무인기",
+          "hitF": 30,
+          "hitC": 50,
+          "lockEff": 45
          }
         }
-       ]
+       ],
+       "sysHp": 3050,
+       "sysType": "주무기"
       }
-     ]
+     ],
+     "def": {
+      "hp": 12540,
+      "armor": 5,
+      "shield": 0,
+      "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #30103 FG300型-侦察护卫舰",
+      "row": "중열",
+      "armorSysHp": 2150,
+      "powerSysHp": 4300,
+      "cmdSysHp": 2150,
+      "energySysHp": 1800
+     }
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797177282505
+   "updatedAt": 1797234995506,
+   "def": {
+    "hp": 10530,
+    "armor": 5,
+    "shield": 0,
+    "src": "비리비리 위키 공식 설정 덤프 (wiki.biligame.com/wjdlglr) #30101 FG300型-多用途护卫舰",
+    "row": "중열",
+    "armorSysHp": 2500,
+    "powerSysHp": 2500,
+    "cmdSysHp": 2150,
+    "energySysHp": 1800
+   }
   }
  ],
  "comparisons": [],
