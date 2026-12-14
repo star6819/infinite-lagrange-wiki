@@ -13,6 +13,67 @@ function parsePrio(s){if(!s)return null;const t=String(s).split('>').map(x=>x.sp
 const focusK=n=>n>=15?6:n>=13?5:n>=10?4:n>=8?3:n>=5?2:0;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const clone=o=>JSON.parse(JSON.stringify(o));
+/* ---------- 테크 ---------- */
+let TECH=null,techLoading=false;
+function loadTech(){if(TECH||techLoading)return;techLoading=true;fetch('data/tech.json?t='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{TECH=j.ships||{};techLoading=false;if(!$('sim').classList.contains('hidden'))renderSim()}).catch(()=>{TECH={};techLoading=false})}
+const ET={dmg:'대미지',cd:'쿨타임 감소',dur:'지속시간 감소',rt:'비행시간 감소',hit:'명중',hp:'체력',armor:'장갑',shield:'실드',evade:'회피',evM:'미사일 회피',evT:'어뢰 회피',evD:'직사 회피',crit:'치명타율',critDmg:'치명타 피해',icpt:'미사일 요격률',antiIcpt:'피요격 감소',lockEff:'록온 효율',lockT:'록온 시간 감소',syshp:'시스템 체력',repair:'수리 효과'};
+function effText(n,lv){if(!n.e.length)return'(시뮬 미반영) '+n.d;const l=Math.max(1,lv||n.max);return n.e.map(e=>{const v=e.v[Math.min(l,e.v.length)-1]||0;const who=e.f?e.f.join('·')+' ':e.cls?e.cls.join('·')+' 대상 ':'';return who+ET[e.t]+' +'+fmt(v)+(e.t==='armor'?'':'%')+(e.t==='crit'?' (피해 '+e.d+'%)':'')}).join(', ')}
+const SHIPSTAT=['hp','armor','shield','evade','evM','evT','evD','icpt','syshp','repair'];
+function techMods(gid,lv){const M={ship:{},sys:{}};const T=TECH&&TECH[gid];if(!T||!lv)return M;
+ T.nodes.forEach(n=>{const l=Math.min(n.max,N(lv[n.k]));if(!l)return;n.e.forEach(e=>{const v=e.v[Math.min(l,e.v.length)-1]||0;
+  if(SHIPSTAT.includes(e.t)){M.ship[e.t]=(M.ship[e.t]||0)+v;return}(M.sys[n.sys]=M.sys[n.sys]||[]).push({t:e.t,v,f:e.f,cls:e.cls,d:e.d})})});return M}
+function wMods(M,gsys,m,cls){const o={dmg:0,cd:0,dur:0,rt:0,hit:0,crit:0,critD:0,critDmg:0,lockT:0,lockEff:0,antiIcpt:0};
+ (M.sys[gsys]||[]).forEach(e=>{if(e.f&&!e.f.includes(m.wk||''))return;if(e.t==='hit'&&e.cls&&!(cls&&e.cls.includes(cls)))return;if(e.t==='crit'){o.crit+=e.v;o.critD=Math.max(o.critD,e.d||0);return}if(o[e.t]!==undefined)o[e.t]+=e.v});return o}
+const techCost=(gid,lv)=>{const T=TECH&&TECH[gid];if(!T)return 0;return T.nodes.reduce((a,n)=>{const l=Math.min(n.max,N(lv[n.k]));for(let i=0;i<l;i++)a+=N(n.cost[i]);return a},0)};
+const techCount=lv=>Object.values(lv||{}).filter(x=>N(x)>0).length;
+function profile(sd){const en=ST[sd==='A'?'B':'A'].entries;const P=[];
+ en.forEach(e=>{const sh=shipById(e.sid);if(!sh)return;const d=defOf(sh,e.variant);P.push({kind:sh.kind,air:isAir(sh.kind),w:Math.max(1,N(e.count)),evade:N(d.evade),evM:0,icpt:N(d.icpt)/100})});
+ if(!P.length)SHIPK.forEach(k=>P.push({kind:k,air:false,w:1,evade:0,evM:0,icpt:0}));
+ const W=P.reduce((a,p)=>a+p.w,0);const icAll=1-P.filter(p=>!p.air&&p.icpt).reduce((a,p)=>a*(1-p.icpt),1);P.forEach(p=>{p.w/=W;if(!p.air)p.icpt=Math.min(.9,icAll)});return P}
+const ARMG=Array.from({length:21},(_,i)=>i*50);
+const avgArmor=raw=>ARMG.reduce((a,x)=>a+Math.max(raw-x,raw*.1),0)/ARMG.length;
+function dpmScore(sh,variant,lv,P,b){const gid=defOf(sh,variant).gid;const M=techMods(gid,lv);let tot=0;
+ (used(sh,{variant:variant||'',pick:{},off:{}})||[]).forEach(sy=>(sy.weapons||[]).forEach(w=>P.forEach(p=>{const m=p.air?w.aa:w.ship;if(!m||m.wk==='수리 무인기')return;const o=wMods(M,sy.gsys,m,p.kind);
+  let raw=N(m.damage)*(1+(N(b.d)+o.dmg)/100);const cr=N(m.crit)+o.crit,cdm=(N(m.critDmg)||o.critD)+o.critDmg;raw*=1+cr/100*cdm/100;
+  const h=m[hitKey(p.kind)];const base=(h===undefined||h==='')?100:N(h);const hit=Math.min(.95,Math.max(0,base/100*(1+o.hit/100-p.evade/100-(LAUNCH.has(m.wk)?p.evM:0)/100)));
+  const icf=LAUNCH.has(m.wk)&&!p.air?1-p.icpt*(1-o.antiIcpt/100):1;const per=m.type==='energy'?raw*.5:avgArmor(raw);
+  const rt=(N(m.roundtrip)||N(m.out)+N(m.inb))*(1-(N(b.r)+o.rt)/100);const cyc=Math.max(.01,N(m.cooldown)*(1-(N(b.c)+o.cd)/100))+N(m.duration)*(1-(N(b.u)+o.dur)/100)+(rt>0?Math.max(1,rt):0);
+  tot+=p.w*per*(N(m.weapons)||1)*(N(m.attacks)||1)*60/cyc*hit*icf*(p.air?N(m.coop||100)/100:1)})));return tot}
+function ehpScore(sh,variant,lv,b){const d=defOf(sh,variant);const M=techMods(d.gid,lv).ship;const hp=N(d.hp)*(1+(N(b.hp)+N(M.hp))/100);const ev=Math.min(.9,(N(d.evade)+N(M.evade))/100);
+ return hp/(1-ev)*(1+(N(d.armor)+N(b.ar)+N(M.armor))/500)*(1+(N(d.shield)+N(b.sh)+N(M.shield))/200)*(1+N(M.evM)/400+N(M.evT)/400)}
+function recommend(sd,e){const sh=shipById(e.sid);if(!sh)return null;const d=defOf(sh,e.variant);const T=TECH&&TECH[d.gid];if(!T)return null;
+ const P=profile(sd),b=e.own,mode=e.techMode||'균형',budget=N(e.techBudget);
+ const lim={};T.systems.forEach(x=>lim[x.id]=x.lim==null?99:x.lim);
+ const nodes=T.nodes.filter(n=>n.kind==='enh'||(e.techUnlock&&n.kind==='unlock'&&n.e.length)),byK={};nodes.forEach(n=>byK[n.k]=n);
+ const lv={};if(e.techUnlock)nodes.filter(n=>n.kind==='unlock').forEach(n=>lv[n.k]=1);
+ const d0=dpmScore(sh,e.variant,{},P,b)||1,h0=ehpScore(sh,e.variant,{},b)||1;
+ const sc=l=>(mode==='생존'?0:dpmScore(sh,e.variant,l,P,b)/d0)+(mode==='화력'?0:ehpScore(sh,e.variant,l,b)/h0);
+ const cnt=x=>nodes.reduce((a,n)=>a+(n.kind==='enh'&&n.sys===x&&N(lv[n.k])>0?1:0),0);
+ const chain=(n,dep)=>{if(dep>6)return null;if(!n.par.length||n.par.some(p=>N(lv[p])>0))return[];let best=null;n.par.forEach(p=>{const pn=byK[p];if(!pn)return;const c=chain(pn,dep+1);if(c===null)return;const f=[...c,pn];if(!best||f.length<best.length)best=f});return best};
+ let cur=sc(lv),spent=0;
+ for(let it=0;it<300;it++){let best=null,br=0;
+  nodes.forEach(n=>{if(n.kind!=='enh')return;const l=N(lv[n.k]);if(l>=n.max)return;let steps=[[n,l+1]];
+   if(l===0){const c=chain(n,0);if(c===null)return;steps=[...c.map(x=>[x,1]),[n,1]]}
+   const add={};steps.forEach(([x])=>{if(!(N(lv[x.k])>0))add[x.sys]=(add[x.sys]||0)+1});for(const k in add)if(cnt(k)+add[k]>lim[k])return;
+   const cost=steps.reduce((a,[x,ll])=>a+N(x.cost[ll-1]),0);if(budget&&spent+cost>budget)return;
+   const tl=Object.assign({},lv);steps.forEach(([x,ll])=>tl[x.k]=ll);const g=sc(tl)-cur;if(g<=1e-6)return;const r=g/Math.max(.5,cost);if(r>br){br=r;best={tl,cost}}});
+  if(!best)break;Object.assign(lv,best.tl);cur=sc(lv);spent+=best.cost}
+ return{lv,dpm:dpmScore(sh,e.variant,lv,P,b)/d0-1,ehp:ehpScore(sh,e.variant,lv,b)/h0-1,cost:spent}}
+const openTech=new Set();
+function techHTML(sd,e,i){const sh=shipById(e.sid);if(!sh)return'';const d=defOf(sh,e.variant);
+ if(!d.gid)return `<p class="note">테크: 이 함선은 게임 데이터와 연결되지 않았어요. 위키 편집기에서 "게임 데이터에서 불러오기"를 하면 테크를 찍을 수 있어요.</p>`;
+ if(!TECH)return '<p class="note">테크 데이터를 불러오는 중…</p>';const T=TECH[d.gid];if(!T)return '<p class="note">테크 데이터가 없는 함선이에요.</p>';
+ const lv=e.tech||{},key=sd+i;const nm=x=>(T.systems.find(s=>s.id===x)||{}).name||x;
+ let body='';T.systems.forEach(sy=>{const ns=T.nodes.filter(n=>n.sys===sy.id&&(n.kind==='enh'||n.e.length));if(!ns.length)return;
+  const used_=ns.filter(n=>n.kind==='enh'&&N(lv[n.k])>0).length;const over=sy.lim!=null&&used_>sy.lim;
+  body+=`<h3 class="libhd" style="font-size:14px">${esc(sy.name)} <span class="badge" ${over?'style="background:#7a2f3a"':''}>강화 ${used_}/${sy.lim==null?'-':sy.lim}</span></h3>`+ns.map(n=>{const l=N(lv[n.k]);const miss=l>0&&n.par.length&&!n.par.some(p=>N(lv[p])>0);
+   return `<div class="row" style="margin:4px 0;align-items:center"><div style="flex:3;min-width:0"><b style="font-size:14px">${esc(n.nm||n.k)}</b>${n.kind==='unlock'?' <span class="badge">영구 해금</span>':''}${miss?' <span class="badge" style="background:#7a2f3a">선행 테크 필요</span>':''}<br><small>${esc(effText(n,l||n.max))}${l?'':' (최대 기준)'}</small></div><select style="flex:0 0 76px" data-s="${sd}" data-i="${i}" data-tk="${n.k}">${Array.from({length:n.max+1},(_,x)=>`<option value="${x}" ${x===l?'selected':''}>${x?'Lv'+x:'—'}</option>`).join('')}</select></div>`}).join('')});
+ const rec=e._rec?`<p class="note">추천 적용 결과: 화력 지수 ${e._rec.dpm>=0?'+':''}${fmt(Math.round(e._rec.dpm*1000)/10)}%, 생존 지수 ${e._rec.ehp>=0?'+':''}${fmt(Math.round(e._rec.ehp*1000)/10)}%, 테크 포인트 ${fmt(e._rec.cost)}</p>`:'';
+ return `<details style="margin-top:8px" data-topen="${key}" ${openTech.has(key)?'open':''}><summary class="note"><b>테크</b> · ${techCount(lv)}개 찍음 · 포인트 ${fmt(techCost(d.gid,lv))}</summary><div class="group" style="margin-top:8px">
+ <div class="grid3"><div><label>추천 기준</label><select data-s="${sd}" data-i="${i}" data-tf="techMode">${['균형','화력','생존'].map(x=>`<option ${(e.techMode||'균형')===x?'selected':''}>${x}</option>`).join('')}</select></div><div><label>테크 포인트 상한 (비우면 무제한)</label><input type="number" min="0" step="1" data-s="${sd}" data-i="${i}" data-tf="techBudget" value="${esc(e.techBudget||'')}"></div><div><label class="itemline" style="margin-top:24px"><input type="checkbox" data-s="${sd}" data-i="${i}" data-tf="techUnlock" ${e.techUnlock?'checked':''}> 영구 해금 포함</label></div></div>
+ <div class="actions"><button data-s="${sd}" data-i="${i}" data-trec="1" class="primary">추천 테크 적용</button><button data-s="${sd}" data-i="${i}" data-treset="1">무강화로 되돌리기</button></div>${rec}
+ <p class="note">추천은 상대 함대(없으면 함선 전체 평균)의 명중률·회피·요격을 반영해, 실탄은 장갑 0~1000, 에너지는 실드 0~100%에 걸친 DPM 평균(그래프 아래 넓이)과 유효 체력이 가장 많이 오르는 순서로 골라요. 시스템별 강화 개수 제한과 선행 테크를 지켜요.</p>${body}</div></details>`}
+
 
 /* ---------- 게임 데이터 불러오기 (위키 편집기) ---------- */
 let GAME=null,gameLoading=false,gq='',gsel='';
@@ -22,24 +83,24 @@ const codes=n=>new Set((String(n||'').match(/[A-Za-z]{1,5}[0-9]*-[0-9A-Za-z\-x/]
 const SIMK=['wk','lock','prio','hitS','hitM','hitL','hitF','hitC','out','inb','crit','critDmg','sysEff','sysCoef','lockEff'];
 function matchW(uw,gws){const uc=codes(uw.name);let best=null,bs=0;
  gws.forEach(gw=>{let sc=0;codes(gw.name).forEach(c=>{if(uc.has(c))sc+=10});['ship','aa'].forEach(m=>{const a=uw[m],b=gw[m];if(a&&b&&Number(a.damage)===Number(b.damage)&&Number(a.cooldown)===Number(b.cooldown))sc+=3});if(sc>bs){best=gw;bs=sc}});return bs>0?best:null}
-function fillDef(d,g){Object.assign(d,{hp:g.hp,armor:g.armor,shield:g.shield,src:'비리비리 위키 공식 설정 덤프 #'+g.id+' '+g.name});if(g.row)d.row=g.row;
+function fillDef(d,g){Object.assign(d,{hp:g.hp,armor:g.armor,shield:g.shield,gid:g.id,role:g.roleKo||'',src:'비리비리 위키 공식 설정 덤프 #'+g.id+' '+g.name});if(g.row)d.row=g.row;if(g.icpt){d.icpt=g.icpt;d.icptScope=g.icptScope}
  const by={};g.systems.forEach(s=>{if(by[s.kind]===undefined)by[s.kind]=s.hp});
  [['armor','armorSysHp'],['power','powerSysHp'],['cmd','cmdSysHp'],['energy','energySysHp'],['hangar','hangarSysHp']].forEach(([k,f])=>{if(by[k]!==undefined)d[f]=by[k]})}
 function importStats(g){fillDef(curDef(),g);const hp={};g.systems.forEach(s=>hp[s.name]=s.hp);let n=0,miss=[];
  cs().forEach(sy=>(sy.weapons||[]).forEach(uw=>{let gw=matchW(uw,g.weapons);if(!gw&&/^M/.test(sy.label))gw=g.weapons.find(x=>x.main);if(!gw){miss.push(uw.name);return}n++;
-  if(hp[gw.sys])sy.sysHp=hp[gw.sys];sy.sysType=gw.main?'주무기':'무기';['ship','aa'].forEach(m=>{if(uw[m]&&gw[m])SIMK.forEach(k=>{if(gw[m][k]!==undefined&&gw[m][k]!=='')uw[m][k]=gw[m][k]})})}));
+  if(hp[gw.sys])sy.sysHp=hp[gw.sys];sy.gsys=String(gw.sysId);sy.sysType=gw.main?'주무기':'무기';['ship','aa'].forEach(m=>{if(uw[m]&&gw[m])SIMK.forEach(k=>{if(gw[m][k]!==undefined&&gw[m][k]!=='')uw[m][k]=gw[m][k]})})}));
  return `전투 스탯을 채웠고 무기 ${n}개에 시뮬레이터 값을 넣었어요.`+(miss.length?` 짝을 못 찾은 무기: ${miss.join(', ')}`:'')+' 저장을 눌러야 반영돼요.'}
 function importAll(g){fillDef(curDef(),g);const groups=[];g.weapons.forEach(w=>{let gr=groups.find(x=>x.sys===w.sys);if(!gr){gr={sys:w.sys,main:false,ws:[]};groups.push(gr)}gr.ws.push(w);if(w.main)gr.main=true});
  groups.sort((a,b)=>b.main-a.main);const names=['M','A','B','C','D','E','F','G','H','I','J','K','L'],hp={};g.systems.forEach(s=>hp[s.name]=s.hp);
- const list=cs();list.splice(0,list.length,...groups.map((gr,i)=>({label:names[i]||'S'+i,mod:false,slot:'',sysHp:hp[gr.sys]||'',sysType:gr.main?'주무기':'무기',weapons:gr.ws.map(w=>({name:w.name,ship:w.ship?clone(w.ship):null,aa:w.aa?clone(w.aa):null}))})));
+ const list=cs();list.splice(0,list.length,...groups.map((gr,i)=>({label:names[i]||'S'+i,mod:false,slot:'',sysHp:hp[gr.sys]||'',gsys:String(gr.ws[0].sysId),sysType:gr.main?'주무기':'무기',weapons:gr.ws.map(w=>({name:w.name,ship:w.ship?clone(w.ship):null,aa:w.aa?clone(w.aa):null}))})));
  if(!$('f_name').value.trim())$('f_name').value=g.name;if(KINDS.includes(g.kind)&&vi0())$('f_kind').value=g.kind;
  return `무기 시스템 ${groups.length}개를 불러왔어요. 무기 이름은 중국어 원문이라 필요하면 고쳐 주세요. 저장을 눌러야 반영돼요.`}
 function vi0(){try{return cs()===draft.systems}catch{return true}}
 window.renderImport=function(){const box=$('gameImport');if(!box)return;if(!GAME){box.innerHTML='<h3>게임 데이터에서 불러오기</h3><p class="note">불러오는 중…</p>';loadGame();return}
  if(GAME.err){box.innerHTML='<h3>게임 데이터에서 불러오기</h3><p class="note">data/game_data.json을 불러오지 못했어요.</p>';return}
- const q=gq.trim().toLowerCase(),list=GAME.ships.filter(s=>!q||s.name.toLowerCase().includes(q)||s.kind.includes(q)||s.id.includes(q)).slice(0,300);
+ const q=gq.trim().toLowerCase(),list=GAME.ships.filter(s=>!q||s.name.toLowerCase().includes(q)||s.kind.includes(q)||s.id.includes(q)||(s.roleKo||'').includes(q)).slice(0,300);
  if(!list.some(s=>s.id===gsel))gsel=(list[0]||{}).id||'';
- box.innerHTML=`<h3>게임 데이터에서 불러오기</h3><p class="note" style="margin:0 0 8px">비리비리 위키의 공식 설정값(${GAME.ships.length}척, 강화 전 기본값)이에요. 함선 이름은 중국어 원문이라 중국어나 함종(예: 순양함), 모델 번호로 찾아 주세요. 지금 편집 중인 변형에 적용돼요.</p><div class="grid"><div><label>검색</label><input id="gImpQ" value="${esc(gq)}" placeholder="예: 光锥, FG300, 순양함"></div><div><label>게임 함선 (${list.length})</label><select id="gImpSel">${list.map(s=>`<option value="${esc(s.id)}" ${s.id===gsel?'selected':''}>${esc(s.name)} · ${esc(s.kind)}</option>`).join('')}</select></div></div><div class="actions"><button id="gImpStats">전투 스탯·시뮬 값만 채우기</button><button id="gImpAll" class="secondary">무기 시스템까지 전부 덮어쓰기</button></div><p class="note" id="gImpMsg"></p>`;
+ box.innerHTML=`<h3>게임 데이터에서 불러오기</h3><p class="note" style="margin:0 0 8px">비리비리 위키의 공식 설정값(${GAME.ships.length}척, 강화 전 기본값)이에요. 함선 이름은 중국어 원문이라 중국어나 함종(예: 순양함), 모델 번호로 찾아 주세요. 지금 편집 중인 변형에 적용돼요.</p><div class="grid"><div><label>검색</label><input id="gImpQ" value="${esc(gq)}" placeholder="예: 光锥, FG300, 순양함"></div><div><label>게임 함선 (${list.length})</label><select id="gImpSel">${list.map(s=>`<option value="${esc(s.id)}" ${s.id===gsel?'selected':''}>${esc(s.name)} · ${esc(s.kind)}${s.roleKo?' · '+esc(s.roleKo):''}</option>`).join('')}</select></div></div><div class="actions"><button id="gImpStats">전투 스탯·시뮬 값만 채우기</button><button id="gImpAll" class="secondary">무기 시스템까지 전부 덮어쓰기</button></div><p class="note" id="gImpMsg"></p>`;
  $('gImpQ').oninput=e=>{gq=e.target.value;const c=e.target.selectionStart;renderImport();const i=$('gImpQ');i.focus();i.setSelectionRange(c,c)};
  $('gImpSel').onchange=e=>{gsel=e.target.value};
  const g=()=>GAME.ships.find(s=>s.id===gsel);
@@ -47,7 +108,7 @@ window.renderImport=function(){const box=$('gameImport');if(!box)return;if(!GAME
  $('gImpAll').onclick=e=>arm(e.target,()=>{const x=g();if(!x)return;const m=importAll(x);renderSys();$('gImpMsg').textContent=m})};
 
 /* ---------- 시뮬레이터 상태 ---------- */
-const newEntry=sid=>({sid:sid||'',variant:'',count:1,row:'',carrier:'',own:{d:0,c:0,u:0,r:0,hp:0,ar:0,sh:0},car:{d:0,c:0,u:0,r:0,hp:0}});
+const newEntry=sid=>({sid:sid||'',variant:'',count:1,row:'',carrier:'',tech:{},techMode:'균형',techBudget:'',techUnlock:false,own:{d:0,c:0,u:0,r:0,hp:0,ar:0,sh:0},car:{d:0,c:0,u:0,r:0,hp:0}});
 const newSide=()=>({entries:[],opt:{focus:true,red:0,debAr:0,debSh:0,hit:0}});
 let ST={name:'',A:newSide(),B:newSide(),opt:{runs:100,maxT:600,hitOn:true,overlap:true,sysOn:true}};
 let RES=null,running=false,curFleetId='';
@@ -65,11 +126,11 @@ function entryHTML(sd,e,i){const sh=shipById(e.sid);const air=sh&&isAir(sh.kind)
  const warn=sh&&!N(d.hp)?'<p class="note" style="color:#ffb3b3">이 함선은 체력이 입력되지 않았어요. 위키에서 전투 스탯을 먼저 채워 주세요.</p>':'';
  return `<div class="item"><div class="row"><b style="flex:0 0 auto">${i+1}.</b><select data-s="${sd}" data-i="${i}" data-f="sid">${shipOptions(e.sid,'')||'<option value="">위키에 함선이 없어요</option>'}</select><button class="danger" data-s="${sd}" data-del="${i}" style="flex:0 0 auto">삭제</button></div>${warn}
  <div class="grid3" style="margin-top:8px">${vs}<div><label>수량</label><input type="number" min="1" step="1" data-s="${sd}" data-i="${i}" data-f="count" value="${esc(e.count)}"></div>${rowSel}${carSel}</div>
- <details style="margin-top:8px" ${['d','c','u','r','hp','ar','sh'].some(k=>N(e.own[k]))||['d','c','u','r','hp'].some(k=>N(e.car[k]))?'open':''}><summary class="note"><b>버프 입력</b></summary><div class="group" style="margin-top:8px"><h3>${air?'함재기 자체 버프':'자체 버프'}</h3><div class="grid">${buffs('own')}</div></div>${air?`<div class="group" style="margin-top:8px"><h3>모함 버프</h3><div class="grid">${buffs('car')}</div></div>`:''}</details></div>`}
+ <details style="margin-top:8px" ${['d','c','u','r','hp','ar','sh'].some(k=>N(e.own[k]))||['d','c','u','r','hp'].some(k=>N(e.car[k]))?'open':''}><summary class="note"><b>버프 입력</b></summary><div class="group" style="margin-top:8px"><h3>${air?'함재기 자체 버프':'자체 버프'}</h3><div class="grid">${buffs('own')}</div></div>${air?`<div class="group" style="margin-top:8px"><h3>모함 버프</h3><div class="grid">${buffs('car')}</div></div>`:''}</details>${techHTML(sd,e,i)}</div>`}
 function sideHTML(sd){const s=ST[sd],o=s.opt;const f=(k,l)=>`<div><label>${l}</label><input type="number" step="any" data-s="${sd}" data-o="${k}" value="${esc(o[k])}"></div>`;
  return `<div class="panel"><h2>${SIDEN[sd]} 함대</h2>${s.entries.map((e,i)=>entryHTML(sd,e,i)).join('')||'<p class="note">함선을 추가해 주세요.</p>'}<div class="actions"><button class="primary" data-s="${sd}" data-add="1">+ 함선 추가</button></div>
  <details class="group" style="margin-top:10px"><summary><b>함대 전체 설정</b></summary><div class="grid" style="margin-top:8px"><div><label class="itemline"><input type="checkbox" data-s="${sd}" data-o="focus" ${o.focus?'checked':''}> 함대 집중 공격 (기함 전술)</label></div><div><label>집중 타깃 수 감소 (특수 전술)</label><select data-s="${sd}" data-o="red">${[0,1,2,3].map(n=>`<option value="${n}" ${N(o.red)===n?'selected':''}>${n?'−'+n:'없음'}</option>`).join('')}</select></div>${f('debAr','적 장갑 감소 (디버프)')}${f('debSh','적 실드 감소 (%p, 디버프)')}${f('hit','명중 보너스 (%)')}</div></details></div>`}
-window.renderSim=function(){const r=$('simRoot');if(!r)return;const o=ST.opt;
+window.renderSim=function(){const r=$('simRoot');if(!r)return;const o=ST.opt;loadTech();
  const fl=S.fleets.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
  r.innerHTML=`<div class="panel"><h2>함대 시뮬레이터</h2><p class="note">위키에 입력한 전투 스탯으로 아군과 적군이 싸우는 과정을 시간 순서대로 계산해요. 같은 순위 타깃은 랜덤이라 여러 번 돌려서 평균을 보여 줘요. 모듈은 슬롯마다 첫 번째 모듈을 써요.</p>
  <div class="grid"><div><label>저장된 편성</label><select id="simLoad"><option value="">새 편성</option>${fl.map(x=>`<option value="${esc(x.id)}" ${x.id===curFleetId?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div><label>편성 이름</label><input id="simName" value="${esc(ST.name)}"></div></div>
@@ -80,18 +141,24 @@ window.renderSim=function(){const r=$('simRoot');if(!r)return;const o=ST.opt;
  <div class="actions"><button class="primary" id="simRun">${running?'계산 중…':'시뮬레이션 실행'}</button></div><p class="note" id="simProg"></p></div><div id="simOut">${RES?resultHTML(RES):''}</div>
  <details class="panel"><summary><b>계산 규칙과 가정</b></summary><div class="note" style="margin-top:8px">${RULES}</div></details>`;
  if(RES)drawRes(RES);bindSim()};
-const RULES=`• 0.1초 단위로 진행해요. 무기는 타깃 선택 → 록온 → 지속시간 동안 공격 횟수만큼 발사 → 쿨타임을 반복해요.<br>• 타깃 우선순위는 무기마다 입력한 순서를 따르고, 같은 순위 안에서는 랜덤이에요. 우선순위에 없는 함종은 마지막 순위로 공격해요.<br>• 직사 무기(캐논·레일건·이온·펄스, 미지정 포함)는 앞 열부터 공격해요. 미사일·어뢰·플라즈마·무인기·함재기는 모든 열을 공격해요.<br>• 함대 집중 공격: 선택 가능한 적이 5/8/10/13/15개 이상이면 2/3/4/5/6개 타깃에 우선 집중해요. 특수 전술로 줄인 값은 최소 1개로 가정해요.<br>• 요격: 미사일·어뢰만 대상이에요. 대미지 × Π(1 − 요격률), 범위는 자신 / 같은 열 / 모든 열이에요.<br>• 명중: 기본 명중률 × (1 + 명중 보너스 − 회피), 상한 95%로 기댓값 계산해요. 동력 시스템이 파괴되면 회피가 0이 돼요.<br>• 치명타는 기댓값으로 곱해요: 1 + 치명타율 × 추가 피해.<br>• 실탄: 대미지 − 장갑 (최소 10%), 에너지: 대미지 × (1 − 실드%).<br>• 시스템 공격: 명중의 (시스템 공격 효율)%가 무작위 시스템에 (계수)배로 들어가요. 시스템이 파괴되면 최대 체력의 5% 피해, 주무기·무기·격납고는 25초 뒤 최대 2번, 지휘는 3번 수리되고 동력은 수리되지 않아요. 장갑·에너지 시스템 파괴 효과는 반영하지 않아요(미확인).<br>• 왕복형 함재기: 록온(처음 한 번, 타깃이 죽으면 다시) → 출항 → 공격(지속시간) → 귀항 → 쿨타임. 귀항·쿨타임 중에는 공격받지 않고, 적 방공 무기의 록온이 풀려요(록온 효율 확률로 유지). 모함이 격침되면 즉시 소멸, 모함 격납고가 파괴되면 출격하지 못해요.<br>• 독립형 함재기: 처음 한 번 록온 후 출항해서 전장에 머물며 함선 무기처럼 싸워요.<br>• 수리 무인기: 체력 비율이 가장 낮은 아군을 매 사이클 록온해서 수리해요.<br>• 반격 방공, 전략 스킬, 지속 피해 같은 특수 효과는 아직 반영하지 않아요.`;
+const RULES=`• 0.1초 단위로 진행해요. 무기는 타깃 선택 → 록온 → 지속시간 동안 공격 횟수만큼 발사 → 쿨타임을 반복해요.<br>• 타깃 우선순위는 무기마다 입력한 순서를 따르고, 같은 순위 안에서는 랜덤이에요. 우선순위에 없는 함종은 마지막 순위로 공격해요.<br>• 직사 무기(캐논·레일건·이온·펄스, 미지정 포함)는 앞 열부터 공격해요. 미사일·어뢰·플라즈마·무인기·함재기는 모든 열을 공격해요.<br>• 함대 집중 공격: 선택 가능한 적이 5/8/10/13/15개 이상이면 2/3/4/5/6개 타깃에 우선 집중해요. 특수 전술로 줄인 값은 최소 1개로 가정해요.<br>• 요격: 미사일·어뢰만 대상이에요. 대미지 × Π(1 − 요격률), 범위는 자신 / 같은 열 / 모든 열이에요.<br>• 명중: 기본 명중률 × (1 + 명중 보너스 − 회피), 상한 95%로 기댓값 계산해요. 동력 시스템이 파괴되면 회피가 0이 돼요.<br>• 치명타는 기댓값으로 곱해요: 1 + 치명타율 × 추가 피해.<br>• 실탄: 대미지 − 장갑 (최소 10%), 에너지: 대미지 × (1 − 실드%).<br>• 시스템 공격: 명중의 (시스템 공격 효율)%가 무작위 시스템에 (계수)배로 들어가요. 시스템이 파괴되면 최대 체력의 5% 피해, 주무기·무기·격납고는 25초 뒤 최대 2번, 지휘는 3번 수리되고 동력은 수리되지 않아요. 장갑·에너지 시스템 파괴 효과는 반영하지 않아요(미확인).<br>• 왕복형 함재기: 록온(처음 한 번, 타깃이 죽으면 다시) → 출항 → 공격(지속시간) → 귀항 → 쿨타임. 귀항·쿨타임 중에는 공격받지 않고, 적 방공 무기의 록온이 풀려요(록온 효율 확률로 유지). 모함이 격침되면 즉시 소멸, 모함 격납고가 파괴되면 출격하지 못해요.<br>• 독립형 함재기: 처음 한 번 록온 후 출항해서 전장에 머물며 함선 무기처럼 싸워요.<br>• 수리 무인기: 체력 비율이 가장 낮은 아군을 매 사이클 록온해서 수리해요.<br>• 테크: 함선마다 찍은 테크의 대미지·쿨타임·명중·체력·장갑·실드·회피·요격·록온·치명타·비행시간 효과를 반영해요. 이동 속도, 공성, 주기형 전략 스킬 같은 효과는 반영하지 않아요.<br>• 반격 방공, 전략 스킬, 지속 피해 같은 특수 효과는 아직 반영하지 않아요.`;
 
 /* ---------- UI 이벤트 ---------- */
 function bindSim(){const r=$('simRoot');
+ r.querySelector('#simSides').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.topen;if(k===undefined)return;if(e.target.open)openTech.add(k);else openTech.delete(k)},true);
  r.querySelector('#simSides').oninput=e=>{const d=e.target.dataset;if(d.s===undefined)return;const side=ST[d.s];
   if(d.o!==undefined&&e.target.type!=='checkbox'){side.opt[d.o]=e.target.value;return}
   if(d.g!==undefined){side.entries[+d.i][d.g][d.f]=e.target.value;return}
-  if(d.f==='count'){side.entries[+d.i].count=e.target.value}};
+  if(d.f==='count'){side.entries[+d.i].count=e.target.value}
+  if(d.tf==='techBudget'){side.entries[+d.i].techBudget=e.target.value}};
  r.querySelector('#simSides').onchange=e=>{const d=e.target.dataset;if(d.s===undefined)return;const side=ST[d.s];
   if(d.o!==undefined){side.opt[d.o]=e.target.type==='checkbox'?e.target.checked:e.target.value;return}
-  if(d.f&&d.g===undefined&&d.f!=='count'){const en=side.entries[+d.i];en[d.f]=e.target.value;if(d.f==='sid'){en.variant='';en.row='';en.carrier=''}renderSim()}};
+  if(d.tk!==undefined){const en=side.entries[+d.i];en.tech=en.tech||{};const v=+e.target.value;if(v)en.tech[d.tk]=v;else delete en.tech[d.tk];en._rec=null;renderSim();return}
+  if(d.tf!==undefined){const en=side.entries[+d.i];en[d.tf]=e.target.type==='checkbox'?e.target.checked:e.target.value;return}
+  if(d.f&&d.g===undefined&&d.f!=='count'){const en=side.entries[+d.i];en[d.f]=e.target.value;if(d.f==='sid'||d.f==='variant'){en.tech={};en._rec=null}if(d.f==='sid'){en.variant='';en.row='';en.carrier=''}renderSim()}};
  r.querySelector('#simSides').onclick=e=>{const d=e.target.dataset;if(d.s===undefined)return;
+  if(d.trec){const en=ST[d.s].entries[+d.i];const r=recommend(d.s,en);if(r){en.tech=r.lv;en._rec=r;openTech.add(d.s+d.i)}renderSim();return}
+  if(d.treset){const en=ST[d.s].entries[+d.i];en.tech={};en._rec=null;renderSim();return}
   if(d.add){const last=ST[d.s].entries.slice(-1)[0];ST[d.s].entries.push(newEntry(last?last.sid:(S.ships[0]||{}).id));renderSim()}
   if(d.del!==undefined){const L=ST[d.s].entries;L.splice(+d.del,1);L.forEach(x=>{if(x.carrier!==''){const c=+x.carrier;x.carrier=c===+d.del?'':c>+d.del?String(c-1):x.carrier}});renderSim()}};
  const opt=(id,k,cb)=>{$(id).onchange=$(id).oninput=e=>{ST.opt[k]=cb?e.target.checked:e.target.value}};
@@ -112,19 +179,21 @@ function buildSide(sd,si,warn){const side=ST[sd],units=[],byEntry=[];
   if(!N(def.hp))warn.add(sh.name);const sq=sh.kind==='전투기'?Math.max(1,N(sh.squad)):1;
   const b={d:N(e.own.d)+(air?N(e.car.d):0),c:N(e.own.c)+(air?N(e.car.c):0),u:N(e.own.u)+(air?N(e.car.u):0),r:N(e.own.r)+(air?N(e.car.r):0),hp:N(e.own.hp)+(air?N(e.car.hp):0)};
   const list=used(sh,{variant:e.variant||'',pick:{},off:{}})||[];const cnt=Math.max(1,Math.floor(N(e.count)||1));
-  for(let k=0;k<cnt;k++){const hpMax=Math.max(1,N(def.hp)*(1+b.hp/100)*sq);
-   const u={side:si,ei,label:(sh.name)+(cnt>1?' #'+(k+1):''),kind:sh.kind,air,sq,hpMax,hp:hpMax,armor:N(def.armor)+N(e.own.ar),shield:N(def.shield)+N(e.own.sh),evade:N(def.evade),
-    row:air?'':(e.row||def.row||defaultRow(sh.kind)),icpt:N(def.icpt)/100,icptScope:def.icptScope||'',airType:def.airType==='독립형'?'독립형':'왕복형',alive:true,b,deadAt:null,systems:[],weps:[],carrier:null,phase:null,pt:0};
-   list.forEach(sy=>{const ty=sy.sysType||(/^M1?$/.test(sy.label)?'주무기':'무기');const s={label:sy.label,type:ty,hpMax:N(sy.sysHp),hp:N(sy.sysHp),off:false,rt:0,left:2,noT:false};u.systems.push(s);
-    (sy.weapons||[]).forEach(w=>{if(!w.ship&&!w.aa)return;u.weps.push({sys:s,ship:w.ship,aa:w.aa,rep:!!(w.ship&&w.ship.wk==='수리 무인기'),target:null,lockT:0,cdT:0,burst:0,shotT:0,iv:0,keep:false,cm:null})})});
+  const M=techMods(def.gid,e.tech||{}),MS=M.ship;
+  for(let k=0;k<cnt;k++){const hpMax=Math.max(1,N(def.hp)*(1+(b.hp+N(MS.hp))/100)*sq);
+   const u={side:si,ei,M,label:(sh.name)+(cnt>1?' #'+(k+1):''),kind:sh.kind,air,sq,hpMax,hp:hpMax,armor:N(def.armor)+N(e.own.ar)+N(MS.armor),shield:N(def.shield)+N(e.own.sh)+N(MS.shield),evade:N(def.evade)+N(MS.evade),evM:N(MS.evM),evT:N(MS.evT),evD:N(MS.evD),rep:N(MS.repair),
+    row:air?'':(e.row||def.row||defaultRow(sh.kind)),icpt:(N(def.icpt)+N(MS.icpt))/100,icptScope:def.icptScope||(N(MS.icpt)?'자신':''),airType:def.airType==='독립형'?'독립형':'왕복형',alive:true,b,deadAt:null,systems:[],weps:[],carrier:null,phase:null,pt:0};
+   list.forEach(sy=>{const ty=sy.sysType||(/^M1?$/.test(sy.label)?'주무기':'무기');const sh_=N(sy.sysHp)*(1+N(MS.syshp)/100);const s={label:sy.label,type:ty,hpMax:sh_,hp:sh_,off:false,rt:0,left:2,noT:false};u.systems.push(s);
+    (sy.weapons||[]).forEach(w=>{if(!w.ship&&!w.aa)return;u.weps.push({sys:s,gsys:sy.gsys,mc:new Map(),ship:w.ship,aa:w.aa,rep:!!(w.ship&&w.ship.wk==='수리 무인기'),target:null,lockT:0,cdT:0,burst:0,shotT:0,iv:0,keep:false,cm:null})})});
    [['armorSysHp','장갑',0],['powerSysHp','동력',0],['cmdSysHp','지휘',3],['energySysHp','에너지',0],['hangarSysHp','격납고',2]].forEach(([f,t,l])=>{const h=N(def[f]);if(h)u.systems.push({label:t,type:t,hpMax:h,hp:h,off:false,rt:0,left:l,noT:false})});
    if(air)initAir(u);units.push(u);byEntry[ei].push(u)}});
  side.entries.forEach((e,ei)=>{if(e.carrier===''||e.carrier===undefined)return;const cs_=byEntry[+e.carrier]||[];if(!cs_.length)return;byEntry[ei].forEach((u,k)=>{u.carrier=cs_[k%cs_.length]})});
  return units}
 function mainMode(u){const w=u.weps.find(x=>x.ship&&!x.rep)||u.weps.find(x=>x.aa);return w?(w.ship&&!w.rep?w.ship:w.aa):null}
-function initAir(u){const m=mainMode(u)||{};let out=N(m.out),inb=N(m.inb);if(!out&&!inb){out=inb=N(m.roundtrip)/2}
- const tot=out+inb;if(tot>0){const t2=Math.max(1,tot*(1-u.b.r/100));out=out*t2/tot;inb=inb*t2/tot}
- u.tOut=out;u.tIn=inb;u.tAtk=Math.max(.5,N(m.duration)*(1-u.b.u/100));u.tCd=N(m.cooldown)*(1-u.b.c/100);u.tLock=N(m.lock);u.phase='lock';u.pt=u.tLock}
+const wm=(u,w,m,tg)=>{const k=(m===w.aa?'a':'s')+(tg?tg.kind:'');let c=w.mc.get(k);if(!c){c=wMods(u.M,w.gsys,m,tg&&tg.kind);w.mc.set(k,c)}return c};
+function initAir(u){const m=mainMode(u)||{};const mw=u.weps.find(w=>w.ship===m||w.aa===m);const o=mw?wm(u,mw,m,null):{rt:0,cd:0,dur:0,lockT:0};let out=N(m.out),inb=N(m.inb);if(!out&&!inb){out=inb=N(m.roundtrip)/2}
+ const tot=out+inb;if(tot>0){const t2=Math.max(1,tot*(1-(u.b.r+o.rt)/100));out=out*t2/tot;inb=inb*t2/tot}
+ u.tOut=out;u.tIn=inb;u.tAtk=Math.max(.5,N(m.duration)*(1-(u.b.u+o.dur)/100));u.tCd=N(m.cooldown)*(1-(u.b.c+o.cd)/100);u.tLock=N(m.lock)*(1-o.lockT/100);u.phase='lock';u.pt=u.tLock}
 const tgt=e=>e.alive&&(!e.air||e.phase==='out'||e.phase==='atk'||e.phase==='field');
 
 function simulate(opt){const warn=new Set();const sides=[buildSide('A',0,warn),buildSide('B',1,warn)];const SO=[ST.A.opt,ST.B.opt];
@@ -147,28 +216,28 @@ function simulate(opt){const warn=new Set();const sides=[buildSide('A',0,warn),b
   return null}
  function pickRep(u){const c=sides[u.side].filter(e=>e.alive&&!e.air&&e.hp<e.hpMax);if(!c.length)return null;return c.reduce((a,b)=>a.hp/a.hpMax<=b.hp/b.hpMax?a:b)}
  function shot(u,w,tg){const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;
-  if(w.rep){tg.hp=Math.min(tg.hpMax,tg.hp+N(m.damage)*(1+u.b.d/100)*(N(m.weapons)||1)*u.sq);return}
-  let raw=N(m.damage)*(1+u.b.d/100);if(N(m.crit))raw*=1+N(m.crit)/100*N(m.critDmg)/100;
-  let hit=1;if(opt.hitOn){const h=m[hitKey(tg.kind)];const base=(h===undefined||h==='')?100:N(h);hit=Math.min(.95,Math.max(0,base/100*(1+N(SO[u.side].hit)/100-effEv(tg)/100)))}
-  let icf=1;if(LAUNCH.has(m.wk)&&!tg.air)sides[tg.side].forEach(d=>{if(!d.alive||d.air||!d.icpt)return;if((d.icptScope==='자신'&&d===tg)||(d.icptScope==='동일 열'&&d.row===tg.row)||d.icptScope==='전체')icf*=1-d.icpt});
+  if(w.rep){tg.hp=Math.min(tg.hpMax,tg.hp+N(m.damage)*(1+u.b.d/100)*(1+u.rep/100)*(N(m.weapons)||1)*u.sq);return}
+  const o=wm(u,w,m,tg);let raw=N(m.damage)*(1+(u.b.d+o.dmg)/100);const cr=N(m.crit)+o.crit,cdm=(N(m.critDmg)||o.critD)+o.critDmg;if(cr)raw*=1+cr/100*cdm/100;
+  let hit=1;if(opt.hitOn){const h=m[hitKey(tg.kind)];const base=(h===undefined||h==='')?100:N(h);const evx=LAUNCH.has(m.wk)?(m.wk==='어뢰'?tg.evT:tg.evM):DIRECT.has(m.wk||'')?tg.evD:0;hit=Math.min(.95,Math.max(0,base/100*(1+(N(SO[u.side].hit)+o.hit)/100-(effEv(tg)+N(evx))/100)))}
+  let icf=1;if(LAUNCH.has(m.wk)&&!tg.air)sides[tg.side].forEach(d=>{if(!d.alive||d.air||!d.icpt)return;if((d.icptScope==='자신'&&d===tg)||(d.icptScope==='동일 열'&&d.row===tg.row)||d.icptScope==='전체')icf*=1-Math.min(.95,d.icpt)*(1-o.antiIcpt/100)});
   const so=SO[u.side],ar=Math.max(0,tg.armor-N(so.debAr)),sh=Math.min(100,Math.max(0,tg.shield-N(so.debSh)));
   const per=m.type==='energy'?raw*(1-sh/100):Math.max(raw-ar,raw*.1);
   let x=per*(N(m.weapons)||1)*u.sq*hit*icf;if(tg.air)x*=N(m.coop||100)/100*(opt.hitOn?1:aaRate(u.kind));
   const p=opt.sysOn&&!tg.air?Math.min(1,N(m.sysEff)/100):0;
   if(p>0&&sysHit(tg,x*p*(N(m.sysCoef)||1.5)))hurt(tg,x*(1-p));else hurt(tg,x)}
- const cdOf=(u,m)=>Math.max(.01,N(m.cooldown)*(1-u.b.c/100));
- const durOf=(u,m)=>Math.max(0,N(m.duration)*(1-u.b.u/100));
+ const cdOf=(u,w,m)=>Math.max(.01,N(m.cooldown)*(1-(u.b.c+wm(u,w,m,null).cd)/100));
+ const durOf=(u,w,m)=>Math.max(0,N(m.duration)*(1-(u.b.u+wm(u,w,m,null).dur)/100));
  function fireLoop(u,w){while(w.burst>0&&w.shotT<=1e-9){const tg=w.target;if(!tg||!tg.alive||(!w.rep&&!tgt(tg))){w.burst=0;break}shot(u,w,tg);w.burst--;w.shotT+=w.iv;if(!tg.alive){w.burst=0;w.target=null}}
-  if(w.burst<=0&&w.cm){w.cdT=cdOf(u,w.cm);w.cm=null;if(w.rep)w.target=null}}
- function startBurst(u,w,dur){const tg=w.target;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;const n=Math.max(1,Math.round(N(m.attacks)||1));w.cm=m;w.burst=n;w.iv=(dur===undefined?durOf(u,m):dur)/n;w.shotT=0;fireLoop(u,w)}
+  if(w.burst<=0&&w.cm){w.cdT=cdOf(u,w,w.cm);w.cm=null;if(w.rep)w.target=null}}
+ function startBurst(u,w,dur){const tg=w.target;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;const n=Math.max(1,Math.round(N(m.attacks)||1));w.cm=m;w.burst=n;w.iv=(dur===undefined?durOf(u,w,m):dur)/n;w.shotT=0;fireLoop(u,w)}
  function stepW(u,w){if(w.sys.off){w.burst=0;w.cm=null;return}
   if(w.target){const tg=w.target;if(!tg.alive||(w.rep&&tg.hp>=tg.hpMax&&w.burst<=0))w.target=null;else if(!w.rep&&!tgt(tg)&&!w.keep){w.target=null;w.burst=0}}
-  if(!w.target&&w.burst<=0){const tg=w.rep?pickRep(u):pick(u,w);if(tg){w.target=tg;w.keep=false;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);w.lockT=N(m&&m.lock)}}
+  if(!w.target&&w.burst<=0){const tg=w.rep?pickRep(u):pick(u,w);if(tg){w.target=tg;w.keep=false;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);w.lockT=m?N(m.lock)*(1-wm(u,w,m,null).lockT/100):0}}
   if(opt.overlap||w.lockT<=0)w.cdT=Math.max(0,w.cdT-DT);
   if(w.lockT>0){w.lockT-=DT;return}
   if(!w.target||(!w.rep&&!tgt(w.target)))return;
   if(w.burst>0){w.shotT-=DT;fireLoop(u,w)}else if(w.cdT<=0)startBurst(u,w)}
- function release(u){all.forEach(x=>{if(!x.alive||x.side===u.side)return;x.weps.forEach(w=>{if(w.target===u){const le=N(w.aa&&w.aa.lockEff)/100;if(Math.random()<le){w.keep=true}else{w.target=null;w.keep=false}w.burst=0;w.cm=null}})})}
+ function release(u){all.forEach(x=>{if(!x.alive||x.side===u.side)return;x.weps.forEach(w=>{if(w.target===u){const le=w.aa?(N(w.aa.lockEff)+wm(x,w,w.aa,null).lockEff)/100:0;if(Math.random()<le){w.keep=true}else{w.target=null;w.keep=false}w.burst=0;w.cm=null}})})}
  const hangarOff=u=>u.carrier&&u.carrier.systems.some(s=>s.type==='격납고'&&s.off)&&!u.carrier.systems.some(s=>s.type==='격납고'&&!s.off);
  function stepAir(u){
   if(u.airType==='독립형'){if(u.phase==='lock'){u.weps.forEach(w=>{if(!w.target)w.target=pick(u,w)});u.pt-=DT;if(u.pt<=0){u.phase='out';u.pt=u.tOut}}

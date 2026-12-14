@@ -36,7 +36,8 @@
       }
      ],
      "sysHp": 19800,
-     "sysType": "주무기"
+     "sysType": "주무기",
+     "gsys": "6040101"
     },
     {
      "label": "M2",
@@ -67,7 +68,8 @@
       }
      ],
      "sysHp": 19800,
-     "sysType": "주무기"
+     "sysType": "주무기",
+     "gsys": "6040102"
     },
     {
      "label": "A1",
@@ -96,7 +98,8 @@
       }
      ],
      "sysHp": 19800,
-     "sysType": "무기"
+     "sysType": "무기",
+     "gsys": "6040103"
     },
     {
      "label": "A2",
@@ -164,10 +167,11 @@
       }
      ],
      "sysHp": 19800,
-     "sysType": "무기"
+     "sysType": "무기",
+     "gsys": "6040104"
     }
    ],
-   "updatedAt": 1797234995506,
+   "updatedAt": 1797235856585,
    "def": {
     "hp": 141550,
     "armor": 160,
@@ -178,7 +182,11 @@
     "powerSysHp": 18000,
     "cmdSysHp": 18000,
     "energySysHp": 15750,
-    "hangarSysHp": 18000
+    "hangarSysHp": 18000,
+    "gid": "60401",
+    "role": "딜러-메인딜",
+    "icpt": 15,
+    "icptScope": "자신"
    }
   },
   {
@@ -216,7 +224,8 @@
       }
      ],
      "sysHp": 3250,
-     "sysType": "주무기"
+     "sysType": "주무기",
+     "gsys": "3040101"
     },
     {
      "label": "A",
@@ -264,7 +273,8 @@
       }
      ],
      "sysHp": 2700,
-     "sysType": "무기"
+     "sysType": "무기",
+     "gsys": "3040102"
     }
    ],
    "variants": [
@@ -297,7 +307,8 @@
         }
        ],
        "sysHp": 3250,
-       "sysType": "주무기"
+       "sysType": "주무기",
+       "gsys": "3040201"
       },
       {
        "label": "A",
@@ -345,7 +356,8 @@
         }
        ],
        "sysHp": 2700,
-       "sysType": "무기"
+       "sysType": "무기",
+       "gsys": "3040202"
       }
      ],
      "def": {
@@ -357,12 +369,14 @@
       "armorSysHp": 3950,
       "powerSysHp": 3600,
       "cmdSysHp": 2500,
-      "energySysHp": 2150
+      "energySysHp": 2150,
+      "gid": "30402",
+      "role": "딜러-메인딜"
      }
     }
    ],
    "vlabel": "A 특수",
-   "updatedAt": 1797234995506,
+   "updatedAt": 1797235856585,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -372,7 +386,9 @@
     "armorSysHp": 3950,
     "powerSysHp": 3600,
     "cmdSysHp": 2500,
-    "energySysHp": 2150
+    "energySysHp": 2150,
+    "gid": "30401",
+    "role": "딜러-메인딜"
    }
   },
   {
@@ -429,7 +445,8 @@
       }
      ],
      "sysHp": 3750,
-     "sysType": "주무기"
+     "sysType": "주무기",
+     "gsys": "3190101"
     },
     {
      "label": "A",
@@ -477,7 +494,8 @@
       }
      ],
      "sysHp": 2700,
-     "sysType": "무기"
+     "sysType": "무기",
+     "gsys": "3190102"
     }
    ],
    "variants": [
@@ -511,7 +529,8 @@
         }
        ],
        "sysHp": 3750,
-       "sysType": "주무기"
+       "sysType": "주무기",
+       "gsys": "3190201"
       },
       {
        "label": "A",
@@ -540,7 +559,8 @@
         }
        ],
        "sysHp": 2700,
-       "sysType": "무기"
+       "sysType": "무기",
+       "gsys": "3190202"
       }
      ],
      "def": {
@@ -552,12 +572,14 @@
       "armorSysHp": 3950,
       "powerSysHp": 3600,
       "cmdSysHp": 3750,
-      "energySysHp": 2150
+      "energySysHp": 2150,
+      "gid": "31902",
+      "role": "주력-메인딜"
      }
     }
    ],
    "vlabel": "A 돌격",
-   "updatedAt": 1797234995506,
+   "updatedAt": 1797235856585,
    "def": {
     "hp": 13400,
     "armor": 5,
@@ -567,7 +589,9 @@
     "armorSysHp": 3950,
     "powerSysHp": 3600,
     "cmdSysHp": 3750,
-    "energySysHp": 2150
+    "energySysHp": 2150,
+    "gid": "31901",
+    "role": "주력-서브딜"
    }
   },
   {
@@ -624,7 +648,8 @@
       }
      ],
      "sysHp": 2700,
-     "sysType": "주무기"
+     "sysType": "주무기",
+     "gsys": "3010101"
     }
    ],
    "variants": [
@@ -696,7 +721,8 @@
         }
        ],
        "sysHp": 3600,
-       "sysType": "주무기"
+       "sysType": "주무기",
+       "gsys": "3010201"
       }
      ],
      "def": {
@@ -708,7 +734,9 @@
       "armorSysHp": 4300,
       "powerSysHp": 2900,
       "cmdSysHp": 2150,
-      "energySysHp": 2150
+      "energySysHp": 2150,
+      "gid": "30102",
+      "role": "탱커-서브탱"
      }
     },
     {
@@ -780,7 +808,8 @@
         }
        ],
        "sysHp": 3050,
-       "sysType": "주무기"
+       "sysType": "주무기",
+       "gsys": "3010301"
       }
      ],
      "def": {
@@ -792,12 +821,14 @@
       "armorSysHp": 2150,
       "powerSysHp": 4300,
       "cmdSysHp": 2150,
-      "energySysHp": 1800
+      "energySysHp": 1800,
+      "gid": "30103",
+      "role": "특수-视野정찰"
      }
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797234995506,
+   "updatedAt": 1797235856585,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -807,7 +838,9 @@
     "armorSysHp": 2500,
     "powerSysHp": 2500,
     "cmdSysHp": 2150,
-    "energySysHp": 1800
+    "energySysHp": 1800,
+    "gid": "30101",
+    "role": "딜러-서브딜"
    }
   }
  ],
