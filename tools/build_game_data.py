@@ -138,7 +138,8 @@ for sid, v in D.items():
             docks.append({'sys': str(int(sid) * 100 + int(dk)), 't': md.get('t'), 'l': md.get('l'), 'c': md.get('c'), 'm': md.get('m')})
     air_size = 0
     if kind == '전투기':
-        air_size = 1 if re.search(r'轻型|拦截机|侦察机|战斗机', name) and not re.search(r'攻击|轰炸', name) else 3 if re.search(r'重型|轰炸', name) else 2
+        mm = re.search(r'(轻型|中型|大型)战机用[^"]{0,8}矢量引擎', json.dumps(v, ensure_ascii=False))
+        air_size = {'轻型': 1, '中型': 2, '大型': 3}[mm.group(1)] if mm else 2
     out.append({'id': sid, 'name': name, 'kind': kind, 'row': row,
                 'hp': b.get('hp'), 'armor': b.get('resist'), 'shield': b.get('shield'),
                 'energyResist': b.get('resist_energy'), 'systems': systems, 'weapons': weps, 'groups': groups, 'docks': docks, 'airSize': air_size})

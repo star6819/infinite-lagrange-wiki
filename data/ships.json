@@ -171,7 +171,7 @@
      "gsys": "6040104"
     }
    ],
-   "updatedAt": 1797239704801,
+   "updatedAt": 1797241161770,
    "def": {
     "hp": 141550,
     "armor": 160,
@@ -445,7 +445,7 @@
     }
    ],
    "vlabel": "A 특수",
-   "updatedAt": 1797239704801,
+   "updatedAt": 1797241161770,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -662,7 +662,7 @@
     }
    ],
    "vlabel": "A 돌격",
-   "updatedAt": 1797239704801,
+   "updatedAt": 1797241161770,
    "def": {
     "hp": 13400,
     "armor": 5,
@@ -930,7 +930,7 @@
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797239704801,
+   "updatedAt": 1797241161770,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -953,7 +953,7 @@
    }
   },
   {
-   "id": "e92d243b-3b1e-4828-ae25-6c29ecea67aa",
+   "id": "c261d632-8779-4ce2-b572-7792ec73d6c6",
    "name": "SC002-양자 정찰기",
    "kind": "전투기",
    "squad": "1",
@@ -1047,10 +1047,10 @@
     "powerSysHp": 1150,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "4198dbd5-f3e6-4c73-ac0e-846c7de44873",
+   "id": "85c92ae4-b27b-43af-9b7b-e7e87f94a8ac",
    "name": "샌드레이크-대기권 요격기",
    "kind": "전투기",
    "squad": "1",
@@ -1147,10 +1147,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "0a4658e1-60ad-4bd8-a3e7-103f6decff43",
+   "id": "6cbfc6c9-1719-490a-b2f5-14e37a89e1a7",
    "name": "불프로그-양서 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -1205,16 +1205,16 @@
     "co": "노마 운송",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #10801 牛蛙型-两栖轰炸机 (이름 자동 번역)",
     "armorSysHp": 2900,
     "powerSysHp": 1950,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "0467b3cb-844d-4312-8b70-5ed8a3586c3f",
+   "id": "3dce0031-2d4e-44b1-ae3c-2ab1ca991075",
    "name": "스트릭스 A100-합동 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1296,10 +1296,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "c9b5e252-3c5d-4cad-822a-93c120bbd0bf",
+   "id": "77cc6eff-74fc-47bc-acc9-fce545e29744",
    "name": "아스트로 트레이서-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1373,10 +1373,10 @@
     "powerSysHp": 3100,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "f4fba1fb-20f4-4d84-8fba-ef1e9297cb40",
+   "id": "da9fa86f-f344-45f6-99bd-8429b344d205",
    "name": "하이레딘의 충성-펄스 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -1444,16 +1444,16 @@
     "co": "하이레딘 가문",
     "flag": [],
     "docks": [],
-    "airSize": 1,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #11301 海氏追随者型-脉冲战斗机 (이름 자동 번역)",
     "armorSysHp": 3750,
     "powerSysHp": 3850,
     "cmdSysHp": 2900
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "821fa807-67ac-4115-b581-374b97134717",
+   "id": "7c9f404e-ee68-4868-8594-3f7fcae4ea72",
    "name": "밸런서 앤더슨 SC020-정찰기",
    "kind": "전투기",
    "squad": "1",
@@ -1547,10 +1547,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "fb1b6c65-e9ba-45e3-9f0b-aaf16d700269",
+   "id": "d6f06642-a91b-43cc-b60f-c1a26d5f160a",
    "name": "비타스 A021-중형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1653,16 +1653,16 @@
     "co": "안토니우스",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #11501 维塔斯A021-重型攻击机 (이름 자동 번역)",
     "armorSysHp": 2700,
     "powerSysHp": 2700,
     "cmdSysHp": 2700
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "3704e6c7-a1d9-452d-bb04-095907ffbdcc",
+   "id": "9fe4d007-61d4-4091-8e6c-c2844eed8d3e",
    "name": "비타스 B010-폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -1740,16 +1740,16 @@
     "co": "안토니우스",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #11601 维塔斯-B010-轰炸机 (이름 자동 번역)",
     "armorSysHp": 3250,
     "powerSysHp": 2950,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "ffc80d29-0478-4ff4-8362-05ec2ff77ffa",
+   "id": "7b488115-74bb-4323-abe6-11fcbefaaf57",
    "name": "B192 뉴랜드-중형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1832,16 +1832,16 @@
     "co": "목성 공업",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #11701 B192新大地-重型攻击机 (이름 자동 번역)",
     "armorSysHp": 1800,
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "a02fa4ba-8fb8-4551-8bb1-cdb5c6f5c456",
+   "id": "4b1997ce-5384-41c0-9312-a197d6f26987",
    "name": "스포어 A404-경형 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -1923,10 +1923,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 2050
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "501d723c-d338-498d-acfe-56958d6c290f",
+   "id": "1bbd09cf-e4d7-494f-bf1d-cf351f3c6999",
    "name": "스팅레이-어뢰 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -2019,16 +2019,16 @@
     "co": "목성 공업",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #11901 刺鳐-鱼雷轰炸机 (이름 자동 번역)",
     "armorSysHp": 2250,
     "powerSysHp": 2250,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "bd932b98-cb86-4ac1-b492-29cab7561feb",
+   "id": "45c6e78a-80f5-4f6b-85f0-c0df095a5749",
    "name": "잠비야 Aer410-강습 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2126,10 +2126,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "5977134f-72d9-41db-b57f-7889523e8ffb",
+   "id": "42ddc711-f340-4dff-9cd1-cfdf829088e2",
    "name": "미스트랄-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2211,10 +2211,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "57974ab1-ade2-4f3a-9f62-75fc35529327",
+   "id": "70f69661-2d54-4b8b-b701-ba9e71ccd28d",
    "name": "AT021-펄스 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2310,7 +2310,7 @@
     "cmdSysHp": 2950,
     "energySysHp": 2250
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 펄스",
    "variants": [
     {
@@ -2484,7 +2484,7 @@
       "co": "미앙 공약",
       "flag": [],
       "docks": [],
-      "airSize": 3,
+      "airSize": 2,
       "src": "비리비리 위키 공식 설정 덤프 #12503 AT021-重型攻击机 (이름 자동 번역)",
       "armorSysHp": 1800,
       "powerSysHp": 1800,
@@ -2494,7 +2494,7 @@
    ]
   },
   {
-   "id": "f7765acb-485b-4114-a21a-caa6d9927582",
+   "id": "ac686d75-c6f8-4c1b-9aee-173049655854",
    "name": "BR050-표준 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -2547,13 +2547,13 @@
     "co": "미앙 공약",
     "flag": [],
     "docks": [],
-    "airSize": 3,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #12601 BR050-标准轰炸机 (이름 자동 번역)",
     "armorSysHp": 1800,
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 표준",
    "variants": [
     {
@@ -2619,7 +2619,7 @@
       "co": "미앙 공약",
       "flag": [],
       "docks": [],
-      "airSize": 3,
+      "airSize": 2,
       "src": "비리비리 위키 공식 설정 덤프 #12602 BR050-多用途轰炸机 (이름 자동 번역)",
       "armorSysHp": 1800,
       "powerSysHp": 1800,
@@ -2673,7 +2673,7 @@
       "co": "미앙 공약",
       "flag": [],
       "docks": [],
-      "airSize": 3,
+      "airSize": 2,
       "src": "비리비리 위키 공식 설정 덤프 #12603 BR050-鱼雷轰炸机 (이름 자동 번역)",
       "armorSysHp": 1800,
       "powerSysHp": 1800,
@@ -2683,7 +2683,7 @@
    ]
   },
   {
-   "id": "1d39c570-058f-406a-bfbf-4ad42d39efc6",
+   "id": "455492e4-c805-48a5-9272-2cc3493d40c5",
    "name": "썬더볼트 V022-경형 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -2755,13 +2755,13 @@
     "co": "레이훠 과학",
     "flag": [],
     "docks": [],
-    "airSize": 1,
+    "airSize": 2,
     "src": "비리비리 위키 공식 설정 덤프 #12801 雷火V022-轻型战斗机 (이름 자동 번역)",
     "armorSysHp": 1800,
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -2832,7 +2832,7 @@
       "co": "레이훠 과학",
       "flag": [],
       "docks": [],
-      "airSize": 1,
+      "airSize": 2,
       "src": "비리비리 위키 공식 설정 덤프 #12802 雷火V022-特种战斗机 (이름 자동 번역)",
       "armorSysHp": 1800,
       "powerSysHp": 1800,
@@ -2911,7 +2911,7 @@
       "co": "레이훠 과학",
       "flag": [],
       "docks": [],
-      "airSize": 1,
+      "airSize": 2,
       "src": "비리비리 위키 공식 설정 덤프 #12803 雷火V022-两栖战斗机 (이름 자동 번역)",
       "armorSysHp": 1800,
       "powerSysHp": 1800,
@@ -2921,7 +2921,7 @@
    ]
   },
   {
-   "id": "46050cd8-13cd-41a6-ae30-d16fc9bd7219",
+   "id": "1327077d-0a70-4d70-889d-7bfb4d65f346",
    "name": "메라크-경형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2978,7 +2978,7 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -3038,7 +3038,7 @@
    ]
   },
   {
-   "id": "44b4a075-2c46-40b7-bbc5-12b5234b4b88",
+   "id": "35bcfefd-8c2f-48f2-aef0-a48d7f4d444b",
    "name": "A101 래셔널-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -3136,10 +3136,10 @@
     "powerSysHp": 1550,
     "cmdSysHp": 1550
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "21628ec4-de04-4fbb-bcd8-96a847dfa85e",
+   "id": "ec5afcb7-abff-4112-9d8e-510a1f850f8f",
    "name": "A101 래셔널-TE 전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -3237,10 +3237,10 @@
     "powerSysHp": 1550,
     "cmdSysHp": 1550
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "63c56292-a385-444a-b1a7-626de56d107e",
+   "id": "63b9c83b-2fc2-4390-83a3-c170ff5a2aa5",
    "name": "사일런트 어새신-장갑 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3295,7 +3295,7 @@
     "powerSysHp": 2150,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 장갑",
    "variants": [
     {
@@ -3353,7 +3353,7 @@
    ]
   },
   {
-   "id": "730b10e4-6e0f-4000-9098-f5d1dbf8a5a9",
+   "id": "062e534f-857a-4316-b746-8808b1c7a913",
    "name": "CV-II003-경형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3447,10 +3447,10 @@
     "powerSysHp": 1350,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "676fcfce-0d2d-4b68-99a0-862b02055ae6",
+   "id": "46f47cba-6831-48e2-ad82-f5702070b144",
    "name": "레드비스트 7-13-미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -3524,7 +3524,7 @@
     "powerSysHp": 2050,
     "cmdSysHp": 1350
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 미사일정",
    "variants": [
     {
@@ -3601,7 +3601,7 @@
    ]
   },
   {
-   "id": "83d05986-7da6-4795-a1eb-be3f6527efa3",
+   "id": "b43e51ac-de0f-41cf-afa0-f2e17dd99bb2",
    "name": "셀룰러 디펜더-중형 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -3739,10 +3739,10 @@
     "powerSysHp": 2050,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "78b39504-93eb-452e-bb66-ce27fb9449c3",
+   "id": "8aa1ecfb-ff90-4836-82ba-07b858fc183c",
    "name": "네뷸라 체이서-중형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3880,7 +3880,7 @@
     "powerSysHp": 2050,
     "cmdSysHp": 2450
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -3987,7 +3987,7 @@
    ]
   },
   {
-   "id": "55e4dba7-66f1-4da2-b8ae-12906ed4d3b1",
+   "id": "5c7dff50-35fb-46cd-a803-ee598259dc9e",
    "name": "보이드 엘핀-스텔스 미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -4119,10 +4119,10 @@
     "powerSysHp": 2150,
     "cmdSysHp": 2150
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "9637f187-7449-4106-b89c-d8df1b707b2f",
+   "id": "de04d39d-ebff-453f-acce-2eaf1acc94c6",
    "name": "CV-M011-중형 미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -4227,7 +4227,7 @@
     "powerSysHp": 2450,
     "cmdSysHp": 2050
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -4452,7 +4452,7 @@
    ]
   },
   {
-   "id": "cd3cc8ba-0777-418d-8eea-cf50129c0af7",
+   "id": "ce133509-3bcd-454c-bc71-e0d596844722",
    "name": "와일드파이어-어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -4509,10 +4509,10 @@
     "powerSysHp": 1450,
     "cmdSysHp": 1450
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "bfc05304-b658-4af7-a785-9b4179b277cb",
+   "id": "2b66f3dc-b7ed-4e82-858c-e14747141938",
    "name": "CV-T800-펄스 포정",
    "kind": "호위정",
    "squad": "1",
@@ -4586,10 +4586,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "a91a042d-7a3b-4b31-9f2a-1eeaa21af387",
+   "id": "0e42ff22-ee6d-4133-9bea-96e12d22aaae",
    "name": "S-레비 9-중형 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -4646,10 +4646,10 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "87f2fa5a-e909-4786-bc4c-783d1ac74a5f",
+   "id": "7a44be60-450e-4402-b7b7-231a46a06382",
    "name": "헤일밥-지원 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4704,7 +4704,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 지원",
    "variants": [
     {
@@ -4762,7 +4762,7 @@
    ]
   },
   {
-   "id": "a8a0724e-2846-498a-950e-d82a9ac35125",
+   "id": "060a8a85-4d0b-4289-8d80-29ca9479bba5",
    "name": "템펠 1-정보 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4856,7 +4856,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 정보",
    "variants": [
     {
@@ -4933,7 +4933,7 @@
    ]
   },
   {
-   "id": "94120f9c-2fd8-4ac7-ad43-5c5e8e56f626",
+   "id": "53d46c21-2f2e-48e6-90fe-595ccae3dd20",
    "name": "와일드파이어-전술 어뢰 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4988,7 +4988,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 전술 어뢰",
    "variants": [
     {
@@ -5065,7 +5065,7 @@
    ]
   },
   {
-   "id": "103bcf8b-ce14-4ab0-ad9f-2b60fba61392",
+   "id": "812b7a7f-5cae-4643-9295-c61ec63c8b87",
    "name": "섀도 오브 더 솜-장갑 비행 전차",
    "kind": "호위정",
    "squad": "1",
@@ -5120,10 +5120,10 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "cb1dc12b-db3b-487f-bc2d-09def45ca381",
+   "id": "f7fa41b3-aff7-4064-a269-3ead1615b2f9",
    "name": "펙다-중형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -5230,7 +5230,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -5340,7 +5340,7 @@
    ]
   },
   {
-   "id": "cb1391f5-1d9d-4120-9026-8da34bcae00b",
+   "id": "13b600dc-899c-48fe-9ba0-8a9dd041ff9e",
    "name": "스카이랜스-전술 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -5399,7 +5399,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 전술",
    "variants": [
     {
@@ -5459,7 +5459,7 @@
    ]
   },
   {
-   "id": "486e714f-482f-4794-a517-49d51c5f3ed2",
+   "id": "408cbd30-b415-44ff-8588-ef78ce51913b",
    "name": "와일드파이어-TE 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -5516,10 +5516,10 @@
     "powerSysHp": 1450,
     "cmdSysHp": 1450
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "a07076da-6c1c-4384-99d2-490a3ad14a6c",
+   "id": "7a729918-f20b-4890-839a-bed6617b88c4",
    "name": "마레 트랑퀼리타티스급-미사일 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -5645,7 +5645,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2900
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 미사일",
    "variants": [
     {
@@ -5882,7 +5882,7 @@
    ]
   },
   {
-   "id": "39fe6e96-ff2d-4aa1-8b4f-fb36e558cd30",
+   "id": "c2cfa3e4-5b58-4a76-a902-414b140b8b23",
    "name": "마레 누비움급-경형 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -5970,7 +5970,7 @@
     "cmdSysHp": 3350,
     "energySysHp": 2150
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -6079,7 +6079,7 @@
    ]
   },
   {
-   "id": "a07c508f-2892-4475-b877-bf4c8dda11b1",
+   "id": "3a2d4265-5994-41a7-a8db-22cd22fed996",
    "name": "루비급-중형 레일건 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -6186,7 +6186,7 @@
     "cmdSysHp": 3600,
     "energySysHp": 3600
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형 레일건",
    "variants": [
     {
@@ -6390,7 +6390,7 @@
    ]
   },
   {
-   "id": "adbaf046-cef8-4d91-a2b5-a022342f2f75",
+   "id": "181a778b-58c3-480c-8e2c-3e0bfb8263cf",
    "name": "노마 330급-경형 무장 조사선",
    "kind": "호위함",
    "squad": "1",
@@ -6468,10 +6468,10 @@
     "cmdSysHp": 2700,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "2604c632-d22d-4eaf-a473-1e0b111ff5ac",
+   "id": "dac2e704-ef70-447f-9657-24b62fc73382",
    "name": "노마 M470급-중형 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -6578,7 +6578,7 @@
     "cmdSysHp": 2900,
     "energySysHp": 2900
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -6791,7 +6791,7 @@
    ]
   },
   {
-   "id": "d09dea2c-494a-49b3-8d7e-0d5b6da7a617",
+   "id": "af1e691b-7b8a-4833-8578-42b51a592631",
    "name": "칼리라인급-정찰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -6896,7 +6896,7 @@
     "cmdSysHp": 3150,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 정찰",
    "variants": [
     {
@@ -7121,7 +7121,7 @@
    ]
   },
   {
-   "id": "411f511d-268c-49e1-8aea-a893ae0126a1",
+   "id": "880e2a7c-0e30-46ed-a0c4-f761a1bd8d0b",
    "name": "홀리 소울급-중형 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7219,7 +7219,7 @@
     "cmdSysHp": 5050,
     "energySysHp": 5050
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -7311,7 +7311,7 @@
    ]
   },
   {
-   "id": "0a9d7c5f-86cd-4de7-9d1a-69054a7a22c0",
+   "id": "6c037c5b-6cdd-4926-9a8f-4d1d421b1a29",
    "name": "마레 세레니타티스급-중형 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7420,7 +7420,7 @@
     "cmdSysHp": 4950,
     "energySysHp": 3250
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -7653,7 +7653,7 @@
    ]
   },
   {
-   "id": "a64accb8-a532-4a0c-87b7-8697ee9406b8",
+   "id": "af3d20bc-d15d-464b-9c4b-585a5004dd29",
    "name": "마레 임브리움급-돌격 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7763,7 +7763,7 @@
     "cmdSysHp": 4400,
     "energySysHp": 3500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 돌격",
    "variants": [
     {
@@ -7862,7 +7862,7 @@
    ]
   },
   {
-   "id": "1da3bb18-3650-4f1f-b293-865d86db91da",
+   "id": "7c06ed16-5133-47cd-8391-643c45385bdf",
    "name": "렐리아트급-고속 어뢰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7992,7 +7992,7 @@
     "cmdSysHp": 2900,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 고속 어뢰",
    "variants": [
     {
@@ -8174,7 +8174,7 @@
    ]
   },
   {
-   "id": "92c33f30-a480-4a32-9ca2-6992ad143317",
+   "id": "78bd8d84-a5c2-4226-8bd3-109676b0dcf8",
    "name": "트레이더급-운반 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8299,7 +8299,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2150
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 운반",
    "variants": [
     {
@@ -8408,7 +8408,7 @@
    ]
   },
   {
-   "id": "badd8883-f503-4629-a970-218cac7e351f",
+   "id": "f5cf129d-09fd-4bfd-8b7d-6ccdafc0c97f",
    "name": "이노스트란케비아급-방어 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8536,7 +8536,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2150
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 방어",
    "variants": [
     {
@@ -8754,7 +8754,7 @@
    ]
   },
   {
-   "id": "5e597f69-387b-4635-a4b1-a66c780a8718",
+   "id": "c02674c3-0a47-44c5-857c-ae81c996139c",
    "name": "알카이드급-범용 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8813,7 +8813,7 @@
     "cmdSysHp": 3200,
     "energySysHp": 3200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 범용",
    "variants": [
     {
@@ -8875,7 +8875,7 @@
    ]
   },
   {
-   "id": "41028ce1-fa32-4518-85d5-5e44faf1363c",
+   "id": "ef217e59-bf4a-4fb8-9c7c-a7e712063584",
    "name": "노마 330급-TE 경형 무장 조사선",
    "kind": "호위함",
    "squad": "1",
@@ -8953,10 +8953,10 @@
     "cmdSysHp": 2700,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "5ae81137-fb98-44cf-ad3c-a4b0bf0237dd",
+   "id": "b85e2419-dd29-4fe6-bb4e-4221e9208e1d",
    "name": "레이저급-고속 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9084,7 +9084,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 고속",
    "variants": [
     {
@@ -9198,7 +9198,7 @@
    ]
   },
   {
-   "id": "57048150-5b55-4bf4-aaf7-7edc7097d3d5",
+   "id": "a9df58d0-fa36-43bd-a329-a13dca4f5e16",
    "name": "그림 리퍼급-공성 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9307,10 +9307,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "d22f8f33-091b-4d71-9c13-efe4f3fd46c1",
+   "id": "e2e766de-ea10-425e-93ef-8b130ecf6d1e",
    "name": "XA-8급-TE 양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -9417,10 +9417,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "ee3028a8-1e3d-4985-ace1-63a5bfbc69e1",
+   "id": "07782a46-55b9-471d-a295-3b9f0ab3a923",
    "name": "XA-5급-양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -9527,10 +9527,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "f486e64f-2eef-4c39-bf24-24a8fbfa902d",
+   "id": "3e416ff7-c42e-469c-801b-03ef2d558adc",
    "name": "XT-6급-화포 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9608,10 +9608,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "7f67396b-e01b-4dad-9980-0a5d91072f70",
+   "id": "43e8df0b-ca58-4654-be8f-144e0277cd55",
    "name": "XT-8급-양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -9721,7 +9721,7 @@
     "cmdSysHp": 1700,
     "energySysHp": 1650
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 양서",
    "variants": [
     {
@@ -9853,7 +9853,7 @@
    ]
   },
   {
-   "id": "d8ac1ed7-ad80-4d4f-a770-1b88d1ee7853",
+   "id": "7ada3038-08bc-4704-95c4-880baa759146",
    "name": "레이저급-TE 어뢰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9964,10 +9964,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "06f6e030-03ab-4f7d-9183-2477935684ef",
+   "id": "d10a45b2-0092-483b-a124-8b5f14ade67f",
    "name": "그림 리퍼급-TE 공성 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -10076,10 +10076,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "9a5033fa-06db-4d6f-a222-cbb8493b00ca",
+   "id": "f92df69a-e600-433e-89e7-e2858409ca31",
    "name": "레이저급-TE 고속 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -10207,10 +10207,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "49b35322-89d7-4c64-8c2c-e652822078da",
+   "id": "eebcd7b7-8372-461d-8958-43d5a3efedd7",
    "name": "AC721급-중형 운반 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -10308,7 +10308,7 @@
     "cmdSysHp": 6500,
     "energySysHp": 5950
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형 운반",
    "variants": [
     {
@@ -10769,7 +10769,7 @@
    ]
   },
   {
-   "id": "6534971b-b2ff-4930-8054-ade1944edb0b",
+   "id": "28ab80a8-2362-47f3-b342-a5d6c1b4c414",
    "name": "에리스 I급-기동 돌격 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -10850,7 +10850,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 기동 돌격",
    "variants": [
     {
@@ -11030,7 +11030,7 @@
    ]
   },
   {
-   "id": "b22c55f9-da76-4900-9630-2f17d0bb26d7",
+   "id": "e17de715-2bff-4fa2-8fd9-9fb621cff08f",
    "name": "세레스급-함재기 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11116,7 +11116,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 6300
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 함재기",
    "variants": [
     {
@@ -11318,7 +11318,7 @@
    ]
   },
   {
-   "id": "c13dbeec-08b9-473f-adf0-cca99b608cb7",
+   "id": "063251ce-0f66-4105-b5cc-de16b422f477",
    "name": "타우러스급-펄스포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11450,7 +11450,7 @@
     "cmdSysHp": 7650,
     "energySysHp": 7650
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 펄스포",
    "variants": [
     {
@@ -11675,7 +11675,7 @@
    ]
   },
   {
-   "id": "19ff512a-2436-4042-a5ca-2d4758081c2a",
+   "id": "13827916-fbae-438d-ab11-296301cbb8df",
    "name": "툰드라급-TE 전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11813,10 +11813,10 @@
     "cmdSysHp": null,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "2201903e-b541-40d7-a099-f1e137aeffff",
+   "id": "da10410f-1076-495a-8ee2-dd497bd06551",
    "name": "툰드라급-전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11961,7 +11961,7 @@
     "cmdSysHp": 8100,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 전술",
    "variants": [
     {
@@ -12087,7 +12087,7 @@
    ]
   },
   {
-   "id": "856e2190-2c96-4fbc-92df-ac8aaafacea2",
+   "id": "803c35ec-acdb-4718-998d-a03b47128f4a",
    "name": "윙드 후사르급-경형 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -12195,7 +12195,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 경형 미사일",
    "variants": [
     {
@@ -12437,7 +12437,7 @@
    ]
   },
   {
-   "id": "2cff0ebb-0093-4175-924f-1fb7d03791fa",
+   "id": "8090f385-c7b3-43ad-8170-0108c3d2741e",
    "name": "가디언급-지원 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -12576,7 +12576,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5850
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 지원",
    "variants": [
     {
@@ -12773,7 +12773,7 @@
    ]
   },
   {
-   "id": "69a4532a-26f2-47a7-9848-2580b0a7035e",
+   "id": "f341cadd-2ac2-44dc-a2c0-ee80af03f350",
    "name": "콰오아급-레일건 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -12869,7 +12869,7 @@
     "cmdSysHp": 7400,
     "energySysHp": 6100
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 레일건",
    "variants": [
     {
@@ -12991,7 +12991,7 @@
    ]
   },
   {
-   "id": "e5b7b094-b289-4f28-9a23-f829a4b5a9c8",
+   "id": "4590b12f-f1f3-4afe-b274-f3ceb3ca0059",
    "name": "알다브라급-중형 화포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13137,7 +13137,7 @@
     "cmdSysHp": 8100,
     "energySysHp": 7650
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형 화포",
    "variants": [
     {
@@ -13359,7 +13359,7 @@
    ]
   },
   {
-   "id": "15bc126b-342e-4467-9dbf-a2be399a438f",
+   "id": "b294f502-2cda-4aef-a6ea-9d7ee0241bce",
    "name": "뱅가드급-양서 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -13482,7 +13482,7 @@
     "cmdSysHp": 7200,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 양서",
    "variants": [
     {
@@ -13692,7 +13692,7 @@
    ]
   },
   {
-   "id": "37677656-b281-459d-ac73-fbf699feaa8d",
+   "id": "748d2952-e3a8-42f9-a3d4-2e826295558d",
    "name": "탈라사 플루오라이트급-정보 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13792,7 +13792,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 정보",
    "variants": [
     {
@@ -13893,7 +13893,7 @@
    ]
   },
   {
-   "id": "7f7ef767-be9e-4185-8297-4ec9051c3a4b",
+   "id": "b31b3337-8c3e-4019-8261-05ebfc854a6a",
    "name": "헬리오스급-중포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -14018,7 +14018,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중포",
    "variants": [
     {
@@ -14144,7 +14144,7 @@
    ]
   },
   {
-   "id": "4b441556-ffa4-4960-9ca7-38f5da55e4da",
+   "id": "eb624396-ef8d-43f8-abfe-db06367bc9d4",
    "name": "미자르급-기동 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14205,7 +14205,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 기동",
    "variants": [
     {
@@ -14269,7 +14269,7 @@
    ]
   },
   {
-   "id": "7a8e7296-b74c-4d0a-bd84-d16d81413736",
+   "id": "a415618d-657e-4089-98b3-ec48124fe634",
    "name": "헬리오스급-중형 화포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -14379,10 +14379,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "e1365473-194e-4140-a5db-3d615146d06e",
+   "id": "d29c7382-4857-4e02-9dcd-a4018f4af1f1",
    "name": "아르고스급-전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14468,10 +14468,10 @@
     "cmdSysHp": 7200,
     "energySysHp": 6300
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "b1ca7b9f-8034-4beb-9f39-84ab75c7815c",
+   "id": "691154f4-6c52-41e7-8a2f-6b5ea9661930",
    "name": "보레아스급-미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14599,7 +14599,7 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 미사일",
    "variants": [
     {
@@ -14763,7 +14763,7 @@
    ]
   },
   {
-   "id": "a4ac9fe3-77ae-4f85-aee5-9cec23340f4a",
+   "id": "a474034a-c887-4bde-9806-05c09d6436b3",
    "name": "XT-10급-무장 어뢰 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14896,10 +14896,10 @@
     "cmdSysHp": 5200,
     "energySysHp": 5050
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "724a85be-b900-4b7c-aea5-abcb0142e553",
+   "id": "ec449935-bccb-4021-96fa-63e6b46b7b67",
    "name": "XT-11급-미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15027,10 +15027,10 @@
     "cmdSysHp": 5850,
     "energySysHp": 5850
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "0bef62a2-b35c-4d58-bedc-ebd16bc8ce18",
+   "id": "3d04ad81-03d1-4e6c-b557-2a2786efd318",
    "name": "AC721급-TE 중형 이온포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15133,10 +15133,10 @@
     "powerSysHp": 6750,
     "cmdSysHp": 5950
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "4debaa3e-33fd-41f6-b51b-0da3280c6311",
+   "id": "3e1020f9-8ca5-4ddf-b915-812102d8dfda",
    "name": "보레아스급-TE 고속 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15264,10 +15264,10 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "59f1c8e0-3408-46ee-a07d-64452b02cd27",
+   "id": "ed8dc235-5e23-4782-b432-3ca94937d4ab",
    "name": "헬리오스급-TE 중형 화포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -15377,7 +15377,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A TE 중형 화포",
    "variants": [
     {
@@ -15472,7 +15472,7 @@
    ]
   },
   {
-   "id": "2f9a24e2-6edd-43ab-b138-7320be1e0a78",
+   "id": "2969de6e-7ffa-4261-a156-fec6cf750c94",
    "name": "아르고스급-TE 전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15555,10 +15555,10 @@
     "cmdSysHp": 7200,
     "energySysHp": 6300
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "f4116675-1f76-42b7-948f-024854093cc0",
+   "id": "8dc8282a-70b0-4a25-bca3-de80a8c29e5e",
    "name": "보레아스급-TE 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15686,10 +15686,10 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "90280426-a865-4ee1-8030-7e6318e60713",
+   "id": "40b5c8d1-21ea-4af4-bf79-495a25101bec",
    "name": "보레아스급-TE 방어 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15850,10 +15850,10 @@
     "cmdSysHp": 5850,
     "energySysHp": 5850
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "2003f6b2-edf3-44d4-8331-775e48ff9efe",
+   "id": "72fbbda7-2307-441f-8b9d-5b0031f5b2fc",
    "name": "KCCPV2.0급-경형 공격 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -16062,7 +16062,7 @@
     "cmdSysHp": 8300,
     "energySysHp": 8100
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 경형 공격",
    "variants": [
     {
@@ -16574,7 +16574,7 @@
    ]
   },
   {
-   "id": "ec47a4bc-0385-4b14-a9f5-a12716864306",
+   "id": "c469d939-9267-450b-9735-be5459b9b573",
    "name": "CAS066급-범용 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -16725,7 +16725,7 @@
     "cmdSysHp": 8550,
     "energySysHp": 8550
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 범용",
    "variants": [
     {
@@ -17124,7 +17124,7 @@
    ]
   },
   {
-   "id": "35e20e6e-12f6-4024-9009-6e50ad816087",
+   "id": "191f50ab-370d-4877-988f-32ff45b98b7a",
    "name": "이오급-공성 이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -17299,7 +17299,7 @@
     "cmdSysHp": 11700,
     "energySysHp": 9450
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 공성 이온포",
    "variants": [
     {
@@ -17631,7 +17631,7 @@
    ]
   },
   {
-   "id": "7f35ffb9-07b9-456c-9dd6-2a7f15322a63",
+   "id": "a43cc799-a1a1-4b7f-b69b-3f752e01c98f",
    "name": "칼리스토급-집속 어뢰 습격함",
    "kind": "순양함",
    "squad": "1",
@@ -17784,7 +17784,7 @@
     "cmdSysHp": 14850,
     "energySysHp": 11700
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 집속 어뢰",
    "variants": [
     {
@@ -18098,7 +18098,7 @@
    ]
   },
   {
-   "id": "da9d1f65-9661-4cd5-81b9-1d8cd137b78a",
+   "id": "92a4acd9-47a1-4419-abdf-8ad86f2f16a2",
    "name": "라이트 콘급-종합 미사일 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -18318,7 +18318,7 @@
     "cmdSysHp": 12600,
     "energySysHp": 11700
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 종합 미사일",
    "variants": [
     {
@@ -18691,7 +18691,7 @@
    ]
   },
   {
-   "id": "631c1171-cb1d-4f8e-96b6-be98931692fb",
+   "id": "ff55f157-87d8-4e21-bb0c-1249ccc8bc1d",
    "name": "키메라급-중형 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -18849,7 +18849,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -19134,7 +19134,7 @@
    ]
   },
   {
-   "id": "650f713f-8da5-4eb7-bc4e-73337bdc2411",
+   "id": "ed140a0f-5133-40c7-9913-b759288759bf",
    "name": "프레데터급-함재기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19294,7 +19294,7 @@
     "energySysHp": 9900,
     "hangarSysHp": 13500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 함재기",
    "variants": [
     {
@@ -19544,7 +19544,7 @@
    ]
   },
   {
-   "id": "53d007d5-db12-4be0-b657-0d3f2644097e",
+   "id": "f072f1fe-9282-400d-a17f-fc1d7b516ff1",
    "name": "예거급-중형 함재기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19694,7 +19694,7 @@
     "energySysHp": 10800,
     "hangarSysHp": 13500
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 중형 함재기",
    "variants": [
     {
@@ -19869,7 +19869,7 @@
    ]
   },
   {
-   "id": "fa8d3a76-18ef-48ca-a5d8-ea1ddf70148d",
+   "id": "81bdfd81-5ec3-4f9f-8fd8-924f613cb8dd",
    "name": "코나마라 카오스급-레일건 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19999,7 +19999,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 9900
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 레일건",
    "variants": [
     {
@@ -20131,7 +20131,7 @@
    ]
   },
   {
-   "id": "88a1e52f-f9e5-4a38-87a6-3655b383925f",
+   "id": "5fe19cb2-4e8a-44f8-8598-1598d195c325",
    "name": "레인저급-종합 작전 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -20352,7 +20352,7 @@
     "cmdSysHp": 11700,
     "energySysHp": 10800
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 종합 작전",
    "variants": [
     {
@@ -20489,7 +20489,7 @@
    ]
   },
   {
-   "id": "85ca9ac9-9e24-4c88-9ca5-0b1fa2037e33",
+   "id": "8f748b95-1040-4e1a-b5f7-530f9641d36f",
    "name": "그리즐리급-종합 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -20668,7 +20668,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 종합",
    "variants": [
     {
@@ -21012,7 +21012,7 @@
    ]
   },
   {
-   "id": "e4fc76ec-06e8-40ff-b924-5831666ae433",
+   "id": "b3bd17de-a675-4a3e-951d-394deaff40ea",
    "name": "알리오스급-수리 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21160,7 +21160,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 수리",
    "variants": [
     {
@@ -21433,7 +21433,7 @@
    ]
   },
   {
-   "id": "e85e9a97-7d25-47b3-82e9-1c8f3d9b8301",
+   "id": "aa6966b8-16d8-4435-9560-40d956a401d1",
    "name": "크리테이셔스급-전술 무인기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21577,7 +21577,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 전술 무인기",
    "variants": [
     {
@@ -21754,7 +21754,7 @@
    ]
   },
   {
-   "id": "293bf4bc-6e0f-4cf9-b129-842fe19fae89",
+   "id": "36acf403-f800-44ed-bb76-d5f2bbec26ff",
    "name": "V055급-화포",
    "kind": "순양함",
    "squad": "1",
@@ -21882,7 +21882,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 화포",
    "variants": [
     {
@@ -22011,7 +22011,7 @@
    ]
   },
   {
-   "id": "3d3642d0-5389-4e1f-8a69-a9df3c47e527",
+   "id": "adba77e8-926c-406f-b4c8-fad03f00eb45",
    "name": "스타 스위퍼급-이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -22134,10 +22134,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7900
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "61c2ae9a-35e7-4ab8-9766-166c5d642860",
+   "id": "c5bf7bb8-7f52-49d5-af2e-c2beb10ba40f",
    "name": "크래셔급-무장 수송선",
    "kind": "순양함",
    "squad": "1",
@@ -22215,7 +22215,7 @@
     "cmdSysHp": 6750,
     "energySysHp": 6300
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 무장",
    "variants": [
     {
@@ -22305,7 +22305,7 @@
    ]
   },
   {
-   "id": "94573e3f-02ee-412b-a68c-a3b0798cb3af",
+   "id": "53086ed9-1d95-4243-bf39-64288820a575",
    "name": "XT-20급-지원 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -22414,10 +22414,10 @@
     "cmdSysHp": 9900,
     "energySysHp": 9900
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "caca7b91-4628-4397-a97c-af3d34cf9986",
+   "id": "501b27cb-44f0-4431-84ac-00d5ba59484c",
    "name": "V055급-TE",
    "kind": "순양함",
    "squad": "1",
@@ -22545,7 +22545,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A TE",
    "variants": [
     {
@@ -22674,7 +22674,7 @@
    ]
   },
   {
-   "id": "b4d07365-7d1a-48c5-bb5f-d2879223f63e",
+   "id": "79d9dae6-429a-47a2-97d7-39f146c84b5b",
    "name": "XT-20급-호위 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -22743,7 +22743,7 @@
     "energySysHp": 9900,
     "hangarSysHp": 11950
    },
-   "updatedAt": 1797239704846,
+   "updatedAt": 1797241161809,
    "vlabel": "A 호위",
    "variants": [
     {
@@ -22834,7 +22834,7 @@
    ]
   },
   {
-   "id": "2e0c7e2e-2dae-49a1-a187-5f8c032aea56",
+   "id": "f3f7a8c0-2e0b-4d26-a4b3-5b991224e770",
    "name": "크래셔급-TE 고속 함재기 수송선",
    "kind": "순양함",
    "squad": "1",
@@ -22919,10 +22919,10 @@
     "energySysHp": 6300,
     "hangarSysHp": 9000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "45d413ca-1713-4a88-ba1c-fc607d7fca46",
+   "id": "7252750c-948c-460c-a9af-4a8d54277b27",
    "name": "스타 스위퍼급-TE 이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -23048,10 +23048,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7900
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "f1fe549c-1bd1-4c84-8aff-1a83dca8aef8",
+   "id": "f229af43-76ff-4a4d-b98d-ee8b54876559",
    "name": "라이트 콘급-TE 종합 미사일 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -23243,10 +23243,10 @@
     "cmdSysHp": 12600,
     "energySysHp": 11700
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "afa828a3-5627-4f5f-812c-8efe7f10a1fd",
+   "id": "06c37568-82ee-4f84-b74a-d820ba8dfe4b",
    "name": "이터널 스톰급-공격 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -23800,10 +23800,10 @@
     "cmdSysHp": 20250,
     "energySysHp": 18000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "b8ac5cd7-6859-42cb-890b-a6425209bfad",
+   "id": "20a0fb88-319c-4d38-847e-68a8afbbc686",
    "name": "ST59급-방어 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -24214,10 +24214,10 @@
     "energySysHp": 13500,
     "hangarSysHp": 15300
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "a43c9f65-1757-4174-8a35-223aba6a2fb2",
+   "id": "164117f1-bbab-471f-a7c6-02a6c1e40bd7",
    "name": "우라노스의 창급-중형 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -24660,10 +24660,10 @@
     "cmdSysHp": 19800,
     "energySysHp": 18000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "c5340fc2-a856-4e9c-923d-ea8d7f90f794",
+   "id": "fee88d46-64ef-4aa1-b4d0-af4c932986ca",
    "name": "썬더볼트 스타급-종합 무기고함",
    "kind": "전투순양함",
    "squad": "1",
@@ -25162,10 +25162,10 @@
     "cmdSysHp": 18000,
     "energySysHp": 14400
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "061000d2-22d9-49c3-a0d2-43d52bdb2184",
+   "id": "3c55125d-e6f6-4350-86f2-33542dbb4720",
    "name": "플루투스의 방패급-방호 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -25696,10 +25696,10 @@
     "cmdSysHp": 19800,
     "energySysHp": 18000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "eef6cdf4-f5e1-4fe6-b33c-b39b3ffac99b",
+   "id": "e00d07db-6904-4951-8b50-ab5421cf1bb3",
    "name": "안톤타스 소드베어러급-지휘함",
    "kind": "전투순양함",
    "squad": "1",
@@ -26251,10 +26251,10 @@
     "energySysHp": 15750,
     "hangarSysHp": 18000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "59b660de-275e-49dd-bb86-975caa3dd4a6",
+   "id": "efd2012b-34f4-4759-83a6-0e042b248819",
    "name": "메그레즈급-중형 방어 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -26556,10 +26556,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 19800
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "c1938e53-cef1-48a2-9575-7bf05d21f658",
+   "id": "25bd19e3-406a-4104-928c-e129a40d3eae",
    "name": "인디패티거블급-TE 미사일 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -26776,10 +26776,10 @@
     "cmdSysHp": 15300,
     "energySysHp": 13500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "6dc55360-0b0a-4040-8042-8ca0d82fa49d",
+   "id": "c36c7fbd-fd1e-4276-87f9-6cf917330d50",
    "name": "FSV830급-고속 전술 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -27096,10 +27096,10 @@
     "energySysHp": 22000,
     "hangarSysHp": 21000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "3d1c1646-402f-4d59-b32d-062b1d042984",
+   "id": "21e67a73-dd4d-4205-b2b6-d4e6fbabbb78",
    "name": "가니메데급-종합 전술 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -27454,10 +27454,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 22950
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "90a13667-8a68-4a95-b881-8f74de988fa0",
+   "id": "bb413cb4-c028-4bb9-8973-96f182b19983",
    "name": "에디아카라급-중형 화력 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -27805,10 +27805,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 19350
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "830620a9-05cc-4627-9480-57bfdbc0d6c2",
+   "id": "9c879b66-1928-4d88-9b2c-3c40c9bdf715",
    "name": "솔라 웨일급-무장 전략 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -28152,10 +28152,10 @@
     "energySysHp": 25200,
     "hangarSysHp": 24750
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "b864c955-948e-4802-81f3-4d18f3413ac1",
+   "id": "6ceed94a-7440-4a54-8b97-245600be4255",
    "name": "CV3000급-고속 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -28503,10 +28503,10 @@
     "energySysHp": 24300,
     "hangarSysHp": 23850
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "fdb36c41-05dd-4a1c-b736-fc42748f09f2",
+   "id": "43234856-d4fc-4417-91ca-9b6209381a30",
    "name": "마셜 크럭스급-무장 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -28842,10 +28842,10 @@
     "energySysHp": 27000,
     "hangarSysHp": 25200
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "151160eb-3017-4ea3-b46a-e42b5d152eb3",
+   "id": "fe6b2594-06a3-47d9-91a2-6875281666b9",
    "name": "이터널 헤븐스급-무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -29454,10 +29454,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 24500
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "93553474-e143-4674-b820-3666fc0210ad",
+   "id": "c64a438e-be70-47ec-839f-23e609aaf53a",
    "name": "두베급-지원 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -29869,10 +29869,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 26000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "fc0fe829-24ac-4ac2-8c31-899252bb7272",
+   "id": "2e38711d-c81a-4ef5-a60c-3075de0d09e7",
    "name": "썬더러스 래디언스급-무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -30192,10 +30192,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 26000
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   },
   {
-   "id": "bc3494c1-1852-4a67-90f4-dab936485b06",
+   "id": "edf184de-7f70-4a2b-a547-92ec8744525d",
    "name": "솔라 웨일급-TE 무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -30368,7 +30368,7 @@
     "energySysHp": 25200,
     "hangarSysHp": 24750
    },
-   "updatedAt": 1797239704846
+   "updatedAt": 1797241161809
   }
  ],
  "comparisons": [],
