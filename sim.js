@@ -16,13 +16,13 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- 테크 ---------- */
 let TECH=null,techLoading=false;
 function loadTech(){if(TECH||techLoading)return;techLoading=true;fetch('data/tech.json?t='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{TECH=j.ships||{};techLoading=false;if(!$('sim').classList.contains('hidden'))renderSim();if(!$('lib').classList.contains('hidden'))renderLib();if(!$('graph').classList.contains('hidden'))renderLines()}).catch(()=>{TECH={};techLoading=false})}
-const ET={rep:'1회 공격당 타격 횟수',row:'배치',syshpMain:'주무기 시스템 체력',critTaken:'받는 치명타 피해 감소',sysCritTaken:'시스템이 받는 치명타 피해 감소',lockSlow:'적 록온 시간 증가',dmg:'대미지',cd:'쿨타임 감소',dur:'지속시간 감소',rt:'비행시간 감소',hit:'명중',hp:'체력',armor:'장갑',shield:'실드',evade:'회피',evM:'미사일 회피',evT:'어뢰 회피',evD:'직사 회피',crit:'치명타율',critDmg:'치명타 피해',icpt:'미사일 요격률',antiIcpt:'피요격 감소',lockEff:'록온 효율',lockT:'록온 시간 감소',syshp:'시스템 체력',repair:'수리 효과'};
+const ET={sysTaken:'받는 시스템 피해 감소',critDmgAir:'함재기 대상 치명타 피해',rep:'1회 공격당 타격 횟수',row:'배치',syshpMain:'주무기 시스템 체력',critTaken:'받는 치명타 피해 감소',sysCritTaken:'시스템이 받는 치명타 피해 감소',lockSlow:'적 록온 시간 증가',dmg:'대미지',cd:'쿨타임 감소',dur:'지속시간 감소',rt:'비행시간 감소',hit:'명중',hp:'체력',armor:'장갑',shield:'실드',evade:'회피',evM:'미사일 회피',evT:'어뢰 회피',evD:'직사 회피',crit:'치명타율',critDmg:'치명타 피해',icpt:'미사일 요격률',antiIcpt:'피요격 감소',lockEff:'록온 효율',lockT:'록온 시간 감소',syshp:'시스템 체력',repair:'수리 효과'};
 function effText(n,lv){if(n.dk)return n.dk+(n.tac==='근사'&&!n.dk.includes('근사')?' (시뮬은 근사 반영)':'');if(!n.e.length)return n.fx?'(시간·조건 효과) '+(Array.isArray(n.fx)?n.fx:[n.fx]).map(f=>fxText(f)).join(' / '):'(시뮬 미반영) '+n.d;const l=Math.max(1,lv||n.max);return n.e.map(e=>{const v=e.v[Math.min(l,e.v.length)-1]||0;const who=e.f?e.f.join('·')+' ':e.cls?e.cls.join('·')+' 대상 ':'';return who+ET[e.t]+' +'+fmt(v)+(e.t==='armor'?'':'%')+(e.t==='crit'?' (피해 '+e.d+'%)':'')}).join(', ')}
-const SHIPSTAT=['syshpMain','critTaken','sysCritTaken','lockSlow','hp','armor','shield','evade','evM','evT','evD','icpt','syshp','repair'];
+const SHIPSTAT=['sysTaken','syshpMain','critTaken','sysCritTaken','lockSlow','hp','armor','shield','evade','evM','evT','evD','icpt','syshp','repair'];
 function techMods(gid,lv){const M={ship:{},sys:{},sysHp:{}};const T=TECH&&TECH[gid];if(!T||!lv)return M;
  T.nodes.forEach(n=>{const l=Math.min(n.max,N(lv[n.k]));if(!l)return;n.e.forEach(e=>{const v=e.v[Math.min(l,e.v.length)-1]||0;
   if(e.t==='row'){M.row=v;return}if(e.t==='syshp'){M.sysHp[n.sys]=(M.sysHp[n.sys]||0)+v;return}if(SHIPSTAT.includes(e.t)&&!e.hangar){M.ship[e.t]=(M.ship[e.t]||0)+v;return}(M.sys[n.sys]=M.sys[n.sys]||[]).push({t:e.t,v,f:e.f,cls:e.cls,d:e.d,hangar:e.hangar})})});return M}
-function wMods(M,gsys,m,cls){const o={dmg:0,cd:0,dur:0,rt:0,hit:0,rep:0,crit:0,critD:0,critDmg:0,lockT:0,lockEff:0,antiIcpt:0};
+function wMods(M,gsys,m,cls){const o={dmg:0,cd:0,dur:0,rt:0,hit:0,rep:0,critDmgAir:0,crit:0,critD:0,critDmg:0,lockT:0,lockEff:0,antiIcpt:0};
  (M.sys[gsys]||[]).forEach(e=>{if(e.f&&!e.f.includes(m.wk||''))return;if(e.t==='hit'&&e.cls&&!(cls&&e.cls.includes(cls)))return;if(e.t==='crit'){o.crit+=e.v;o.critD=Math.max(o.critD,e.d||0);return}if(o[e.t]!==undefined)o[e.t]+=e.v});return o}
 const techCost=(gid,lv)=>{const T=TECH&&TECH[gid];if(!T)return 0;return T.nodes.reduce((a,n)=>{const l=Math.min(n.max,N(lv[n.k]));for(let i=0;i<l;i++)a+=N(n.cost[i]);return a},0)};
 const techCount=lv=>Object.values(lv||{}).filter(x=>N(x)>0).length;
@@ -70,9 +70,9 @@ function recommend(sd,e,P0){const sh=shipById(e.sid);if(!sh)return null;const d=
  return{lv,dpm:dpmScore(sh,e.variant,lv,P,b,e.pick)/d0-1,ehp:ehpScore(sh,e.variant,lv,b)/h0-1,cost:spent}}
 
 /* ---------- 특수 효과 (고유 능력·지원 장비·전략 스킬) ---------- */
-const FXS={rep:'1회 공격당 타격 횟수',critTaken:'받는 치명타 피해 감소',sysCritTaken:'시스템이 받는 치명타 피해 감소',hit:'명중률',dmg:'대미지',cd:'쿨타임 감소',dur:'공격 시간 감소',crit:'치명타',evade:'회피',evM:'미사일 회피',evT:'어뢰 회피',evD:'직사 회피',evAir:'함재기 공격 회피',dmgTE:'받는 에너지 피해 감소',dmgTP:'받는 실탄 피해 감소',lockEff:'록온 효율',shield:'실드',armor:'장갑',antiIcpt:'피요격 감소'};
+const FXS={evAir:'함재기 공격 회피',repair:'수리 효과',lockT:'록온 시간 감소',critDmg:'치명타 피해',flat:'1발 대미지',rep:'1회 공격당 타격 횟수',critTaken:'받는 치명타 피해 감소',sysCritTaken:'시스템이 받는 치명타 피해 감소',hit:'명중률',dmg:'대미지',cd:'쿨타임 감소',dur:'공격 시간 감소',crit:'치명타',evade:'회피',evM:'미사일 회피',evT:'어뢰 회피',evD:'직사 회피',evAir:'함재기 공격 회피',dmgTE:'받는 에너지 피해 감소',dmgTP:'받는 실탄 피해 감소',lockEff:'록온 효율',shield:'실드',armor:'장갑',antiIcpt:'피요격 감소'};
 function fxText(f){if(!f)return'';const who=f.ownAir?'탑재 함재기':f.who==='ally'?'아군'+(f.sameCo?' 같은 회사':'')+(f.co?' '+f.co:'')+(f.cls&&f.cls.length?' '+f.cls.join('·'):'')+(f.row?' '+f.row:'')+(f.air?' 함재기':'')+(f.count?' 최대 '+f.count+'척':''):f.who==='enemy'?'적'+(f.air?' 함재기':'')+(f.count?' 최대 '+f.count+'척':''):'자신';
- const SPX={prio:e=>(e.main?'주무기 ':'')+(e.wk?e.wk.join('·')+' ':'')+(e.cls||[]).join('·')+' 우선 타격',follow:e=>(e.wk?e.wk.join('·'):'모든 무기')+'가 주무기 목표를 같이 공격',mute:()=>'주무기 외 무기 정지',fleetFocus:()=>'함대 집중 공격 규칙 적용'};
+ const SPX={repTaken:e=>'받는 수리 효과 +'+e.v+'%',fxDur:e=>(e.who==='enemy'?'방해':'지원')+' 효과 지속시간 +'+e.v+'%',fxBoost:e=>(e.who==='enemy'?'방해':'지원')+' 효과 강화',fxGive:e=>'지원 시 '+(FXS[e.st]||e.st)+' +'+e.v+'%',fxCount:e=>(e.who==='enemy'?'방해':'지원')+' 대상 +'+e.v,fxPrio:e=>(e.cls||[]).join('·')+' 먼저 지원',fxFresh:()=>'방해받지 않은 목표 먼저 방해',sysPrio:e=>e.type+' 시스템 먼저 공격',sysDmg:e=>'시스템 피해 +'+e.v+'%',sysChain:e=>e.p+'% 확률로 다른 시스템 '+e.n+'개에도 피해',sysEff:e=>'시스템 피해 확률 +'+e.v+'%',nth:e=>(e.wk?e.wk.join('·'):'주무기')+' '+e.n+'라운드마다 강화',firstN:e=>'첫 '+e.n+'라운드 강화',afterN:e=>e.n+'라운드 후 강화',perRound:e=>'라운드마다 '+(e.st==='sysDmg'?'시스템 피해 ':'대미지 ')+(e.v>0?'+':'')+e.v+'%',onBreak:()=>'시스템 파괴 시 추가 효과',shPen:e=>'실드 '+e.v+'% 무시',spAmmo:e=>'특수탄',spread:e=>'목표 '+e.v+'개로 분산',lowHp:()=>'내구도 낮은 목표 우선',onKill:()=>'격침 시 추가 효과',dmgAcc:()=>'누적 피해 보너스',prioBy:e=>({aa:'방공 최고',lowhp:'내구도 최저',armor:'장갑 최고',hp:'내구도 최고',fire:'화력 최고'})[e.by]+' 목표 우선',prioRow:e=>e.row+' 우선',distinct:()=>'서로 다른 목표 우선',sync:()=>'같은 목표 집중',noPrio:()=>'목표 우선순위 무시',disguise:e=>e.kind+'(으)로 위장',onAirHit:()=>'함재기에 맞으면 추가 효과',bail:()=>'귀환',airRet:e=>'귀환 함재기 '+e.rep+'% 수리',icptAdj:()=>'요격 범위 인접 열까지',muteAll:()=>'무기 정지',fillFront:()=>'전열이 비면 전열로',volley:e=>'목표 '+e.v+'개 추가 사격',streak:()=>'연속 타격 보너스',repCo:e=>'같은 회사 수리 +'+e.v+'%',prio:e=>(e.main?'주무기 ':'')+(e.wk?e.wk.join('·')+' ':'')+(e.cls||[]).join('·')+' 우선 타격',follow:e=>(e.wk?e.wk.join('·'):'모든 무기')+'가 주무기 목표를 같이 공격',mute:()=>'주무기 외 무기 정지',fleetFocus:()=>'함대 집중 공격 규칙 적용',cover:e=>e.row?`${e.dur}초 동안 ${e.row} 아군 함선 엄호`:`아군 ${(e.cls||[]).join('·')} 내구도 ${e.hp}% 미만이면 ${e.dur}초 엄호(최대 ${e.max}회)`,coverDur:e=>'엄호 시간 +'+e.v+'초',coverMax:e=>'엄호 대상 수 +'+e.v,coverRep:e=>'엄호 대상 내구도 '+e.v+'% 수리',coveredDmg:e=>'엄호받는 아군 대미지 +'+e.v+'%',coverArm:e=>'엄호 1개당 장갑 +'+e.v,coverFlat:e=>'엄호 1개당 발사형 무기 1발 대미지 +'+e.v,coverDmg:e=>'엄호 1개당 발사형 무기 대미지 +'+e.v+'%',selfRep:e=>'수리 무인기가 자신을 수리'+(N(e.v)?' (수리 효과 +'+e.v+'%)':''),execRep:e=>'목표 내구도 '+e.hp+'% 미만이면 타격 +'+e.v,execCrit:e=>'목표 내구도 '+e.hp+'% 미만이면 치명타율 +'+e.v+'%',stepCrit:e=>'목표 내구도 '+e.per+'% 감소마다 치명타율 +'+e.v+'%',retreat:e=>e.row+'로 철수'+(e.free?'하고 록온에서 벗어남':''),shake:e=>(N(e.p)<100?e.p+'% 확률로 ':'')+'적 록온에서 벗어남'};
  const ef=(f.eff||[]).map(e=>SPX[e.s]?SPX[e.s](e):(e.main?'주무기 ':'')+(e.wk?e.wk.join('·')+' ':'')+(e.dtype==='energy'?'에너지 무기 ':'')+(e.vs?e.vs.join('·')+' 대상 ':'')+(e.vsAir?'함재기 대상 ':'')+(e.vsShip?'함선 대상 ':'')+(FXS[e.s]||e.s)+' '+(N(e.v)>0?'+':'')+fmt(e.v)+(e.s==='armor'?'':'%')+(e.s==='crit'&&e.d?' (피해 '+e.d+'%)':'')).join(', ');
  const tm=f.hp?` · 체력 ${f.hp}% 이하일 때${f.dur?' '+f.dur+'초 동안':''}`:f.period?` · ${fmt(f.period)}초마다${f.dur?' '+fmt(f.dur)+'초 동안':''}`:f.dur?` · 전투 시작 후 ${fmt(f.dur)}초 동안`:' · 상시';
  return `${who}: ${ef}${tm}${f.est?' (추정값)':''}`}
@@ -226,7 +226,7 @@ const DT=0.1;
 function mkUnit(o){const{sh,variant,pick,tech,own,si,grp,gname,label,M,fxOff}=o;const def=defOf(sh,variant);const air=isAir(sh.kind);const sq=sh.kind==='전투기'?Math.max(1,N(sh.squad)):1;
  const b={d:N(own.d),c:N(own.c),u:N(own.u),r:N(own.r),hp:N(own.hp)};const MS=M.ship;const list=used(sh,{variant:variant||'',pick:pick||{},off:{}})||[];const docks=new Set((def.docks||[]).map(k=>k.sys));
  const hpMax=Math.max(1,N(def.hp)*(1+(b.hp+N(MS.hp))/100)*sq);
- const u={side:si,grp,gname,M,co:def.co||'',label,kind:sh.kind,air,sq,hpMax,hp:hpMax,armor:N(def.armor)+N(own.ar)+N(MS.armor),shield:N(def.shield)+N(own.sh)+N(MS.shield),evade:N(def.evade)+N(MS.evade),evM:N(MS.evM),evT:N(MS.evT),evD:N(MS.evD),rep:N(MS.repair),lockSlow:N(MS.lockSlow),critT:N(MS.critTaken),sysCritT:N(MS.sysCritTaken),shred:[],
+ const u={side:si,grp,gname,M,co:def.co||'',label,kind:sh.kind,air,sq,hpMax,hp:hpMax,armor:N(def.armor)+N(own.ar)+N(MS.armor),shield:N(def.shield)+N(own.sh)+N(MS.shield),evade:N(def.evade)+N(MS.evade),evM:N(MS.evM),evT:N(MS.evT),evD:N(MS.evD),rep:N(MS.repair),lockSlow:N(MS.lockSlow),sysT:N(MS.sysTaken),critT:N(MS.critTaken),sysCritT:N(MS.sysCritTaken),shred:[],
   row:air?'':(o.row||M.row||def.row||defaultRow(sh.kind)),icpt:(N(def.icpt)+N(MS.icpt))/100,icptScope:def.icptScope||(N(MS.icpt)?'자신':''),airType:def.airType==='독립형'?'독립형':'왕복형',alive:true,b,deadAt:null,systems:[],weps:[],carrier:null,hsys:null,phase:null,pt:0};
  list.forEach(sy=>{const ty=docks.has(sy.gsys)&&!(sy.weapons||[]).length?'격납고':(sy.sysType||(/^M1?$/.test(sy.label)?'주무기':'무기'));const sh_=N(sy.sysHp)*(1+(N(M.sysHp&&M.sysHp[sy.gsys])+(ty==='주무기'?N(MS.syshpMain):0))/100);
   const s={label:sy.label,gsys:sy.gsys,type:ty,hpMax:sh_,hp:sh_,off:false,rt:0,left:2,noT:false};u.systems.push(s);
@@ -255,7 +255,7 @@ const tgt=e=>e.alive&&(!e.air||e.phase==='out'||e.phase==='atk'||e.phase==='fiel
 function simulate(opt){const warn=new Set();const sides=[buildSide('A',0,warn),buildSide('B',1,warn)];const SO=[ST.A.opt,ST.B.opt];
  if(warn.size)return{warn:[...warn]};
  const all=[...sides[0],...sides[1]],focus=[new Set(),new Set()],log=[],series=[[],[]];let t=0;
- function sumB(u,s,c){let v=0,d=0;const chk=e=>{if(e.s!==s)return;if(e.main&&!c.main)return;if(e.wk&&!e.wk.includes(c.wk||''))return;if(e.vs&&!(c.vs&&e.vs.includes(c.vs)))return;if(e.vsAir&&!c.air)return;if(e.vsShip&&c.air)return;if(e.dtype&&e.dtype!==c.dtype)return;v+=N(e.v);if(e.d)d=Math.max(d,N(e.d))};
+ function sumB(u,s,c){let v=0,d=0;const chk=e=>{if(e.s!==s)return;if(e.main&&!c.main)return;if(e.wk&&!e.wk.includes(c.wk||''))return;if(e.vs&&!(c.vs&&e.vs.includes(c.vs)))return;if(e.vsAir&&!c.air)return;if(e.vsShip&&c.air)return;if(e.vsRow&&c.row!==e.vsRow)return;if(e.dtype&&e.dtype!==c.dtype)return;v+=N(e.v);if(e.d)d=Math.max(d,N(e.d))};
   u.st.forEach(chk);for(let i=u.bf.length-1;i>=0;i--){const b=u.bf[i];if(b.until<t){u.bf.splice(i,1);continue}chk(b.e)}return s==='crit'?[v,d]:v}
  const effL=(u,s)=>{const L=u.st.filter(e=>e.s===s);u.bf.forEach(b=>{if(b.until>=t&&b.e.s===s)L.push(b.e)});return L};
  const effOk=(e,w,m)=>(!e.main||w.main)&&(!e.wk||e.wk.includes(m.wk||''));
@@ -265,62 +265,111 @@ function simulate(opt){const warn=new Set();const sides=[buildSide('A',0,warn),b
   if(f.who==='ally'&&f.ownAir)L=sides[u.side].filter(r=>r.alive&&r.air&&r.carrier===u);
   else if(f.who==='ally')L=sides[u.side].filter(r=>r.alive&&(f.air?r.air:!r.air)&&(!f.sameRow||r.row===u.row)&&(!f.cls||!f.cls.length||f.cls.includes(r.kind))&&(!f.row||r.row===f.row)&&coOk(r));
   else L=sides[1-u.side].filter(r=>tgt(r)&&(f.air?r.air:!r.air)&&(!f.cls||!f.cls.length||f.cls.includes(r.kind)));
-  shuffle(L);return f.count?L.slice(0,f.count):L}
- const give=(r,f)=>{const until=f.dur?t+N(f.dur):Infinity;(f.eff||[]).forEach(e=>r.bf.push({e,until}))};
+  shuffle(L);if(f.who==='ally'){const pc=effL(u,'fxPrio').flatMap(e=>e.cls||[]);if(pc.length)L.sort((a,b)=>(pc.includes(b.kind)?1:0)-(pc.includes(a.kind)?1:0))}
+  if(f.who==='enemy'&&effL(u,'fxFresh').length){const db=r=>r.bf.some(b=>b.until>=t&&N(b.e.v)<0)?1:0;L.sort((a,b)=>db(a)-db(b))}
+  return f.count?L.slice(0,f.count):L}
+ function modFx(g,f){if(!g||!g.st)return f;const W=f.who==='enemy'?'enemy':f.who==='ally'?'ally':'';if(!W)return f;
+  const pick_=k=>effL(g,k).filter(e=>e.who===W);const D=pick_('fxDur'),C=pick_('fxCount'),B=pick_('fxBoost'),G=pick_('fxGive');if(!D.length&&!C.length&&!B.length&&!G.length)return f;
+  const o=Object.assign({},f);if(o.dur&&D.length)o.dur=N(o.dur)*(1+D.reduce((a,e)=>a+N(e.v),0)/100);if(o.count&&C.length)o.count=N(o.count)+C.reduce((a,e)=>a+N(e.v),0);
+  o.eff=(f.eff||[]).map(e=>{let v=e.v;B.forEach(b=>{if(b.st!==e.s)return;if(b.mul)v=N(v)*(1+N(b.mul)/100);else v=N(v)+N(b.v)});return v===e.v?e:Object.assign({},e,{v})});
+  G.forEach(x=>o.eff.push({s:x.st,v:x.v}));return o}
+ const give=(r,f)=>{const until=f.dur?t+N(f.dur):Infinity;(f.eff||[]).forEach(e=>{if(e.s==='retreat'){if(e.row&&ROWS.indexOf(e.row)>ROWS.indexOf(r.row))r.row=e.row;if(e.free)unlock(r);return}if(e.s==='shake'){if(Math.random()*100<N(e.p))unlock(r);return}if(e.s==='volley'){volley(r,N(e.v),!!e.one,false);return}r.bf.push({e,until})})};
+ function unlock(u){all.forEach(x=>{if(!x.alive||x.side===u.side)return;x.weps.forEach(w=>{if(w.target===u&&!w.rep){w.target=null;w.keep=false;w.burst=0;w.cm=null}})})}
+ const COV=[];const buildCov=()=>all.forEach(u=>u.st.filter(e=>e.s==='cover').forEach(e=>{const sv=k=>u.st.filter(x=>x.s===k).reduce((a,x)=>a+N(x.v),0);COV.push({u,e,dur:N(e.dur)+(e.row?0:sv('coverDur')),max:N(e.max)+(e.row?0:sv('coverMax')),used:0,rep:sv('coverRep'),arm:sv('coverArm'),dmg:sv('coverDmg'),flat:sv('coverFlat'),bd:sv('coveredDmg'),row0:u.row})}));
+ const isCov=x=>{const c=x.cov;if(!c||t>=x.covUntil)return false;if(!c.u.alive||(c.e.row&&c.u.row!==c.row0)){x.cov=null;return false}return true};
+ function doCover(c,x){c.used++;x.cov=c;x.covUntil=t+c.dur;x.covOnce=true;if(c.rep)x.hp=Math.min(x.hpMax,x.hp+x.hpMax*c.rep/100);const until=x.covUntil;
+  if(c.arm)c.u.bf.push({e:{s:'armor',v:c.arm},until});if(c.dmg)c.u.bf.push({e:{s:'dmg',v:c.dmg,wk:[...LAUNCH]},until});if(c.flat)c.u.bf.push({e:{s:'flat',v:c.flat,wk:[...LAUNCH]},until});if(c.bd)x.bf.push({e:{s:'dmg',v:c.bd},until})}
+ function covCheck(x){if(x.air||x.covOnce||!COV.length)return;const r=x.hp/x.hpMax*100;for(const c of COV){if(c.e.row||c.u===x||!c.u.alive||c.u.side!==x.side||c.used>=c.max)continue;if(r>=N(c.e.hp))continue;if(c.e.cls&&c.e.cls.length&&!c.e.cls.includes(x.kind))continue;doCover(c,x);return}}
  const timers=[],conds=[];
  all.forEach(u=>(u.fxl||[]).forEach(f=>{if(f.ramp)return;if(f.hp){conds.push({u,f,used:new Set()});return}
   if(f.period){timers.push({u,f,next:f.start!==undefined?N(f.start):N(f.period),per:N(f.period)});return}
   if(f.dur){timers.push({u,f,next:N(f.start)||0,per:0});return}
   if(f.who==='self')u.st.push(...(f.eff||[]));else timers.push({u,f,next:0,per:0,perm:true})}));
+ buildCov();COV.filter(c=>c.e.row).forEach(c=>sides[c.u.side].filter(x=>x!==c.u&&!x.air&&x.row===c.e.row).forEach(x=>{x.cov=c;x.covUntil=c.dur;c.used++}));
  const FF=[0,1].map(si=>sides[si].some(u=>u.st.some(e=>e.s==='fleetFocus')));
  function checkConds(u){if(!u.alive)return;const r=u.hp/u.hpMax*100;conds.forEach(c=>{if(!c.u.alive||c.used.has(u)||r>N(c.f.hp))return;const f=c.f;
   if(f.who==='self'){if(c.u!==u)return}else if(f.who==='ally'){if(c.u.side!==u.side||(f.sameCo&&(!c.u.co||u.co!==c.u.co))||(f.co&&u.co!==f.co)||(f.air?!u.air:u.air)||(f.cls&&f.cls.length&&!f.cls.includes(u.kind))||(f.row&&u.row!==f.row))return;if(f.count&&c.used.size>=f.count)return}else return;
-  c.used.add(u);give(u,f)})}
+  c.used.add(u);give(u,modFx(c.u,f))})}
  const tot=si=>sides[si].reduce((a,u)=>a+u.hpMax,0),T0=[tot(0),tot(1)];
  const effEv=u=>(u.systems.some(s=>s.type==='동력'&&s.off)?0:u.evade)+sumB(u,'evade',{});
  function kill(u){if(!u.alive)return;u.alive=false;u.hp=0;u.deadAt=t;log.push([t,u.side,u.label]);
+  const K=u.lastBy;if(K&&K.alive)effL(K,'onKill').forEach((e,i)=>{if(e.stack){K.kst=Math.min(N(e.cap)||999,(K.kst||0)+N(e.stack));return}K.okN=K.okN||{};if(t<(K.okN[i]||0))return;K.okN[i]=t+N(e.cd);(e.eff||[]).forEach(x=>K.bf.push({e:x,until:t+N(e.dur||10)}))});
+  if(!u.air&&!sides[u.side].some(x=>x.alive&&!x.air&&x.row==='전열'))sides[u.side].forEach(x=>{if(x.alive&&!x.air&&effL(x,'fillFront').length)x.row='전열'});
   all.forEach(x=>{if(x.alive&&x.air&&x.airType==='왕복형'&&x.carrier===u){x.alive=false;x.hp=0;x.deadAt=t;log.push([t,x.side,x.label+' (모함 격침)'])}})}
- function hurt(u,x){if(!u.alive)return;u.hp-=x;if(u.hp<=0)kill(u);else if(conds.length)checkConds(u)}
- function sysHit(u,x){const el=u.systems.filter(s=>s.hpMax>0&&!s.off&&!s.noT);if(!el.length)return false;const s=rnd(el);s.hp-=x;
-  if(s.hp<=0){s.off=true;s.hp=0;if(['주무기','무기','격납고','지휘','동력'].includes(s.type))hurt(u,u.hpMax*.05);if(s.left>0)s.rt=25}return true}
+ function hurt(u,x){if(!u.alive)return;u.hp-=x;if(u.hp<=0)kill(u);else{if(conds.length)checkConds(u);if(COV.length)covCheck(u)}}
+ function sysHit(u,x,A,w,m){const el=u.systems.filter(s=>s.hpMax>0&&!s.off&&!s.noT);if(!el.length)return false;
+  let pool=el;if(A){const ty=effL(A,'sysPrio').filter(e=>effOk(e,w,m)).map(e=>e.type);for(const k of ty){const q=el.filter(s=>s.type===k||(k==='무기'&&s.type==='주무기'));if(q.length){pool=q;break}}}
+  const s=rnd(pool);const L=[s];if(A)effL(A,'sysChain').forEach(e=>{if(Math.random()*100<N(e.p)){const o=el.filter(z=>!L.includes(z));shuffle(o);L.push(...o.slice(0,N(e.n)||1))}});
+  L.forEach(s=>{s.hp-=x*(1-Math.min(90,N(u.sysT))/100);
+  if(s.hp<=0&&!s.off){s.off=true;s.hp=0;if(['주무기','무기','격납고','지휘','동력'].includes(s.type))hurt(u,u.hpMax*.05);if(s.left>0)s.rt=25;
+   if(A){effL(A,'onBreak').forEach(e=>{if(e.st)u.bf.push({e:{s:e.st,v:N(e.v)},until:Infinity});if(e.stack)A.brk=Math.min(N(e.cap)||999,(A.brk||0)+N(e.stack))});
+    if(['주무기','무기'].includes(s.type))effL(A,'spAmmo').filter(e=>e.brk).forEach(e=>spHit(u,e))}}});return true}
+ function spHit(tg,e){if(e.k==='res'){tg.resDown=Math.min(15,(tg.resDown||0)+N(e.v))}else{tg.hp0=tg.hp0||tg.hpMax;const cut=Math.min(N(e.v),tg.hp0*.15-(tg.hp0-tg.hpMax));if(cut>0){tg.hpMax-=cut;tg.hp=Math.min(tg.hp,tg.hpMax)}}}
+ const kindOf=e=>{const d=effL(e,'disguise');return d.length?d[d.length-1].kind:e.kind};
+ const fireOf=e=>e.weps.reduce((a,w)=>a+(w.ship&&!w.rep?N(w.ship.damage)*(N(w.ship.attacks)||1)*(N(w.ship.weapons)||1)/Math.max(1,N(w.ship.cooldown)):0),0);
+ const SY=[new Map(),new Map()];
+ function volley(u,n,one,air){const w=u.weps.find(x=>x.main&&x.ship&&!x.rep)||u.weps.find(x=>x.ship&&!x.rep);if(!w||w.sys.off)return;const L=shuffle(sides[1-u.side].filter(e=>tgt(e)&&(air?e.air&&w.aa:!e.air))).slice(0,n);
+  L.forEach(tg=>{const m=tg.air?w.aa:w.ship;if(!m)return;const k=one?1:Math.max(1,N(m.attacks)||1);for(let i=0;i<k&&tg.alive;i++)shot(u,w,tg)})}
  function pick(u,w){const si=1-u.side;let c=sides[si].filter(e=>tgt(e)&&(e.air?!!w.aa:!!w.ship));if(!c.length)return null;
+  if(COV.length){const cu=c.filter(e=>!isCov(e));if(cu.length)c=cu}
   const m0=w.ship||w.aa;if(!u.air&&DIRECT.has(m0.wk||'')){for(const r of ROWS){if(c.some(e=>!e.air&&e.row===r)){c=c.filter(e=>e.air||e.row===r);break}}}
   if(!w.main&&effL(u,'follow').some(e=>effOk(e,w,m0))){const mw=u.weps.find(x=>x.main&&x.target&&tgt(x.target));if(mw&&c.includes(mw.target))return mw.target}
+  const pr=effL(u,'prioRow');if(pr.length){const q=c.filter(e=>e.row===pr[0].row);if(q.length)c=q}
+  const sy=effL(u,'sync').length?SY[u.side]:null;if(sy){const x=sy.get('t');if(x&&c.includes(x)&&tgt(x))return x}
   let tiers=parsePrio(m0.prio)||(w.ship?[SHIPK,AIRK]:[AIRK]);tiers=[...tiers,[...SHIPK,...AIRK]];
   const pc=[...new Set(effL(u,'prio').filter(e=>effOk(e,w,m0)).flatMap(e=>e.cls||[]))];if(pc.length)tiers=[pc,...tiers];
+  if(effL(u,'noPrio').length)tiers=[[...SHIPK,...AIRK]];
+  const lh=effL(u,'lowHp'),pb=effL(u,'prioBy'),ds=effL(u,'distinct').length&&u.carrier;
+  const choose=tc=>{let q=tc;if(ds){const used_=new Set();sides[u.side].forEach(x=>{if(x!==u&&x.alive&&x.carrier===u.carrier)x.weps.forEach(v=>{if(v.target)used_.add(v.target)})});const q2=q.filter(e=>!used_.has(e));if(q2.length)q=q2}
+   if(pb.length){const by=pb[pb.length-1].by;const sc=e=>by==='aa'?e.weps.filter(v=>v.aa).length:by==='lowhp'?-e.hp/e.hpMax:by==='armor'?e.armor:by==='hp'?e.hp:fireOf(e);const b=Math.max(...q.map(sc));q=q.filter(e=>sc(e)===b)}
+   if(lh.length){q=[...q].sort((a,b)=>a.hp/a.hpMax-b.hp/b.hpMax).slice(0,Math.max(1,N(lh[0].v)))}const x=rnd(q);if(sy)sy.set('t',x);return x};
   const so=SO[u.side];let K=0;if(so.focus||FF[u.side]){const n=sides[si].filter(tgt).length;K=focusK(n);if(K)K=Math.max(1,K-N(so.red))}
   const F=focus[u.side];F.forEach(x=>{if(!tgt(x))F.delete(x)});
-  for(const tier of tiers){const tc=c.filter(e=>tier.includes(e.kind));if(!tc.length)continue;
-   if(K){const inF=tc.filter(e=>F.has(e));if(inF.length)return rnd(inF);if(F.size<K){const x=rnd(tc);F.add(x);return x}}return rnd(tc)}
+  for(const tier of tiers){const tc=c.filter(e=>tier.includes(kindOf(e)));if(!tc.length)continue;
+   if(K){const inF=tc.filter(e=>F.has(e));if(inF.length)return choose(inF);if(F.size<K){const x=choose(tc);F.add(x);return x}}return choose(tc)}
   return null}
- function pickRep(u){const c=sides[u.side].filter(e=>e.alive&&!e.air&&e.hp<e.hpMax);if(!c.length)return null;return c.reduce((a,b)=>a.hp/a.hpMax<=b.hp/b.hpMax?a:b)}
+ function pickRep(u){if(u.hp<u.hpMax&&effL(u,'selfRep').length)return u;const c=sides[u.side].filter(e=>e.alive&&!e.air&&e.hp<e.hpMax);if(!c.length)return null;return c.reduce((a,b)=>a.hp/a.hpMax<=b.hp/b.hpMax?a:b)}
  function shot(u,w,tg){const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;
-  if(w.rep){tg.hp=Math.min(tg.hpMax,tg.hp+N(m.damage)*(1+u.b.d/100)*(1+u.rep/100)*(N(m.weapons)||1)*u.sq);return}
-  const o=wm(u,w,m,tg),cx={wk:m.wk,main:w.main,vs:tg.kind,air:tg.air,dtype:m.type};let raw=N(m.damage)*(1+(u.b.d+o.dmg+sumB(u,'dmg',cx))/100);
-  const [cb,cbd]=sumB(u,'crit',cx);const bd=N(m.critDmg)||o.critD||cbd;const cm=(N(m.crit)*(bd+o.critDmg)+o.crit*((o.critD||bd)+o.critDmg)+cb*((cbd||bd)+o.critDmg))/10000;
+  if(w.rep){const rc=tg.co&&tg.co===u.co?effL(u,'repCo').reduce((a,e)=>a+N(e.v),0):0;tg.hp=Math.min(tg.hpMax,tg.hp+N(m.damage)*(1+u.b.d/100)*(1+(u.rep+sumB(u,'repair',{})+rc+(tg===u?sumB(u,'selfRep',{}):0))/100)*(1+sumB(tg,'repTaken',{})/100)*(N(m.weapons)||1)*u.sq);return}
+  if(isCov(tg))tg=tg.cov.u;
+  const o=wm(u,w,m,tg),cx={wk:m.wk,main:w.main,vs:tg.kind,air:tg.air,row:tg.row,dtype:m.type};const bm=w.bm||{};const kb=Math.min(effL(u,'onKill').reduce((a,e)=>Math.max(a,N(e.cap)),0)||999,(u.kst||0)+(u.accOn?u.accV:0));let raw=(N(m.damage)+sumB(u,'flat',cx))*(1+(u.b.d+o.dmg+sumB(u,'dmg',cx)+N(bm.dmg)+kb)/100);
+  const [cb,cbd]=sumB(u,'crit',cx);const bd=N(m.critDmg)||o.critD||cbd;const cdx=o.critDmg+(tg.air?o.critDmgAir:0);const hr=tg.hp/tg.hpMax*100;let xc=0,xd=0;effL(u,'execCrit').forEach(e=>{if(effOk(e,w,m)&&hr<N(e.hp)){xc+=N(e.v);xd=Math.max(xd,N(e.d))}});effL(u,'stepCrit').forEach(e=>{if(effOk(e,w,m)){xc+=Math.floor((100-hr)/N(e.per||100))*N(e.v);xd=Math.max(xd,N(e.d))}});const cm=(N(m.crit)*(bd+cdx)+o.crit*((o.critD||bd)+cdx)+cb*((cbd||bd)+cdx)+xc*((xd||bd)+cdx))/10000;
   const ct=Math.min(100,N(tg.critT)+sumB(tg,'critTaken',{})),sct=Math.min(100,N(tg.sysCritT)+sumB(tg,'sysCritTaken',{}));const cmS=(1+cm*(1-ct/100)),cmY=(1+cm*(1-sct/100));
   let hit=1;if(opt.hitOn){const h=m[hitKey(tg.kind)];const base=(h===undefined||h==='')?100:N(h);const ek=LAUNCH.has(m.wk)?(m.wk==='어뢰'?'evT':'evM'):DIRECT.has(m.wk||'')?'evD':'';const evx=ek?N(tg[ek])+sumB(tg,ek,{}):0;const eva=u.air?sumB(tg,'evAir',{}):0;
    hit=Math.min(.95,Math.max(0,base/100*(1+(o.hit+sumB(u,'hit',cx))/100-(effEv(tg)+evx+eva)/100)))}
-  let icf=1;if(LAUNCH.has(m.wk)&&!tg.air)sides[tg.side].forEach(d=>{if(!d.alive||d.air||!d.icpt)return;if((d.icptScope==='자신'&&d===tg)||(d.icptScope==='동일 열'&&d.row===tg.row)||d.icptScope==='전체')icf*=1-Math.min(.95,d.icpt)*(1-Math.min(100,o.antiIcpt+sumB(u,'antiIcpt',cx))/100)});
+  let icf=1;if(LAUNCH.has(m.wk)&&!tg.air)sides[tg.side].forEach(d=>{if(!d.alive||d.air||!d.icpt)return;if((d.icptScope==='자신'&&d===tg)||(d.icptScope==='동일 열'&&d.row===tg.row)||d.icptScope==='전체'||(effL(d,'icptAdj').length&&Math.abs(ROWS.indexOf(d.row)-ROWS.indexOf(tg.row))<=1))icf*=1-Math.min(.95,d.icpt)*(1-Math.min(100,o.antiIcpt+sumB(u,'antiIcpt',cx))/100)});
   if(tg.shred.length)tg.shred=tg.shred.filter(x=>x.until>t);const shr=tg.shred.reduce((a,x)=>a+x.v,0);
-  const ar=Math.max(0,tg.armor+sumB(tg,'armor',{})-shr),sh=Math.min(100,Math.max(0,tg.shield+sumB(tg,'shield',{})));
+  if(u.air&&hit>0)effL(tg,'onAirHit').forEach((e,i)=>{tg.oah=tg.oah||{};if(t<(tg.oah[i]||0))return;tg.oah[i]=t+N(e.cd);(e.eff||[]).forEach(x=>{if(x.s==='bail'){if(tg.air&&tg.phase==='atk'){tg.weps.forEach(v=>{v.burst=0;v.cm=null});tg.phase='in';tg.pt=tg.tIn;release(tg)}return}tg.bf.push({e:x,until:t+N(e.dur||15)})})});
+  const pen=Math.min(100,N(bm.pen));const ar=Math.max(0,(tg.armor+sumB(tg,'armor',{})-shr)*(1-pen/100)),sh=Math.min(100,Math.max(0,tg.shield+sumB(tg,'shield',{})))*(1-Math.min(100,sumB(u,'shPen',cx))/100);
+  if(hit>0&&!tg.air)effL(u,'spAmmo').forEach(e=>{if(!e.brk&&Math.random()*100<N(e.p)*hit)spHit(tg,e)});
   const per=m.type==='energy'?raw*(1-sh/100):Math.max(raw-ar,raw*.1);
   if(N(m.shred)&&!tg.air&&hit>0){tg.shred.push({v:N(m.shred),until:t+(N(m.shredDur)||30)});const mx=N(m.shredMax)||20;if(tg.shred.length>mx)tg.shred.splice(0,tg.shred.length-mx)}
-  let x=per*(N(m.weapons)||1)*u.sq*hit*icf*(1-Math.min(90,sumB(tg,m.type==='energy'?'dmgTE':'dmgTP',{}))/100);if(tg.air)x*=N(m.coop||100)/100*(opt.hitOn?1:aaRate(u.kind));
-  const p=opt.sysOn&&!tg.air?Math.min(1,N(m.sysEff)/100):0;
-  if(p>0&&sysHit(tg,x*cmY*p*(N(m.sysCoef)||1.5)))hurt(tg,x*cmS*(1-p));else hurt(tg,x*cmS)}
- const cdOf=(u,w,m)=>Math.max(.01,N(m.cooldown)*(1-Math.min(95,u.b.c+wm(u,w,m,null).cd+sumB(u,'cd',{wk:m.wk,main:w.main}))/100));
- const durOf=(u,w,m,tg)=>Math.max(0,N(m.duration)*(1-Math.min(95,u.b.u+wm(u,w,m,null).dur+sumB(u,'dur',{wk:m.wk,main:w.main,vs:tg&&tg.kind}))/100));
- function fireLoop(u,w){while(w.burst>0&&w.shotT<=1e-9){const tg=w.target;if(!tg||!tg.alive||(!w.rep&&!tgt(tg))){w.target=null;break}shot(u,w,tg);w.burst--;w.shotT+=w.iv;if(!tg.alive){w.target=null;if(u.air&&u.phase==='atk'&&w.burst>0){w.target=pick(u,w);if(!w.target)w.burst=0}break}}
+  let x=per*(N(m.weapons)||1)*u.sq*hit*icf*(1-Math.min(90,sumB(tg,m.type==='energy'?'dmgTE':'dmgTP',{}))/100)*(m.type==='energy'?1:1+N(tg.resDown)/100);if(tg.air)x*=N(m.coop||100)/100*(opt.hitOn?1:aaRate(u.kind));
+  const p=opt.sysOn&&!tg.air?Math.min(1,(N(m.sysEff)+sumB(u,'sysEff',cx))/100):0;tg.lastBy=u;
+  const sd=1+(sumB(u,'sysDmg',cx)+N(bm.sysDmg)+N(u.brk))/100;let dealt;
+  if(p>0&&sysHit(tg,x*cmY*p*(N(m.sysCoef)||1.5)*sd,u,w,m)){dealt=x*cmS*(1-p)+x*cmS*p*N(bm.spill)/100;hurt(tg,dealt)}else{dealt=x*cmS;hurt(tg,dealt)}
+  if(!u.accOn){const ac=effL(u,'dmgAcc');if(ac.length){u.dealt=(u.dealt||0)+dealt;if(u.dealt>=N(ac[0].at)){u.accOn=true;u.accV=N(ac[0].v)}}}
+  if(bm.deb&&hit>0&&tg.alive)tg.bf.push({e:bm.deb,until:t+N(bm.debDur||30)})}
+ const cdOf=(u,w,m)=>Math.max(.01,N(m.cooldown)*(1-Math.min(95,u.b.c+wm(u,w,m,null).cd+N((w.bm||{}).cd)+sumB(u,'cd',{wk:m.wk,main:w.main,air:m===w.aa}))/100));
+ const durOf=(u,w,m,tg)=>Math.max(0,N(m.duration)*(1-Math.min(95,u.b.u+wm(u,w,m,null).dur+N((w.bm||{}).dur)+sumB(u,'dur',{wk:m.wk,main:w.main,vs:tg&&tg.kind,air:tg&&tg.air}))/100));
+ function fireLoop(u,w){while(w.burst>0&&w.shotT<=1e-9){if(w.spr>1&&!w.rep&&w.sh>0){const nt=pick(u,w);if(nt)w.target=nt}w.sh=(w.sh||0)+1;const tg=w.target;if(!tg||!tg.alive||(!w.rep&&!tgt(tg))){w.target=null;break}shot(u,w,tg);w.burst--;w.shotT+=w.iv;if(!tg.alive){w.target=null;if(u.air&&u.phase==='atk'&&w.burst>0){w.target=pick(u,w);if(!w.target)w.burst=0}break}}
   if(w.burst<=0&&w.cm){w.cdT=cdOf(u,w,w.cm);w.cm=null;if(w.rep)w.target=null}}
- function startBurst(u,w,dur){const tg=w.target;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;const n=Math.max(1,Math.round((N(m.attacks)||1)+N(wm(u,w,m,null).rep)+(w.rep?0:sumB(u,'rep',{wk:m.wk,main:w.main}))));w.cm=m;w.burst=n;w.iv=(dur===undefined?durOf(u,w,m,tg):dur)/n;w.shotT=0;fireLoop(u,w)}
+ function burstMods(u,w,m,tg){const r=w.rounds||0;w.rounds=r+1;const bm={dmg:0,pen:0,spill:0,sysDmg:0,rep:0,cd:0,dur:0,extra:0,deb:null,debDur:0};let any=false;
+  const ok=e=>e.drone?w.rep:(!w.rep&&effOk(e,w,m));
+  const add=e=>{any=true;['dmg','pen','spill','sysDmg','rep','cd','dur'].forEach(k=>{if(e[k]&&typeof e[k]==='number')bm[k]+=e[k]});if(e.extra){bm.extra+=e.extra;bm.air=!!e.air}if(e.tgDeb){bm.deb=e.tgDeb;bm.debDur=e.tgDur}};
+  effL(u,'nth').forEach(e=>{if(ok(e)&&(r+1)%(N(e.n)+1)===0)add(e)});effL(u,'firstN').forEach(e=>{if(ok(e)&&r<N(e.n))add(e)});effL(u,'afterN').forEach(e=>{if(ok(e)&&r>=N(e.n))add(e)});
+  effL(u,'perRound').forEach(e=>{if(!ok(e))return;any=true;const v=N(e.v)*r,c=N(e.cap);const x=v<0?Math.max(c,v):Math.min(c,v);bm[e.st==='sysDmg'?'sysDmg':'dmg']+=x});
+  effL(u,'streak').forEach(e=>{if(!ok(e))return;any=true;w.stk=w.lastTg===tg?(w.stk||0)+1:0;bm.dmg+=Math.min(N(e.cap),Math.floor(w.stk/N(e.n))*N(e.v))});w.lastTg=tg;
+  w.bm=any?bm:null;const sp=effL(u,'spread').filter(e=>ok(e));w.spr=sp.length?N(sp[sp.length-1].v):0;w.sh=0;return bm}
+ function startBurst(u,w,dur){const tg=w.target;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);if(!m)return;const bm=burstMods(u,w,m,tg);const n=Math.max(1,Math.round((N(m.attacks)||1)+N(wm(u,w,m,null).rep)+bm.rep+(w.rep?0:sumB(u,'rep',{wk:m.wk,main:w.main,air:tg.air})+effL(u,'execRep').filter(e=>effOk(e,w,m)&&tg.hp/tg.hpMax*100<N(e.hp)).reduce((a,e)=>a+N(e.v),0))));w.cm=m;w.burst=n;w.iv=(dur===undefined?durOf(u,w,m,tg):dur)/n;w.shotT=0;if(bm.extra)volley(u,bm.extra,false,bm.air);fireLoop(u,w)}
  function stepW(u,w){if(w.sys.off){w.burst=0;w.cm=null;return}
   if(w.target){const tg=w.target;if(!tg.alive||(w.rep&&tg.hp>=tg.hpMax&&w.burst<=0))w.target=null;else if(!w.rep&&!tgt(tg)&&!w.keep){w.target=null}}
-  if(!w.target){const tg=w.rep?pickRep(u):pick(u,w);if(tg){w.target=tg;w.keep=false;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);w.lockT=m?N(m.lock)*(1-wm(u,w,m,null).lockT/100)*(1+N(tg.lockSlow)/100):0}}
+  if(!w.target){const tg=w.rep?pickRep(u):pick(u,w);if(tg){w.target=tg;w.keep=false;const m=w.rep?w.ship:(tg.air?w.aa:w.ship);w.lockT=m?N(m.lock)*(1-Math.min(95,wm(u,w,m,null).lockT+sumB(u,'lockT',{wk:m.wk,main:w.main}))/100)*(1+N(tg.lockSlow)/100):0}}
   if(opt.overlap||w.lockT<=0)w.cdT=Math.max(0,w.cdT-DT);
   if(w.lockT>0){w.lockT-=DT;return}
   if(!w.target||(!w.rep&&!tgt(w.target)))return;
   if(!w.main&&w.burst<=0&&effL(u,'mute').length)return;
+  if(w.burst<=0&&effL(u,'muteAll').length)return;
   if(w.burst>0){w.shotT-=DT;fireLoop(u,w)}else if(w.cdT<=0)startBurst(u,w)}
  function release(u){all.forEach(x=>{if(!x.alive||x.side===u.side)return;x.weps.forEach(w=>{if(w.target===u){const le=w.aa?(N(w.aa.lockEff)+wm(x,w,w.aa,null).lockEff+sumB(x,'lockEff',{}))/100:0;if(Math.random()<le){w.keep=true}else{w.target=null;w.keep=false}w.burst=0;w.cm=null}})})}
  const hangarOff=u=>!!(u.hsys&&u.hsys.off);
@@ -331,13 +380,13 @@ function simulate(opt){const warn=new Set();const sides=[buildSide('A',0,warn),b
   if(ph==='lock'){u.weps.forEach(w=>{if(!w.target||!w.target.alive)w.target=pick(u,w)});u.pt-=DT;if(u.pt<=0){u.phase='out';u.pt=u.tOut}}
   else if(ph==='out'){u.pt-=DT;if(u.pt<=0){u.phase='atk';u.weps.forEach(w=>{if(w.sys.off||w.rep)return;if(!w.target||!tgt(w.target))w.target=pick(u,w)});const tg0=(u.weps.find(w=>w.target)||{}).target;const ta=Math.max(.5,u.tAtk*(1-Math.min(90,sumB(u,'dur',{main:true,vs:tg0&&tg0.kind,wk:(mainMode(u)||{}).wk}))/100));u.pt=ta;u.weps.forEach(w=>{if(w.sys.off||w.rep||!w.target)return;startBurst(u,w,ta)})}}
   else if(ph==='atk'){u.weps.forEach(w=>{if(w.burst>0){w.shotT-=DT;fireLoop(u,w)}});u.pt-=DT;if(u.pt<=0){u.weps.forEach(w=>{w.burst=0;w.cm=null});u.phase='in';u.pt=u.tIn;release(u)}}
-  else if(ph==='in'){u.pt-=DT;if(u.pt<=0){u.phase='cd';u.pt=u.tCd}}
+  else if(ph==='in'){u.pt-=DT;if(u.pt<=0){u.phase='cd';u.pt=u.tCd;const C=u.carrier;if(C&&C.alive){const L=effL(C,'airRet');if(L.length){u.hp=Math.min(u.hpMax,u.hp+u.hpMax*L.reduce((a,e)=>a+N(e.rep),0)/100);u.pt*=1+L.reduce((a,e)=>a+N(e.cd),0)/100}}}}
   else if(ph==='cd'){if(hangarOff(u))return;u.pt-=DT;if(u.pt<=0){const m=u.weps.find(w=>w.ship&&!w.rep)||u.weps[0];if(m&&m.target&&m.target.alive){u.phase='out';u.pt=u.tOut}else{u.weps.forEach(w=>{if(w.target&&!w.target.alive)w.target=null});u.phase='lock';u.pt=u.tLock}}}}
  const maxT=Math.max(10,N(opt.maxT)||600);let nextS=0;
  while(t<maxT){
   if(t>=nextS){series[0].push(sides[0].reduce((a,u)=>a+Math.max(0,u.hp),0)/T0[0]);series[1].push(sides[1].reduce((a,u)=>a+Math.max(0,u.hp),0)/T0[1]);nextS+=1}
   const a0=sides[0].some(u=>u.alive),a1=sides[1].some(u=>u.alive);if(!a0||!a1)break;
-  timers.forEach(tm=>{if(tm.next>t+1e-9)return;if(tm.u.alive){const f=tm.perm?Object.assign({},tm.f,{dur:0}):tm.f;recv(tm.u,tm.f).forEach(r=>give(r,f))}tm.next=tm.per?tm.next+tm.per:Infinity});
+  timers.forEach(tm=>{if(tm.next>t+1e-9)return;if(tm.u.alive){const f0=modFx(tm.u,tm.f);const f=tm.perm?Object.assign({},f0,{dur:0}):f0;recv(tm.u,f0).forEach(r=>give(r,f))}tm.next=tm.per?tm.next+tm.per:Infinity});
   all.forEach(u=>{if(!u.alive)return;u.systems.forEach(s=>{if(s.off&&s.rt>0){s.rt-=DT;if(s.rt<=0){s.off=false;s.hp=s.hpMax;s.left--;if(s.type==='지휘'&&s.left<=0)s.noT=true}}});
    if(u.air)stepAir(u);else u.weps.forEach(w=>stepW(u,w))});
   t=Math.round((t+DT)*10)/10}

@@ -22,7 +22,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #dbe7ff;border-color:v
 textarea{width:100%;min-height:92px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;color:var(--txt);font:inherit;font-size:15px;padding:9px;resize:vertical}.wide{grid-column:1/-1}.click{cursor:pointer}details>summary{cursor:pointer}.tblwrap{overflow-x:auto;margin:6px 0 12px}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap;vertical-align:top}.tbl th{color:var(--muted);font-weight:600;background:#f9fafb}.tbl th:first-child,.tbl td:first-child{text-align:left}.txt{white-space:pre-wrap;word-break:break-word;color:var(--txt)}.libhd{margin:18px 0 6px;color:var(--txt)}</style></head>
 <body><main>
 <h1>인피니트 라그랑주 함선 위키</h1>
-<div class="tabs"><button class="tab active" data-tab="wiki">① 정보 수정</button><button class="tab" data-tab="lib">② 위키</button><button class="tab" data-tab="graph">③ DPM 그래프</button><button class="tab" data-tab="saved">④ 저장·관리</button><button class="tab" data-tab="sim">⑤ 시뮬레이터</button></div>
+<div class="tabs"><button class="tab active" data-tab="wiki">① 정보 수정</button><button class="tab" data-tab="lib">② 위키</button><button class="tab" data-tab="graph">③ DPM 그래프</button><button class="tab" data-tab="sim">④ 시뮬레이터</button><button class="tab" data-tab="emada">⑤ 에마다 플랫폼</button><button class="tab" data-tab="saved">⑥ 저장·관리</button></div>
 
 <section id="wiki" class="view">
 <div class="panel"><h2>함선 목록 · 정보 수정</h2>
@@ -69,6 +69,7 @@ textarea{width:100%;min-height:92px;border:1px solid #d0d5dd;border-radius:10px;
 <div class="actions"><button class="primary" id="ghPush">공용 데이터로 GitHub에 저장</button><button id="ghReload">공용 데이터 다시 불러오기</button></div><p class="note" id="ghMsg"></p></details>
 </section>
 <section id="sim" class="view hidden"><div id="simRoot"></div></section>
+<section id="emada" class="view hidden"><div class="panel"><h2>에마다 플랫폼</h2><p class="note">준비 중인 탭이에요. 들어갈 내용이 정해지면 여기에 채워요.</p></div></section>
 <p class="note">계산식: 시스템별 [무기별 단발 대미지×(1+대미지 증가) → 방어 적용 → ×무기 수×공격 횟수×60 ÷ (쿨타임×(1−n)+지속시간×(1−n)+max(1,왕복시간×(1−n))) ×방공 협약 효율(대공만)]을 사용 중인 시스템의 무기끼리(선택한 공격 대상 모드만) 합산하고, 전투기는 편대 수를 곱합니다. 대공 DPM은 마지막에 분류별 대공 보정을 곱합니다(함선류 ×15%, 전투기·호위정 ×60%). 최종 DPM은 소수점을 버립니다. 자체 버프와 모함 버프는 같은 항목끼리 합산합니다. 명중률은 그래프에서 상대 함종을 고르면 반영되고(이때 대공 보정 대신 명중률 사용), 회피·요격은 시뮬레이터에서 계산합니다.</p>
 </main>
 <script>

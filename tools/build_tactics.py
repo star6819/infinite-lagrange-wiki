@@ -13,9 +13,14 @@ build_fx.py 다음, translate_ko.py 전에 돌려요. 여러 번 돌려도 결�
   row   : 배치 열 변경(e.v=['전열'] 등)
   fleetFocus: 함대 집중 공격(기함 전술 '함대 집중 공격'과 같은 규칙)을 켜요.
 """
-import json, re, sys
+import json, os
+import re, sys
+sys_path_dir = os.path.dirname(os.path.abspath(__file__))
 
+sys.path.insert(0, sys_path_dir)
+from tactics_more import handle_more  # noqa: E402
 raw_path, tech_path = sys.argv[1:3]
+extra = sys.argv[3:]  # (선택) game_data.json ships.json: 함선 고유 '엄호' 능력을 fx로 넣어요
 R = json.load(open(raw_path, encoding='utf-8'))
 T = json.load(open(tech_path, encoding='utf-8'))
 
@@ -32,10 +37,33 @@ def cls_of(t):
     return None
 
 
+def res_levels(g):
+    """레벨별 수치가 다른 표(resolved)에 있으면 그 목록"""
+    for r in g.get('fxRows') or []:
+        pl, rs = r.get('pl'), r.get('resolved')
+        if pl and rs:
+            out = []
+            for i in range(1, (g.get('max') or 1) + 1):
+                x = rs.get(str(int(pl.get(str(i), 0))))
+                if isinstance(x, list):
+                    x = x[0] if x else None
+                if not isinstance(x, dict):
+                    return None
+                out.append(x.get('p'))
+            return out
+    return None
+
+
 def fill(g):
     P = {1: g.get('seP')}
+    rows = g.get('fxRows') or []
     for i in range(2, 6):
         P[i] = g.get(f'p{i}')
+        if P[i] is None and len(rows) >= i and rows[i - 1].get('p') is not None and '{%d' % i in (g.get('seD') or ''):
+            P[i] = rows[i - 1]['p']
+    rl = res_levels(g)
+    if not P[1] and rl:
+        P[1] = rl[-1]
     sk = g.get('seSK') or {}
 
     def val(m):
@@ -63,7 +91,7 @@ def lv(v, mx):
     return [round(v * (i + 1) / mx, 3) for i in range(mx)] if mx > 1 else [v]
 
 
-def handle(t, mx):
+def handle(t, mx, RL=None):
     """채운 문구 → (fx 목록, e 목록, 한국어 설명, 반영 방식) 또는 None"""
     F, E = [], []
     if '?' in t:
@@ -245,10 +273,84 @@ def handle(t, mx):
         p, d = int(m.group(1)), int(m.group(2))
         F.append({'who': 'self', 'eff': [{'s': 'crit', 'v': p / 2, 'd': d}]})
         return F, E, f'2회에 1번 {p}% 확률로 {d}% 치명타 → 치명타율 {p / 2:g}%로 근사', '근사'
+
+    # ── 엄호
+    m = re.match(r'^掩护时间延长(\d+)秒$', t)
+    if m:
+        v = int(m.group(1)); return [{'who': 'self', 'eff': [{'s': 'coverDur', 'v': v}]}], E, f'엄호 시간 {v}초 연장', '반영'
+    m = re.match(r'^本次战斗掩护目标数上限增加(\d+)$', t)
+    if m:
+        v = int(m.group(1)); return [{'who': 'self', 'eff': [{'s': 'coverMax', 'v': v}]}], E, f'엄호 대상 수 상한 +{v}', '반영'
+    m = re.match(r'^为被掩护的目标，维修(\d+)%的结构值$', t)
+    if m:
+        v = int(m.group(1)); return [{'who': 'self', 'eff': [{'s': 'coverRep', 'v': v}]}], E, f'엄호할 때 대상 내구도 {v}% 수리', '반영'
+    m = re.match(r'^被掩护的护航艇，在被掩护期间伤害提升(\d+)%$', t)
+    if m:
+        v = (RL or [int(m.group(1))])[-1]; return [{'who': 'self', 'eff': [{'s': 'coveredDmg', 'v': v}]}], E, f'엄호받는 호위정 대미지 +{v}%(최대 레벨 기준)', '반영'
+    m = re.match(r'^每掩护一个目标，掩护期间本舰船(装甲防御效果|投射武器单发|投射武器伤害)提升(\d+)(点|%)$', t)
+    if m:
+        v = (RL or [int(m.group(2))])[-1]; k = {'装甲防御效果': 'coverArm', '投射武器单发': 'coverFlat', '投射武器伤害': 'coverDmg'}[m.group(1)]
+        lab = {'coverArm': '장갑', 'coverFlat': '발사형 무기 1발 대미지', 'coverDmg': '발사형 무기 대미지'}[k]
+        return [{'who': 'self', 'eff': [{'s': k, 'v': v}]}], E, f'엄호 중인 대상 1개당 {lab} +{v}{"%" if k == "coverDmg" else ""}(최대 레벨 기준)', '반영'
+    m = re.match(r'^舰队护航艇结构值低于(\d+)%时，为其提供(\d+)秒掩护效果，使锁定该护航艇的火力转移向自身；单场战斗最多提供(\d+)次掩护$', t)
+    if m:
+        h, d, c = map(int, m.group(1, 2, 3))
+        return [{'who': 'self', 'eff': [{'s': 'cover', 'hp': h, 'dur': d, 'max': c, 'cls': ['호위정']}]}], E, f'아군 호위정 내구도가 {h}% 미만이면 {d}초 엄호(전투당 {c}회)', '반영'
+    if t.startswith('战斗开始后，本舰船掩护所有前排舰船，最多持续30秒'):
+        return [{'who': 'self', 'eff': [{'s': 'cover', 'row': '전열', 'dur': 30, 'max': 99}]}], E, '전투 시작 후 30초 동안 전열 함선 전체를 엄호(배치가 바뀌면 해제)', '반영'
+    # ── 받는 시스템 피해
+    m = re.match(r'^受到系统伤害降低(\d+)$', t)
+    if m:
+        v = int(m.group(1)); return F, [{'t': 'sysTaken', 'v': lv(v, mx)}], f'받는 시스템 피해 {v}% 감소(최대, 단위는 %로 가정)', '근사'
+    # ── 무인기 자기 수리
+    m = re.match(r'^自身结构比例降至(\d+)%时，(?:令所携带无人机对自身进行维修，)?(?:自身)?维修效果提高(\d+)%，持续(\d+秒|一轮|2轮)，一场战斗只触发一次。$', t)
+    if m:
+        h, v = int(m.group(1)), int(m.group(2)); d = m.group(3)
+        dur = int(d[:-1]) if d.endswith('秒') else (20 if d == '一轮' else 40)
+        return [{'who': 'self', 'hp': h, 'once': True, 'dur': dur, 'eff': [{'s': 'selfRep', 'v': v}]}], E, f'내구도 {h}% 이하가 되면 {dur}초 동안 탑재 수리 무인기가 자신을 수리하고 수리 효과 +{v}%(전투당 1회)', '반영' if d.endswith('秒') else '근사'
+    if t == '优先对自身进行维修':
+        return [{'who': 'self', 'eff': [{'s': 'selfRep', 'v': 0}]}], E, '수리 무인기가 자신을 먼저 수리', '반영'
+    # ── 목표 체력 조건
+    m = re.match(r'^目标结构比例低于(\d+)%时，单轮打击增加(\d+)次打击，打击间隔下降(\d+)%。$', t)
+    if m:
+        h, n_, _ = map(int, m.group(1, 2, 3))
+        return [{'who': 'self', 'eff': [{'s': 'execRep', 'v': n_, 'hp': h}]}], E, f'목표 내구도 {h}% 미만이면 1회 공격당 타격 +{n_}', '반영'
+    m = re.match(r'^目标结构值低于(\d+)%时，系统武器对其暴击率提高(\d+)%。$', t)
+    if m:
+        h, v = int(m.group(1)), int(m.group(2))
+        return [{'who': 'self', 'eff': [{'s': 'execCrit', 'v': v, 'hp': h, 'd': 100}]}], E, f'목표 내구도 {h}% 미만이면 치명타율 +{v}%(치명타 피해는 100%로 가정)', '근사'
+    m = re.match(r'^目标结构值每降低(\d+)%时，系统武器对其暴击率提高(\d+)%。$', t)
+    if m:
+        st, v = int(m.group(1)), int(m.group(2))
+        return [{'who': 'self', 'eff': [{'s': 'stepCrit', 'v': v, 'per': st, 'd': 100}]}], E, f'목표 내구도가 {st}% 줄 때마다 치명타율 +{v}%(치명타 피해는 100%로 가정)', '근사'
+    # ── 함재기 대상 치명타 피해
+    m = re.match(r'^系统内武器的攻击舰载机目标时将额外提升(\d+)%暴击伤害$', t)
+    if m:
+        v = int(m.group(1)); return F, [{'t': 'critDmgAir', 'v': lv(v, mx)}], f'함재기를 칠 때 치명타 피해 +{v}%(최대)', '반영'
+    # ── 철수·록온 해제
+    m = re.match(r'^自身结构比例降至(\d+)%时，舰船(?:可提前)?撤退至中排位置(并摆脱敌对武器的锁定)?，一场战斗只触发一次。(撤退至中排后，如果自身结构比例降至(\d+)%，依然可以触发紧急躲避，继续撤退至后排。)?$', t)
+    if m:
+        h = int(m.group(1))
+        F = [{'who': 'self', 'hp': h, 'once': True, 'eff': [{'s': 'retreat', 'row': '중열', 'free': True}]}]
+        tx = f'내구도 {h}% 이하가 되면 중열로 물러나고 적 록온에서 벗어나요(전투당 1회)'
+        if m.group(3):
+            h2 = int(m.group(4)); F.append({'who': 'self', 'hp': h2, 'once': True, 'eff': [{'s': 'retreat', 'row': '후열', 'free': True}]}); tx += f', {h2}% 이하면 후열로'
+        return F, E, tx, '반영'
+    m = re.match(r'^自身结构值首次下降至(\d+)%和(\d+)%时,立即进行一次机动，摆脱敌对武器的锁定，并提升自身(\d+)%的闪避。$', t)
+    if m:
+        a, b, v = map(int, m.group(1, 2, 3))
+        F = [{'who': 'self', 'hp': h, 'once': True, 'eff': [{'s': 'shake', 'p': 100}, {'s': 'evade', 'v': v}]} for h in (a, b)]
+        return F, E, f'내구도가 처음 {a}%·{b}%가 될 때 적 록온에서 벗어나고 회피 +{v}%', '반영'
+    m = re.match(r'^自身结构值首次下降至(\d+)%/(\d+)%/(\d+)%时,立即进行一次范围干扰，有(\d+)%/(\d+)%/(\d+)%的概率摆脱敌对武器的锁定。$', t)
+    if m:
+        hs, ps = list(map(int, m.group(1, 2, 3))), list(map(int, m.group(4, 5, 6)))
+        F = [{'who': 'self', 'hp': h, 'once': True, 'eff': [{'s': 'shake', 'p': p_}]} for h, p_ in zip(hs, ps)]
+        return F, E, f'내구도가 처음 {hs[0]}%/{hs[1]}%/{hs[2]}%가 될 때 {ps[0]}%/{ps[1]}%/{ps[2]}% 확률로 적 록온에서 벗어나요', '반영'
     return None
 
 
 stats = {'ok': 0}
+LEFT = []
 for sid, t in T['ships'].items():
     raw = R.get(sid, {}).get('ingr', {})
     for n in t['nodes']:
@@ -267,8 +369,9 @@ for sid, t in T['ships'].items():
         g = raw.get(n['k'])
         if not g or not g.get('seD'):
             continue
-        r = handle(fill(g).strip(), n['max'])
+        r = handle(fill(g).strip(), n['max'], res_levels(g)) or handle_more(fill(g).strip())
         if not r:
+            LEFT.append(fill(g).strip())
             continue
         F, E, dk, how = r
         for f in F:
@@ -283,3 +386,43 @@ for sid, t in T['ships'].items():
         stats['ok'] += 1
 json.dump(T, open(tech_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(stats)
+if os.environ.get('TAC_LEFT'):
+    from collections import Counter
+    open(os.environ['TAC_LEFT'], 'w').write('\n'.join(f'{c}\t{x}' for x, c in Counter(LEFT).most_common()))
+
+# 함선 고유 '엄호 호위정' 능력 → fx
+COV = re.compile(r'舰队护航艇结构值低于(\d+)%时，为其提供(\d+)秒掩护效果.*?单场战斗最多为(\d+)个护航艇提供掩护')
+if len(extra) == 2:
+    gp, sp = extra
+    G = json.load(open(gp, encoding='utf-8')); S = json.load(open(sp, encoding='utf-8'))
+    add = {}
+    for sid, s in R.items():
+        for sy in s['systems']:
+            for i in sy.get('innates', []):
+                d = i.get('d') or i.get('tx') or ''
+                m = COV.search(d)
+                if not m:
+                    continue
+                e = {'s': 'cover', 'hp': int(m.group(1)), 'dur': int(m.group(2)), 'max': int(m.group(3)), 'cls': ['호위정']}
+                eff = [e]
+                mm = re.search(r'维修掩护的护航艇(\d+)%', d)
+                if mm: eff.append({'s': 'coverRep', 'v': int(mm.group(1))})
+                mm = re.search(r'自身装甲抵抗效果提升(\d+)', d)
+                if mm: eff.append({'s': 'coverArm', 'v': int(mm.group(1))})
+                mm = re.search(r'投射武器伤害提升(\d+)', d)
+                if mm: eff.append({'s': 'coverDmg', 'v': int(mm.group(1))})
+                txt = f"아군 호위정 내구도가 {e['hp']}% 미만이면 {e['dur']}초 엄호(최대 {e['max']}척, 1척당 1회)"
+                add.setdefault(sid, []).append({'who': 'self', 'eff': eff, 'gsys': str(sy['id']), 'n': '엄호 호위정', 'src': '고유 능력', 'txt': txt, 'tac': True})
+    def put(fx, sid):
+        fx = [f for f in (fx or []) if not f.get('tac')]
+        return fx + add.get(sid, [])
+    for g in G['ships']:
+        g['fx'] = put(g.get('fx'), g['id'])
+    for sh in S['ships']:
+        for o in [sh] + sh.get('variants', []):
+            df = o.get('def') or {}
+            if df.get('gid') in add or any(f.get('tac') for f in df.get('fx') or []):
+                df['fx'] = put(df.get('fx'), df.get('gid'))
+    json.dump(G, open(gp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(S, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('cover innates', {k: len(v) for k, v in add.items()})
