@@ -21,7 +21,17 @@ cp game_data.json tech.json data/
 # 3) (선택) 위키 함선에 반영
 python3 tools/fill_ships.py data/ships.json game_data.json     # 기존 4척 매핑 갱신
 python3 tools/bulk_add.py data/ships.json game_data.json       # 아직 없는 함급만 추가
+
+# 4) 한국어로 옮기기 (여러 번 돌려도 같아요)
+python3 tools/translate_ko.py data            # 함선·무기·시스템·테크 이름과 설명
+python3 tools/translate_ko.py data --report   # 남은 중국어만 확인
 ```
+
+## 한국어 이름
+- `ko_names.py`: 게임 함선 ID → 한국 서버 표기. 한국 공식 홈페이지 공지(2022-04-22 시스템 내구도 조정 예고)의 함선 명칭 표와 나무위키 함종 문서를 기준으로 했고, 둘 다에 없는 건 `CHECK`에 이유를 적어 두었어요(위키 화면에 '이름 확인 필요'로 보여요).
+- `ko_terms.txt`: 시스템·무기·격납고 용어집. 火炮=캐논, 舰炮=함포, 轨道炮=레일건, 重型=중형처럼 한국 서버 표기를 따랐어요.
+- `ko_tech_names.txt`, `ko_sentences.txt`: 테크 이름과 화면에 나오는 테크 설명. 공식 한국어 자료가 없어 뜻을 살려 옮겼어요.
+- 무기 이름은 게임 화면처럼 `"브랜드" 모델명`만 남겨요. 원문은 `nameCn`·`nmCn`·`dCn`과 위키 설명(원문: …)에 남아 있어요.
 
 ## 파일
 - `game_data.json`: 함선 기본값, 무기(록온·명중률·우선순위·출항/귀항), 시스템 체력, 모듈 슬롯, 격납고, 역할·회사·기함 전술, 특수 효과(fx)
