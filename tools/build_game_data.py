@@ -140,6 +140,8 @@ for sid, v in D.items():
     if kind == '전투기':
         mm = re.search(r'(轻型|中型|大型)战机用[^"]{0,8}矢量引擎', json.dumps(v, ensure_ascii=False))
         air_size = {'轻型': 1, '中型': 2, '大型': 3}[mm.group(1)] if mm else 2
+        # 사용자 확인: 대형 전투기 (불프로그, 비타스 B010, 스팅레이, BR050 전 형)
+        if sid in ('10801', '11601', '11901', '12601', '12602', '12603'): air_size = 3
     out.append({'id': sid, 'name': name, 'kind': kind, 'row': row,
                 'hp': b.get('hp'), 'armor': b.get('resist'), 'shield': b.get('shield'),
                 'energyResist': b.get('resist_energy'), 'systems': systems, 'weapons': weps, 'groups': groups, 'docks': docks, 'airSize': air_size})
