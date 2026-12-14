@@ -171,7 +171,7 @@
      "gsys": "6040104"
     }
    ],
-   "updatedAt": 1797237135447,
+   "updatedAt": 1797237721157,
    "def": {
     "hp": 141550,
     "armor": 160,
@@ -418,7 +418,7 @@
     }
    ],
    "vlabel": "A 특수",
-   "updatedAt": 1797237135447,
+   "updatedAt": 1797237721157,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -631,7 +631,7 @@
     }
    ],
    "vlabel": "A 돌격",
-   "updatedAt": 1797237135447,
+   "updatedAt": 1797237721157,
    "def": {
     "hp": 13400,
     "armor": 5,
@@ -893,7 +893,7 @@
     }
    ],
    "vlabel": "A 다기능",
-   "updatedAt": 1797237135447,
+   "updatedAt": 1797237721157,
    "def": {
     "hp": 10530,
     "armor": 5,
@@ -914,7 +914,7 @@
    }
   },
   {
-   "id": "74ae21d8-f93d-4a2c-8531-0fa9bc2bfec2",
+   "id": "b471bf09-c2b2-4aa4-bf49-5528eb9dd495",
    "name": "SC002-양자 정찰기",
    "kind": "전투기",
    "squad": "1",
@@ -927,6 +927,7 @@
      "slot": "",
      "sysHp": 1550,
      "gsys": "1020102",
+     "sysName": "机载火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -1004,10 +1005,10 @@
     "powerSysHp": 1150,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "4d4479e1-d530-483c-9e73-332b30577a97",
+   "id": "a341245f-345e-4b2e-b8cd-e3d4040da8ea",
    "name": "샌드레이크-대기권 요격기",
    "kind": "전투기",
    "squad": "1",
@@ -1020,6 +1021,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1070101",
+     "sysName": "对空弹炮攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1101,10 +1103,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9522440b-63f3-4202-aca9-89d708c8acaf",
+   "id": "1d4b1128-d7d9-48ae-84c6-b8ce5bae71d4",
    "name": "불프로그-양서 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -1117,6 +1119,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "1080101",
+     "sysName": "机载投弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1162,10 +1165,10 @@
     "powerSysHp": 1950,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "d18b57b4-f261-4660-ab66-7309877b81f1",
+   "id": "c399c352-7592-4e7a-96a5-8360753367f6",
    "name": "스트릭스 A100-합동 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1178,6 +1181,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "1090101",
+     "sysName": "聚能脉冲炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1244,10 +1248,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "ab14982c-dca3-4bc5-a9fc-46bab212c6b7",
+   "id": "a16ec2a2-1831-4b63-b2ef-0c5528a41815",
    "name": "아스트로 트레이서-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1260,6 +1264,7 @@
      "slot": "",
      "sysHp": 3800,
      "gsys": "1120101",
+     "sysName": "“审判者”脉冲炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1318,10 +1323,10 @@
     "powerSysHp": 3100,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "cf72bb9d-f325-4f2f-846f-4ec79a0ea6f4",
+   "id": "506c7f69-da4e-4db3-b56d-390fe8a58f6d",
    "name": "하이레딘의 충성-펄스 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -1334,6 +1339,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "1130101",
+     "sysName": "“逐星”聚能脉冲炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1392,10 +1398,10 @@
     "powerSysHp": 3850,
     "cmdSysHp": 2900
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "2d18ccb9-4229-4e73-8daf-9547792577a5",
+   "id": "1d986c29-62e3-409d-93de-18e6d59ac60b",
    "name": "밸런서 앤더슨 SC020-정찰기",
    "kind": "전투기",
    "squad": "1",
@@ -1408,6 +1414,7 @@
      "slot": "",
      "sysHp": 1800,
      "gsys": "1140102",
+     "sysName": "机载火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -1485,10 +1492,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "275e6833-5ab7-4c83-b075-9e3710cbbbf8",
+   "id": "abdb278b-26d2-4614-8a1d-760c00adea4a",
    "name": "비타스 A021-중형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1501,6 +1508,7 @@
      "slot": "",
      "sysHp": 2850,
      "gsys": "1150101",
+     "sysName": "精确攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1535,6 +1543,7 @@
      "slot": "",
      "sysHp": 2850,
      "gsys": "1150102",
+     "sysName": "反击火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -1593,10 +1602,10 @@
     "powerSysHp": 2700,
     "cmdSysHp": 2700
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "254c6a5b-49a8-4793-b67d-84e1adc4ac7c",
+   "id": "84b378da-8d88-498d-b6de-502b6215f486",
    "name": "비타스 B010-폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -1609,6 +1618,7 @@
      "slot": "",
      "sysHp": 3400,
      "gsys": "1160101",
+     "sysName": "等离子轰炸系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1675,10 +1685,10 @@
     "powerSysHp": 2950,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "eaa9534f-8b98-4382-8bf2-5abb4cc89095",
+   "id": "73cbe28f-9f45-4a54-b80c-52d533ee5ff8",
    "name": "B192 뉴랜드-중형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1691,6 +1701,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1170101",
+     "sysName": "攻击火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1725,6 +1736,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1170102",
+     "sysName": "防空导弹系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -1763,10 +1775,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a3a03e28-610e-42cc-acee-29c35cbf94f1",
+   "id": "f1b86820-70fd-46eb-9f11-40257def3065",
    "name": "스포어 A404-경형 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -1779,6 +1791,7 @@
      "slot": "",
      "sysHp": 1850,
      "gsys": "1180101",
+     "sysName": "机载格斗系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1845,10 +1858,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 2050
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "728bd66c-872b-43ec-a3e9-0c8fa00d950d",
+   "id": "1fd3c3fb-6254-4b40-9aa0-64d421ef0376",
    "name": "스팅레이-어뢰 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -1861,6 +1874,7 @@
      "slot": "",
      "sysHp": 2950,
      "gsys": "1190101",
+     "sysName": "机载投弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -1941,10 +1955,10 @@
     "powerSysHp": 2250,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "364f8af4-5dfc-4a39-8858-2bdb2d1f4a70",
+   "id": "4af38b1c-ee96-487c-a62e-9da3e73e25bb",
    "name": "잠비야 Aer410-강습 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -1957,6 +1971,7 @@
      "slot": "",
      "sysHp": 1800,
      "gsys": "1200101",
+     "sysName": "弹炮攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2039,10 +2054,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 2250
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "90ec2db6-ea1c-4396-b83a-af2bfd62c8d7",
+   "id": "092e7e94-6b84-4c32-a5ed-6b0537ce3277",
    "name": "미스트랄-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2055,6 +2070,7 @@
      "slot": "",
      "sysHp": 2750,
      "gsys": "1240101",
+     "sysName": "机载武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2121,10 +2137,10 @@
     "powerSysHp": 1800,
     "cmdSysHp": 1800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "f05d56de-b30f-452b-b7ad-614fcbd6f27e",
+   "id": "15c2d6c1-f5f6-4043-b7ae-51db3d04a129",
    "name": "AT021-펄스 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2137,6 +2153,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1250101",
+     "sysName": "脉冲机炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2216,7 +2233,7 @@
     "cmdSysHp": 2950,
     "energySysHp": 2250
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 펄스",
    "variants": [
     {
@@ -2228,6 +2245,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1250202",
+       "sysName": "机载武器系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -2315,6 +2333,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1250301",
+       "sysName": "精确攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2349,6 +2368,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1250302",
+       "sysName": "机载制导系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -2392,7 +2412,7 @@
    ]
   },
   {
-   "id": "b0f9e38c-4700-4dc1-a419-db956100d018",
+   "id": "bbccc70a-ab97-4eed-b378-714fc9af80aa",
    "name": "BR050-표준 폭격기",
    "kind": "전투기",
    "squad": "1",
@@ -2405,6 +2425,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1260101",
+     "sysName": "机载投弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2448,7 +2469,7 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 표준",
    "variants": [
     {
@@ -2460,6 +2481,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1260201",
+       "sysName": "机载投弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2526,6 +2548,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1260301",
+       "sysName": "试验型特种鱼雷投送系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2571,7 +2594,7 @@
    ]
   },
   {
-   "id": "19c7000d-7302-4c56-85c5-48132f56d936",
+   "id": "b1ad0ec4-a14d-4cf8-a7dd-5a5dfe2a18ea",
    "name": "썬더볼트 V022-경형 전투기",
    "kind": "전투기",
    "squad": "1",
@@ -2584,6 +2607,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1280101",
+     "sysName": "防空导弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2646,7 +2670,7 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -2658,6 +2682,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1280201",
+       "sysName": "防空导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2730,6 +2755,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1280301",
+       "sysName": "机载制导系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2800,7 +2826,7 @@
    ]
   },
   {
-   "id": "7d24d465-b613-402f-9ec9-1dec51b128f7",
+   "id": "fe95828d-e40e-4dce-9329-6bb858584839",
    "name": "메라크-경형 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2813,6 +2839,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "1570101",
+     "sysName": "火炮攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -2854,7 +2881,7 @@
     "powerSysHp": 1800,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -2866,6 +2893,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "1570201",
+       "sysName": "火炮攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -2911,7 +2939,7 @@
    ]
   },
   {
-   "id": "18ec0c32-97e3-4610-967b-6bad8c800c24",
+   "id": "d26ff659-f0c4-48b9-b43c-e9ad6a40689b",
    "name": "A101 래셔널-전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -2924,6 +2952,7 @@
      "slot": "",
      "sysHp": 2200,
      "gsys": "1710101",
+     "sysName": "机载武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3006,10 +3035,10 @@
     "powerSysHp": 1550,
     "cmdSysHp": 1550
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9f21f975-8ef1-484a-9939-72935d6c5cc0",
+   "id": "9876376c-4080-4290-8e85-3c7eecaf7847",
    "name": "A101 래셔널-TE 전투 공격기",
    "kind": "전투기",
    "squad": "1",
@@ -3022,6 +3051,7 @@
      "slot": "",
      "sysHp": 2200,
      "gsys": "1810101",
+     "sysName": "机载武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3104,10 +3134,10 @@
     "powerSysHp": 1550,
     "cmdSysHp": 1550
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "1f5962ad-f8fd-4816-bc92-89b1107ddfea",
+   "id": "7b538e6f-4e95-4e8c-98ec-514b42702304",
    "name": "사일런트 어새신-장갑 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3120,6 +3150,7 @@
      "slot": "",
      "sysHp": 1600,
      "gsys": "2030101",
+     "sysName": "快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3159,7 +3190,7 @@
     "powerSysHp": 2150,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 장갑",
    "variants": [
     {
@@ -3171,6 +3202,7 @@
        "slot": "",
        "sysHp": 1600,
        "gsys": "2030201",
+       "sysName": "快速火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -3214,7 +3246,7 @@
    ]
   },
   {
-   "id": "d11cfd38-77ef-4ca3-a8cf-9c3dca151285",
+   "id": "d12764a0-5248-46eb-822f-e4873dcbfc48",
    "name": "CV-II003-경형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3227,6 +3259,7 @@
      "slot": "",
      "sysHp": 1600,
      "gsys": "2040101",
+     "sysName": "快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3305,10 +3338,10 @@
     "powerSysHp": 1350,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "5130ff4d-9c12-4a4f-86bb-0ee9135a3d79",
+   "id": "20f3b9f4-d6c7-4ae8-95df-264402312a42",
    "name": "레드비스트 7-13-미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -3321,6 +3354,7 @@
      "slot": "",
      "sysHp": 1550,
      "gsys": "2070101",
+     "sysName": "攻击导弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3379,7 +3413,7 @@
     "powerSysHp": 2050,
     "cmdSysHp": 1350
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 미사일정",
    "variants": [
     {
@@ -3391,6 +3425,7 @@
        "slot": "",
        "sysHp": 1550,
        "gsys": "2070201",
+       "sysName": "突防导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -3453,7 +3488,7 @@
    ]
   },
   {
-   "id": "cff06c7b-0dd4-4659-b0ef-ef79a0029495",
+   "id": "74979752-509e-4b19-a1be-97aa3030dcf4",
    "name": "셀룰러 디펜더-중형 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -3466,6 +3501,7 @@
      "slot": "",
      "sysHp": 3500,
      "gsys": "2080101",
+     "sysName": "鱼雷攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3496,6 +3532,7 @@
      "slot": "",
      "sysHp": 3500,
      "gsys": "2080102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -3586,10 +3623,10 @@
     "powerSysHp": 2050,
     "cmdSysHp": 2950
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a31d7e48-a8e0-425b-ac6f-e391c640eca2",
+   "id": "b8d2697b-04a5-4db6-b081-c58f75c7100d",
    "name": "네뷸라 체이서-중형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -3602,6 +3639,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "2090101",
+     "sysName": "机载武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3651,6 +3689,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "2090102",
+     "sysName": "攻击导弹系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -3722,7 +3761,7 @@
     "powerSysHp": 2050,
     "cmdSysHp": 2450
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -3734,6 +3773,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "2090201",
+       "sysName": "机载武器系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -3824,7 +3864,7 @@
    ]
   },
   {
-   "id": "7ba53d56-b7a5-4c59-acf2-008f738fc0d4",
+   "id": "19542b06-ce56-4ecc-ae8f-9f470679fa32",
    "name": "보이드 엘핀-스텔스 미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -3837,6 +3877,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "2100101",
+     "sysName": "“风暴”MK0.1导弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3867,6 +3908,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "2100102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -3950,10 +3992,10 @@
     "powerSysHp": 2150,
     "cmdSysHp": 2150
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "5850d2f3-6558-4433-bdb4-925bf9d503e4",
+   "id": "b44a4956-587d-4fcf-b35e-25fa17e926b9",
    "name": "CV-M011-중형 미사일정",
    "kind": "호위정",
    "squad": "1",
@@ -3966,6 +4008,7 @@
      "slot": "",
      "sysHp": 3400,
      "gsys": "2110101",
+     "sysName": "导弹攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -3996,6 +4039,7 @@
      "slot": "",
      "sysHp": 3400,
      "gsys": "2110102",
+     "sysName": "防空火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -4054,7 +4098,7 @@
     "powerSysHp": 2450,
     "cmdSysHp": 2050
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -4066,6 +4110,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "2110201",
+       "sysName": "火炮攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -4096,6 +4141,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "2110202",
+       "sysName": "防空火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -4164,6 +4210,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "2110301",
+       "sysName": "精确制导系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -4213,6 +4260,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "2110302",
+       "sysName": "反击火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -4271,7 +4319,7 @@
    ]
   },
   {
-   "id": "f0f4533b-fb84-466f-9bed-3e57d0310da8",
+   "id": "84a0a7c4-da81-4eef-85f1-271498c58d70",
    "name": "와일드파이어-어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -4284,6 +4332,7 @@
      "slot": "",
      "sysHp": 1600,
      "gsys": "2120101",
+     "sysName": "攻击鱼雷系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4325,10 +4374,10 @@
     "powerSysHp": 1450,
     "cmdSysHp": 1450
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "15953630-e2ea-4f70-a5f2-0a134f429bcc",
+   "id": "bc290aa0-51f4-4aff-9b1b-bf587b1738d3",
    "name": "CV-T800-펄스 포정",
    "kind": "호위정",
    "squad": "1",
@@ -4341,6 +4390,7 @@
      "slot": "",
      "sysHp": 2450,
      "gsys": "2130101",
+     "sysName": "机载武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4399,10 +4449,10 @@
     "powerSysHp": 1600,
     "cmdSysHp": 1600
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "00a51be5-ef7f-4bb7-8f30-82a0e3a38eec",
+   "id": "fcb36563-bbcf-43b4-8145-1edba83131fc",
    "name": "S-레비 9-중형 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -4415,6 +4465,7 @@
      "slot": "",
      "sysHp": 3050,
      "gsys": "2140101",
+     "sysName": "机载投弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4456,10 +4507,10 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "b88ed40f-2d36-46f0-8add-f7afb5cf6304",
+   "id": "cbd4660f-17ab-43f4-af41-8e0008a84bbe",
    "name": "헤일밥-지원 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4472,6 +4523,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2150101",
+     "sysName": "应急维修系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4511,7 +4563,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 지원",
    "variants": [
     {
@@ -4523,6 +4575,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2150201",
+       "sysName": "“超频”维修系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -4566,7 +4619,7 @@
    ]
   },
   {
-   "id": "c7661b7e-dd9d-4112-905f-83165f7140ea",
+   "id": "aa0740f1-b285-434e-a330-660935f4d8c7",
    "name": "템펠 1-정보 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4579,6 +4632,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2160102",
+     "sysName": "反击火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -4656,7 +4710,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 정보",
    "variants": [
     {
@@ -4668,6 +4722,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2160202",
+       "sysName": "反击火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -4730,7 +4785,7 @@
    ]
   },
   {
-   "id": "173795d2-f489-48d9-98f7-41b28698d4aa",
+   "id": "96bd3493-6ba8-4833-ada7-22358e67e0e6",
    "name": "와일드파이어-전술 어뢰 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4743,6 +4798,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2170101",
+     "sysName": "鱼雷发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4782,7 +4838,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 전술 어뢰",
    "variants": [
     {
@@ -4794,6 +4850,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2170201",
+       "sysName": "快速火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -4856,7 +4913,7 @@
    ]
   },
   {
-   "id": "8738997e-92ef-4e5c-8192-ae7593c969af",
+   "id": "713a373b-10a3-460d-becf-bc9da131bab9",
    "name": "섀도 오브 더 솜-장갑 비행 전차",
    "kind": "호위정",
    "squad": "1",
@@ -4869,6 +4926,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2210101",
+     "sysName": "重型火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4908,10 +4966,10 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "7fe4a23d-1029-48fd-b79e-d85251370d21",
+   "id": "2e3ba07f-d5b7-4b1b-b108-d84e1e51f92f",
    "name": "펙다-중형 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -4924,6 +4982,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2220101",
+     "sysName": "鱼雷发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -4956,6 +5015,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2220102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -5014,7 +5074,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -5026,6 +5086,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2220201",
+       "sysName": "鱼雷发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5058,6 +5119,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2220202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -5120,7 +5182,7 @@
    ]
   },
   {
-   "id": "f16e66c4-96c2-4c24-8023-2a088ba37ad7",
+   "id": "5633e8a3-3e68-4e75-bb8f-2df5a9506e1f",
    "name": "스카이랜스-전술 호위정",
    "kind": "호위정",
    "squad": "1",
@@ -5133,6 +5195,7 @@
      "slot": "",
      "sysHp": 2800,
      "gsys": "2230101",
+     "sysName": "等离子攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -5176,7 +5239,7 @@
     "powerSysHp": 2500,
     "cmdSysHp": 2800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 전술",
    "variants": [
     {
@@ -5188,6 +5251,7 @@
        "slot": "",
        "sysHp": 2800,
        "gsys": "2230201",
+       "sysName": "鱼雷发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5233,7 +5297,7 @@
    ]
   },
   {
-   "id": "51bf2fc2-a3d5-4ba2-a4b4-42e2cb73fb14",
+   "id": "d5c7beeb-14d3-4962-a0d3-b5659010b22e",
    "name": "와일드파이어-TE 어뢰정",
    "kind": "호위정",
    "squad": "1",
@@ -5246,6 +5310,7 @@
      "slot": "",
      "sysHp": 1600,
      "gsys": "2810101",
+     "sysName": "攻击鱼雷系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -5287,10 +5352,10 @@
     "powerSysHp": 1450,
     "cmdSysHp": 1450
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "8fba339e-7d2e-4160-b283-f9bfedb545d3",
+   "id": "7640c099-13f2-434e-9227-7a939336e5b0",
    "name": "마레 트랑퀼리타티스급-미사일 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -5303,6 +5368,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3020101",
+     "sysName": "“十字”联合火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -5352,6 +5418,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3020102",
+     "sysName": "“永远的北极星”投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -5412,7 +5479,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2900
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 미사일",
    "variants": [
     {
@@ -5424,6 +5491,7 @@
        "slot": "",
        "sysHp": 3600,
        "gsys": "3020201",
+       "sysName": "防卫脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5453,6 +5521,7 @@
        "slot": "",
        "sysHp": 3600,
        "gsys": "3020202",
+       "sysName": "“永远的北极星”投射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -5523,6 +5592,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "3020301",
+       "sysName": "通用火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5572,6 +5642,7 @@
        "slot": "",
        "sysHp": 3400,
        "gsys": "3020302",
+       "sysName": "“永远的北极星”投射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -5641,7 +5712,7 @@
    ]
   },
   {
-   "id": "06ddf3c9-99c1-4382-8ac0-096c543e2b74",
+   "id": "bbcec8fa-2a24-4b06-98c1-1098dd4951f9",
    "name": "마레 누비움급-경형 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -5654,6 +5725,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3030101",
+     "sysName": "突击登陆无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -5684,6 +5756,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3030102",
+     "sysName": "导弹支援系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -5725,7 +5798,7 @@
     "cmdSysHp": 3350,
     "energySysHp": 2150
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 경형",
    "variants": [
     {
@@ -5737,6 +5810,7 @@
        "slot": "",
        "sysHp": 3050,
        "gsys": "3030201",
+       "sysName": "防空无人机系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5766,6 +5840,7 @@
        "slot": "",
        "sysHp": 2900,
        "gsys": "3030202",
+       "sysName": "导弹支援系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -5830,7 +5905,7 @@
    ]
   },
   {
-   "id": "ff05bbf9-c62b-4afd-bfdc-d04e1d844da7",
+   "id": "0fa4e154-773b-4fc0-bd51-699b528b6ee3",
    "name": "루비급-중형 레일건 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -5843,6 +5918,7 @@
      "slot": "",
      "sysHp": 4500,
      "gsys": "3050101",
+     "sysName": "“望远镜”轨道炮攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -5873,6 +5949,7 @@
      "slot": "",
      "sysHp": 4500,
      "gsys": "3050102",
+     "sysName": "通用火炮防卫系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -5933,7 +6010,7 @@
     "cmdSysHp": 3600,
     "energySysHp": 3600
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형 레일건",
    "variants": [
     {
@@ -5945,6 +6022,7 @@
        "slot": "",
        "sysHp": 3950,
        "gsys": "3050201",
+       "sysName": "“激光束”离子炮攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -5975,6 +6053,7 @@
        "slot": "",
        "sysHp": 3950,
        "gsys": "3050202",
+       "sysName": "“闪光”防空离子炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6040,6 +6119,7 @@
        "slot": "",
        "sysHp": 5050,
        "gsys": "3050301",
+       "sysName": "攻城鱼雷系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6070,6 +6150,7 @@
        "slot": "",
        "sysHp": 6200,
        "gsys": "3050302",
+       "sysName": "强化装甲系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6127,7 +6208,7 @@
    ]
   },
   {
-   "id": "edb332bd-e34a-4a12-b077-2887ac476a0a",
+   "id": "b2e1bd74-4e33-498e-a025-1eea9724ece9",
    "name": "노마 330급-경형 무장 조사선",
    "kind": "호위함",
    "squad": "1",
@@ -6140,6 +6221,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3060101",
+     "sysName": "快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -6202,10 +6284,10 @@
     "cmdSysHp": 2700,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9c388969-ec89-4368-8996-bcf4999c954e",
+   "id": "72c3b35a-dcfb-426b-a821-348735d35c62",
    "name": "노마 M470급-중형 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -6218,6 +6300,7 @@
      "slot": "",
      "sysHp": 4500,
      "gsys": "3070101",
+     "sysName": "攻城无人机保障系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -6248,6 +6331,7 @@
      "slot": "",
      "sysHp": 3800,
      "gsys": "3070102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -6308,7 +6392,7 @@
     "cmdSysHp": 2900,
     "energySysHp": 2900
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -6320,6 +6404,7 @@
        "slot": "",
        "sysHp": 4500,
        "gsys": "3070201",
+       "sysName": "维修无人机保障系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6350,6 +6435,7 @@
        "slot": "",
        "sysHp": 3800,
        "gsys": "3070202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6420,6 +6506,7 @@
        "slot": "",
        "sysHp": 4500,
        "gsys": "3070301",
+       "sysName": "防空无人机支援系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6449,6 +6536,7 @@
        "slot": "",
        "sysHp": 3800,
        "gsys": "3070302",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6513,7 +6601,7 @@
    ]
   },
   {
-   "id": "dba4782b-c61e-4af6-af41-d80b70ceae8e",
+   "id": "79f27173-ff1e-4dcd-84ae-d5ddb7bbb682",
    "name": "칼리라인급-정찰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -6526,6 +6614,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "3080101",
+     "sysName": "对舰快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -6575,6 +6664,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "3080102",
+     "sysName": "近防火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -6614,7 +6704,7 @@
     "cmdSysHp": 3150,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 정찰",
    "variants": [
     {
@@ -6626,6 +6716,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3080201",
+       "sysName": "“卡利莱恩”重炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6656,6 +6747,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3080202",
+       "sysName": "近防火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6709,6 +6801,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3080301",
+       "sysName": "对舰快速火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6758,6 +6851,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3080302",
+       "sysName": "近防火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -6829,7 +6923,7 @@
    ]
   },
   {
-   "id": "55e8f87d-298e-4a38-a880-7ed70d9c51ac",
+   "id": "ef52853f-24bd-42f7-b104-cab60ae4ecca",
    "name": "홀리 소울급-중형 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -6842,6 +6936,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "3110101",
+     "sysName": "“光芒”离子攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -6924,7 +7019,7 @@
     "cmdSysHp": 5050,
     "energySysHp": 5050
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -6936,6 +7031,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "3110201",
+       "sysName": "“光芒”离子攻城系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -6966,6 +7062,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "3110202",
+       "sysName": "防空脉冲炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -7012,7 +7109,7 @@
    ]
   },
   {
-   "id": "3ad1f0de-dbcd-4e79-a561-0fe6a287e13b",
+   "id": "cc1a905b-0938-4394-92a6-4d33866fed54",
    "name": "마레 세레니타티스급-중형 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7025,6 +7122,7 @@
      "slot": "",
      "sysHp": 4300,
      "gsys": "3120101",
+     "sysName": "“永远的北极星”投射系统 MARK I-A1",
      "sysType": "주무기",
      "weapons": [
       {
@@ -7057,6 +7155,7 @@
      "slot": "",
      "sysHp": 4300,
      "gsys": "3120102",
+     "sysName": "“十字”联合火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -7117,7 +7216,7 @@
     "cmdSysHp": 4950,
     "energySysHp": 3250
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -7129,6 +7228,7 @@
        "slot": "",
        "sysHp": 4300,
        "gsys": "3120201",
+       "sysName": "“永远的北极星”投射系统 MARK I-A2",
        "sysType": "주무기",
        "weapons": [
         {
@@ -7159,6 +7259,7 @@
        "slot": "",
        "sysHp": 4300,
        "gsys": "3120202",
+       "sysName": "“十字”联合火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -7229,6 +7330,7 @@
        "slot": "",
        "sysHp": 4300,
        "gsys": "3120301",
+       "sysName": "“永远的北极星”投射系统 MARK I-B",
        "sysType": "주무기",
        "weapons": [
         {
@@ -7278,6 +7380,7 @@
        "slot": "",
        "sysHp": 4300,
        "gsys": "3120302",
+       "sysName": "“十字”联合火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -7342,7 +7445,7 @@
    ]
   },
   {
-   "id": "a49cd781-6d52-4d6e-a6eb-51213df7f50a",
+   "id": "14d2eebc-75d5-4671-9252-9b269867ad3c",
    "name": "마레 임브리움급-돌격 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7355,6 +7458,7 @@
      "slot": "",
      "sysHp": 4250,
      "gsys": "3130101",
+     "sysName": "舰首轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -7385,6 +7489,7 @@
      "slot": "",
      "sysHp": 4250,
      "gsys": "3130102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -7448,7 +7553,7 @@
     "cmdSysHp": 4400,
     "energySysHp": 3500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 돌격",
    "variants": [
     {
@@ -7460,6 +7565,7 @@
        "slot": "",
        "sysHp": 4250,
        "gsys": "3130201",
+       "sysName": "“雨式”脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -7543,7 +7649,7 @@
    ]
   },
   {
-   "id": "d05cdcd5-af36-4c06-ae40-82cd4dd95c48",
+   "id": "909fceba-2ebc-435e-a0ec-efd6117b5bcf",
    "name": "렐리아트급-고속 어뢰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7556,6 +7662,7 @@
      "slot": "",
      "sysHp": 3600,
      "gsys": "3160101",
+     "sysName": "反舰鱼雷系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -7609,6 +7716,7 @@
      "slot": "",
      "sysHp": 3600,
      "gsys": "3160102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -7669,7 +7777,7 @@
     "cmdSysHp": 2900,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 고속 어뢰",
    "variants": [
     {
@@ -7681,6 +7789,7 @@
        "slot": "",
        "sysHp": 3600,
        "gsys": "3160201",
+       "sysName": "反舰鱼雷系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -7713,6 +7822,7 @@
        "slot": "",
        "sysHp": 3600,
        "gsys": "3160202",
+       "sysName": "快速脉冲炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -7783,6 +7893,7 @@
        "slot": "",
        "sysHp": 3600,
        "gsys": "3160301",
+       "sysName": "隐身鱼雷系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -7843,7 +7954,7 @@
    ]
   },
   {
-   "id": "21e9d26f-7355-4ac3-abc6-7def3c70c7b1",
+   "id": "b9c7fea4-1ddb-4921-a48c-f10324ca5c70",
    "name": "트레이더급-운반 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -7856,6 +7967,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3170101",
+     "sysName": "投射武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -7905,6 +8017,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3170102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -7964,7 +8077,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2150
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 운반",
    "variants": [
     {
@@ -7976,6 +8089,7 @@
        "slot": "",
        "sysHp": 3250,
        "gsys": "3170201",
+       "sysName": "战场救援系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -8006,6 +8120,7 @@
        "slot": "",
        "sysHp": 2900,
        "gsys": "3170202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -8069,7 +8184,7 @@
    ]
   },
   {
-   "id": "4ae3881c-85e6-4621-9bbb-4730bdd64080",
+   "id": "c0b05435-c88c-46da-9250-484839c39368",
    "name": "이노스트란케비아급-방어 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8082,6 +8197,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3180101",
+     "sysName": "“狼牙”无人机防御系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -8131,6 +8247,7 @@
      "slot": "",
      "sysHp": 2700,
      "gsys": "3180102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -8193,7 +8310,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2150
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 방어",
    "variants": [
     {
@@ -8205,6 +8322,7 @@
        "slot": "",
        "sysHp": 3250,
        "gsys": "3180201",
+       "sysName": "“狼牙”无人机攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -8235,6 +8353,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3180202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -8307,6 +8426,7 @@
        "slot": "",
        "sysHp": 3250,
        "gsys": "3180301",
+       "sysName": "“狼牙”无人机特种系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -8337,6 +8457,7 @@
        "slot": "",
        "sysHp": 2700,
        "gsys": "3180302",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -8403,7 +8524,7 @@
    ]
   },
   {
-   "id": "f9b95e48-efbd-42e8-b5fa-06456b319a09",
+   "id": "52525823-f97b-438a-b42a-7bb6d4943673",
    "name": "알카이드급-범용 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8416,6 +8537,7 @@
      "slot": "",
      "sysHp": 4300,
      "gsys": "3230102",
+     "sysName": "舰首轨道炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -8459,7 +8581,7 @@
     "cmdSysHp": 3200,
     "energySysHp": 3200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 범용",
    "variants": [
     {
@@ -8471,6 +8593,7 @@
        "slot": "",
        "sysHp": 4100,
        "gsys": "3230202",
+       "sysName": "舰首轨道炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -8518,7 +8641,7 @@
    ]
   },
   {
-   "id": "29f46cae-3be6-4f51-b11f-65348104bc79",
+   "id": "54857135-99f4-4967-866b-3a71685be74a",
    "name": "노마 330급-TE 경형 무장 조사선",
    "kind": "호위함",
    "squad": "1",
@@ -8531,6 +8654,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3360101",
+     "sysName": "快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -8593,10 +8717,10 @@
     "cmdSysHp": 2700,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "276081ed-5630-4abb-a7f5-d8cb7febfb2f",
+   "id": "4ef1454d-4681-4f76-9226-2fbf3a07ff5d",
    "name": "레이저급-고속 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8609,6 +8733,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3710101",
+     "sysName": "主炮武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -8658,6 +8783,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3710102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -8720,7 +8846,7 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 고속",
    "variants": [
     {
@@ -8732,6 +8858,7 @@
        "slot": "",
        "sysHp": 2900,
        "gsys": "3710201",
+       "sysName": "鱼雷发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -8764,6 +8891,7 @@
        "slot": "",
        "sysHp": 2900,
        "gsys": "3710202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -8830,7 +8958,7 @@
    ]
   },
   {
-   "id": "4f088e82-d7a2-437a-9aec-a370ac4ca295",
+   "id": "f8430fe2-aa4a-4e07-b3f2-1e76ceab6e77",
    "name": "그림 리퍼급-공성 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -8843,6 +8971,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3730101",
+     "sysName": "舰首轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -8873,6 +9002,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3730102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -8935,10 +9065,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a9685eb5-f095-4bf6-9cb0-1b47a1f9b674",
+   "id": "9c42383d-0244-4e48-a18a-9e83e51e00a3",
    "name": "XA-8급-TE 양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -8951,6 +9081,7 @@
      "slot": "",
      "sysHp": 2500,
      "gsys": "3750101",
+     "sysName": "工程无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -8981,6 +9112,7 @@
      "slot": "",
      "sysHp": 2000,
      "gsys": "3750102",
+     "sysName": "防卫系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9041,10 +9173,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "91483b37-fc84-42bc-baf3-fb24ae14d5ca",
+   "id": "0f65ee5d-2861-4cbd-b5b1-26febbf00d6e",
    "name": "XA-5급-양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -9057,6 +9189,7 @@
      "slot": "",
      "sysHp": 2500,
      "gsys": "3770101",
+     "sysName": "工程无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9087,6 +9220,7 @@
      "slot": "",
      "sysHp": 2000,
      "gsys": "3770102",
+     "sysName": "防卫系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9147,10 +9281,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9f61ba08-5527-4527-b6e7-6aa923a21261",
+   "id": "97fb31e5-bd01-46f1-bbb5-c4c5e2530c98",
    "name": "XT-6급-화포 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9163,6 +9297,7 @@
      "slot": "",
      "sysHp": 2000,
      "gsys": "3780101",
+     "sysName": "快速火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9225,10 +9360,10 @@
     "cmdSysHp": 2000,
     "energySysHp": 2000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "82d60aef-001b-4df9-8402-bfca42b3a5f8",
+   "id": "ef7c7b55-4c64-4b99-a2c5-de54a529eea9",
    "name": "XT-8급-양서 상륙함",
    "kind": "호위함",
    "squad": "1",
@@ -9241,6 +9376,7 @@
      "slot": "",
      "sysHp": 2250,
      "gsys": "3820101",
+     "sysName": "攻城无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9271,6 +9407,7 @@
      "slot": "",
      "sysHp": 1850,
      "gsys": "3820102",
+     "sysName": "防卫系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9334,7 +9471,7 @@
     "cmdSysHp": 1700,
     "energySysHp": 1650
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 양서",
    "variants": [
     {
@@ -9346,6 +9483,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "3820201",
+       "sysName": "投射武器系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -9395,6 +9533,7 @@
        "slot": "",
        "sysHp": 2250,
        "gsys": "3820202",
+       "sysName": "防卫系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -9462,7 +9601,7 @@
    ]
   },
   {
-   "id": "e115dc6f-43d5-4e60-b0cf-224dd5a8c632",
+   "id": "e47cce33-aff5-473b-812e-9503110ee1cf",
    "name": "레이저급-TE 어뢰 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9475,6 +9614,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3830101",
+     "sysName": "鱼雷发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9507,6 +9647,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3830102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9569,10 +9710,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "c554560a-53e6-4dd2-ac27-77480741cfca",
+   "id": "69c7e3d1-ec55-48f6-bab0-82e80a628c50",
    "name": "그림 리퍼급-TE 공성 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9585,6 +9726,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3860101",
+     "sysName": "舰首轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9615,6 +9757,7 @@
      "slot": "",
      "sysHp": 3250,
      "gsys": "3860102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9677,10 +9820,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "6725ccbd-8705-496e-b8b1-0eaf0c80faf1",
+   "id": "27fd63cf-c1eb-4909-87eb-f31428a14988",
    "name": "레이저급-TE 고속 호위함",
    "kind": "호위함",
    "squad": "1",
@@ -9693,6 +9836,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3870101",
+     "sysName": "主炮武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9742,6 +9886,7 @@
      "slot": "",
      "sysHp": 2900,
      "gsys": "3870102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -9804,10 +9949,10 @@
     "cmdSysHp": 2500,
     "energySysHp": 2500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "7f696a35-3a4b-42cd-8564-d53445b8822f",
+   "id": "8dc53dcc-a567-44a1-a872-f342515c42cb",
    "name": "AC721급-중형 운반 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -9820,6 +9965,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "4010101",
+     "sysName": "721型综合舰炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -9902,7 +10048,7 @@
     "cmdSysHp": 6500,
     "energySysHp": 5950
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형 운반",
    "variants": [
     {
@@ -9914,6 +10060,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4010201",
+       "sysName": "MK-200通用垂直发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -9963,6 +10110,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4010202",
+       "sysName": "720型辅助舰炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10035,6 +10183,7 @@
        "slot": "",
        "sysHp": 7900,
        "gsys": "4010301",
+       "sysName": "730型离子炮攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -10065,6 +10214,7 @@
        "slot": "",
        "sysHp": 7900,
        "gsys": "4010302",
+       "sysName": "防空火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10132,6 +10282,7 @@
        "slot": "",
        "sysHp": 6500,
        "gsys": "4010402",
+       "sysName": "721型综合舰炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10243,6 +10394,7 @@
        "slot": "",
        "sysHp": 7650,
        "gsys": "4010501",
+       "sysName": "“未名者”无人机系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -10273,6 +10425,7 @@
        "slot": "",
        "sysHp": 8000,
        "gsys": "4010502",
+       "sysName": "“未名者”辅助舰炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10339,7 +10492,7 @@
    ]
   },
   {
-   "id": "695c1c86-d399-4aa9-9999-a83675d48c50",
+   "id": "4275a210-7a59-4782-b22f-e825659c2e6a",
    "name": "에리스 I급-기동 돌격 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -10352,6 +10505,7 @@
      "slot": "",
      "sysHp": 5850,
      "gsys": "4020101",
+     "sysName": "“阋神”联合舰炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -10417,7 +10571,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 기동 돌격",
    "variants": [
     {
@@ -10429,6 +10583,7 @@
        "slot": "",
        "sysHp": 6300,
        "gsys": "4020201",
+       "sysName": "“阋神灰烬”重炮",
        "sysType": "주무기",
        "weapons": [
         {
@@ -10523,6 +10678,7 @@
        "slot": "",
        "sysHp": 6300,
        "gsys": "4020301",
+       "sysName": "“阋神”通用舰炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -10591,7 +10747,7 @@
    ]
   },
   {
-   "id": "0901eba8-695a-424c-a7d2-392cdd27b279",
+   "id": "06ac4f57-6beb-4ea0-995c-c694efe2dd7e",
    "name": "세레스급-함재기 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -10604,6 +10760,7 @@
      "slot": "",
      "sysHp": 6550,
      "gsys": "4040102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -10666,7 +10823,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 6300
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 함재기",
    "variants": [
     {
@@ -10678,6 +10835,7 @@
        "slot": "",
        "sysHp": 9000,
        "gsys": "4040201",
+       "sysName": "战术无人机系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -10727,6 +10885,7 @@
        "slot": "",
        "sysHp": 6550,
        "gsys": "4040202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10797,6 +10956,7 @@
        "slot": "",
        "sysHp": 6550,
        "gsys": "4040302",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -10861,7 +11021,7 @@
    ]
   },
   {
-   "id": "20b6060b-9e90-454f-aaf2-489c53bf849f",
+   "id": "d44c5be1-38aa-45f9-b618-bd0308437d08",
    "name": "타우러스급-펄스포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -10874,6 +11034,7 @@
      "slot": "",
      "sysHp": 8100,
      "gsys": "4050101",
+     "sysName": "“牛角”脉冲炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -10989,7 +11150,7 @@
     "cmdSysHp": 7650,
     "energySysHp": 7650
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 펄스포",
    "variants": [
     {
@@ -11001,6 +11162,7 @@
        "slot": "",
        "sysHp": 8550,
        "gsys": "4050201",
+       "sysName": "“牛角”脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -11106,6 +11268,7 @@
        "slot": "",
        "sysHp": 8550,
        "gsys": "4050301",
+       "sysName": "“牛角”脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -11206,7 +11369,7 @@
    ]
   },
   {
-   "id": "6705dc89-6608-463d-ad12-764f65b6fde2",
+   "id": "a0c69e45-8882-4f4c-936d-91deefdae4b6",
    "name": "툰드라급-TE 전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11219,6 +11382,7 @@
      "slot": "",
      "sysHp": null,
      "gsys": "4060101",
+     "sysName": "苔原无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -11268,6 +11432,7 @@
      "slot": "",
      "sysHp": null,
      "gsys": "4060102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -11339,10 +11504,10 @@
     "cmdSysHp": null,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "cb418911-c73b-4685-8af4-96a9cd49c073",
+   "id": "44fd89a6-8503-45ff-84d9-975b71b3a937",
    "name": "툰드라급-전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11355,6 +11520,7 @@
      "slot": "",
      "sysHp": 8100,
      "gsys": "4070101",
+     "sysName": "苔原无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -11404,6 +11570,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "4070102",
+     "sysName": "快速火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -11482,7 +11649,7 @@
     "cmdSysHp": 8100,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 전술",
    "variants": [
     {
@@ -11494,6 +11661,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4070202",
+       "sysName": "综合武器库",
        "sysType": "무기",
        "weapons": [
         {
@@ -11596,7 +11764,7 @@
    ]
   },
   {
-   "id": "8845d9ba-6564-4a8c-a6dd-bab361cbd274",
+   "id": "1f5b8b3a-df50-4e52-85ba-3168b1561c61",
    "name": "윙드 후사르급-경형 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11609,6 +11777,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "4080101",
+     "sysName": "“风暴”导弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -11659,6 +11828,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "4080102",
+     "sysName": "卡利莱恩重炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -11700,7 +11870,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 경형 미사일",
    "variants": [
     {
@@ -11712,6 +11882,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4080201",
+       "sysName": "“风暴”导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -11826,6 +11997,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4080301",
+       "sysName": "“风暴”导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -11933,7 +12105,7 @@
    ]
   },
   {
-   "id": "47b5375c-5dcd-4d3c-acd7-4cd04cceb21d",
+   "id": "1ce287a3-8bbb-4318-91b2-c7209d42deaa",
    "name": "가디언급-지원 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -11946,6 +12118,7 @@
      "slot": "",
      "sysHp": 6650,
      "gsys": "4100101",
+     "sysName": "“风暴”导弹系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -11995,6 +12168,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "4100102",
+     "sysName": "无人机支援系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -12067,7 +12241,7 @@
     "cmdSysHp": 6300,
     "energySysHp": 5850
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 지원",
    "variants": [
     {
@@ -12079,6 +12253,7 @@
        "slot": "",
        "sysHp": 6650,
        "gsys": "4100201",
+       "sysName": "风暴导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12149,6 +12324,7 @@
        "slot": "",
        "sysHp": 7300,
        "gsys": "4100301",
+       "sysName": "“恒星法典”脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12249,7 +12425,7 @@
    ]
   },
   {
-   "id": "018fea8f-09bc-455a-88c0-e731f7f00bab",
+   "id": "66e3ceb1-4a40-4064-9d8d-50386b74c07f",
    "name": "콰오아급-레일건 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -12262,6 +12438,7 @@
      "slot": "",
      "sysHp": 6850,
      "gsys": "4110101",
+     "sysName": "联合轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -12342,7 +12519,7 @@
     "cmdSysHp": 7400,
     "energySysHp": 6100
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 레일건",
    "variants": [
     {
@@ -12354,6 +12531,7 @@
        "slot": "",
        "sysHp": 6850,
        "gsys": "4110201",
+       "sysName": "“永远的北极星”投射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12461,7 +12639,7 @@
    ]
   },
   {
-   "id": "9f505a9a-b310-46f7-95cf-940c8cffd617",
+   "id": "4ce3a591-bf77-43ce-84f4-7598880cfc9b",
    "name": "알다브라급-중형 화포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -12474,6 +12652,7 @@
      "slot": "",
      "sysHp": 8100,
      "gsys": "4120101",
+     "sysName": "“堡垒”火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -12543,6 +12722,7 @@
      "slot": "",
      "sysHp": 8100,
      "gsys": "4120102",
+     "sysName": "近防系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -12603,7 +12783,7 @@
     "cmdSysHp": 8100,
     "energySysHp": 7650
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형 화포",
    "variants": [
     {
@@ -12615,6 +12795,7 @@
        "slot": "",
        "sysHp": 8100,
        "gsys": "4120201",
+       "sysName": "“堡垒”火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12704,6 +12885,7 @@
        "slot": "",
        "sysHp": 8100,
        "gsys": "4120301",
+       "sysName": "“堡垒”防空火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12753,6 +12935,7 @@
        "slot": "",
        "sysHp": 8100,
        "gsys": "4120302",
+       "sysName": "近防系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -12818,7 +13001,7 @@
    ]
   },
   {
-   "id": "0211cf0f-0ddf-450e-a254-b1f0e7115c1a",
+   "id": "cfaa9f8a-849c-40cd-b319-34e445baed5b",
    "name": "뱅가드급-양서 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -12831,6 +13014,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4130103",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -12930,7 +13114,7 @@
     "cmdSysHp": 7200,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 양서",
    "variants": [
     {
@@ -12942,6 +13126,7 @@
        "slot": "",
        "sysHp": 6750,
        "gsys": "4130201",
+       "sysName": "舰首鱼雷发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -12974,6 +13159,7 @@
        "slot": "",
        "sysHp": 6750,
        "gsys": "4130203",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -13062,6 +13248,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "4130202",
+       "sysName": "联合作战机库I型",
        "sysType": "무기",
        "weapons": [
         {
@@ -13127,7 +13314,7 @@
    ]
   },
   {
-   "id": "4a77bfc7-a68e-4022-9199-66fcb1927d94",
+   "id": "d8d1ccba-e4b4-40c5-9392-b553e5ce8c52",
    "name": "탈라사 플루오라이트급-정보 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13140,6 +13327,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4140102",
+     "sysName": "防空武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13223,7 +13411,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 정보",
    "variants": [
     {
@@ -13235,6 +13423,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4140202",
+       "sysName": "防空武器系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -13320,7 +13509,7 @@
    ]
   },
   {
-   "id": "57145c80-d5af-43d1-b92e-d74ea3a17b4c",
+   "id": "15842d56-8390-44f2-97eb-7aee9d31ef96",
    "name": "헬리오스급-중포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -13333,6 +13522,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4150101",
+     "sysName": "重型火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -13363,6 +13553,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4150102",
+     "sysName": "小型火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13440,7 +13631,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중포",
    "variants": [
     {
@@ -13452,6 +13643,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4150201",
+       "sysName": "重型火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -13482,6 +13674,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4150202",
+       "sysName": "小型火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -13561,7 +13754,7 @@
    ]
   },
   {
-   "id": "85919f7e-f0e6-4907-8145-8da8841f8ad8",
+   "id": "a1868761-13af-4345-bc98-5c91fd941dbb",
    "name": "미자르급-기동 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13574,6 +13767,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4200102",
+     "sysName": "舰首鱼雷系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13619,7 +13813,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 기동",
    "variants": [
     {
@@ -13631,6 +13825,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4200202",
+       "sysName": "舰首鱼雷系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -13680,7 +13875,7 @@
    ]
   },
   {
-   "id": "25ff733b-3a22-4942-a567-534d79f5e260",
+   "id": "08c7077d-d208-434c-ac60-6f142af34177",
    "name": "헬리오스급-중형 화포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -13693,6 +13888,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4710101",
+     "sysName": "舰首联合重炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -13723,6 +13919,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4710102",
+     "sysName": "小型火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13786,10 +13983,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a34a91d0-a68a-40f1-9361-46946da28697",
+   "id": "251cb6e9-234f-4f3a-846a-2b5d3632e608",
    "name": "아르고스급-전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13802,6 +13999,7 @@
      "slot": "",
      "sysHp": 7650,
      "gsys": "4720102",
+     "sysName": "近防系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13864,10 +14062,10 @@
     "cmdSysHp": 7200,
     "energySysHp": 6300
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "20cf67d6-c9f0-4090-b342-cf91078f4cfd",
+   "id": "bfdffeaa-4fa5-4de3-94df-fbf94c27eda7",
    "name": "보레아스급-미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -13880,6 +14078,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4730101",
+     "sysName": "“凛冽寒风”火箭发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -13929,6 +14128,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4730102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -13991,7 +14191,7 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 미사일",
    "variants": [
     {
@@ -14003,6 +14203,7 @@
        "slot": "",
        "sysHp": 6750,
        "gsys": "4730201",
+       "sysName": "“凛冽寒风”火箭发射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -14052,6 +14253,7 @@
        "slot": "",
        "sysHp": 6750,
        "gsys": "4730202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -14149,7 +14351,7 @@
    ]
   },
   {
-   "id": "3033450a-a574-4d87-91af-bccc485dd207",
+   "id": "e92ff9ca-0c3e-486e-a6a8-aac751cddea3",
    "name": "XT-10급-무장 어뢰 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14162,6 +14364,7 @@
      "slot": "",
      "sysHp": 6450,
      "gsys": "4740101",
+     "sysName": "“永远的北极星”投射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14215,6 +14418,7 @@
      "slot": "",
      "sysHp": 6450,
      "gsys": "4740102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14278,10 +14482,10 @@
     "cmdSysHp": 5200,
     "energySysHp": 5050
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "83d24ac0-61ee-43a8-89d6-e0f8dd0a1028",
+   "id": "a0cd1b38-46d8-42e2-becd-2470d6cc1fd2",
    "name": "XT-11급-미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14294,6 +14498,7 @@
      "slot": "",
      "sysHp": 6750,
      "gsys": "4750101",
+     "sysName": "FK-200S垂直发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14343,6 +14548,7 @@
      "slot": "",
      "sysHp": 6750,
      "gsys": "4750102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14405,10 +14611,10 @@
     "cmdSysHp": 5850,
     "energySysHp": 5850
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "868578ae-3f57-4e94-8db8-c43552042f2c",
+   "id": "9a850f19-6671-4031-98ce-208b47797b63",
    "name": "AC721급-TE 중형 이온포 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14421,6 +14627,7 @@
      "slot": "",
      "sysHp": 7900,
      "gsys": "4820101",
+     "sysName": "730型离子炮攻击系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14451,6 +14658,7 @@
      "slot": "",
      "sysHp": 7900,
      "gsys": "4820102",
+     "sysName": "防空火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14506,10 +14714,10 @@
     "powerSysHp": 6750,
     "cmdSysHp": 5950
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "40142ee3-9e5d-4614-b1ed-cc3ac9bf68cc",
+   "id": "78a4948b-be2b-435c-a4df-6b14368c6043",
    "name": "보레아스급-TE 고속 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14522,6 +14730,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4830101",
+     "sysName": "“凛冽寒风”火箭发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14571,6 +14780,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4830102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14633,10 +14843,10 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "4f2cc91a-bc22-422f-b3d6-9095e134a3b4",
+   "id": "7cc89b38-f98a-48cb-923d-ec263d16b500",
    "name": "헬리오스급-TE 중형 화포 돌격함",
    "kind": "구축함",
    "squad": "1",
@@ -14649,6 +14859,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4840101",
+     "sysName": "舰首联合重炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14679,6 +14890,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "4840102",
+     "sysName": "小型火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14742,7 +14954,7 @@
     "cmdSysHp": 9000,
     "energySysHp": 7200
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A TE 중형 화포",
    "variants": [
     {
@@ -14754,6 +14966,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4840201",
+       "sysName": "反舰鱼雷系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -14786,6 +14999,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "4840202",
+       "sysName": "投射武器系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -14833,7 +15047,7 @@
    ]
   },
   {
-   "id": "05f022b6-96da-44ea-aceb-08965deb4019",
+   "id": "b1066116-66cc-4ebc-844d-92baea4f4ecb",
    "name": "아르고스급-TE 전술 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14846,6 +15060,7 @@
      "slot": "",
      "sysHp": 7650,
      "gsys": "4880102",
+     "sysName": "近防系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -14905,10 +15120,10 @@
     "cmdSysHp": 7200,
     "energySysHp": 6300
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9e2a2487-f758-470b-975b-a775f8250fc0",
+   "id": "e5e7d1d1-cc38-423e-886e-66dd1b19a0c3",
    "name": "보레아스급-TE 미사일 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -14921,6 +15136,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4890101",
+     "sysName": "“凛冽寒风”火箭发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -14970,6 +15186,7 @@
      "slot": "",
      "sysHp": 6300,
      "gsys": "4890102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -15032,10 +15249,10 @@
     "cmdSysHp": 5400,
     "energySysHp": 5400
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "403de1f8-ee5c-4e5b-b9fa-2664af12268e",
+   "id": "667c58ed-32ca-40e8-ac96-78ab957e9f0e",
    "name": "보레아스급-TE 방어 구축함",
    "kind": "구축함",
    "squad": "1",
@@ -15048,6 +15265,7 @@
      "slot": "",
      "sysHp": 6750,
      "gsys": "4910101",
+     "sysName": "“凛冽寒风”火箭发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -15097,6 +15315,7 @@
      "slot": "",
      "sysHp": 6750,
      "gsys": "4910102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -15190,10 +15409,10 @@
     "cmdSysHp": 5850,
     "energySysHp": 5850
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "0f9b9cd7-004a-4d86-9344-926d02c1c5cf",
+   "id": "ef90d45d-c5d9-4b67-b455-428a1de88806",
    "name": "KCCPV2.0급-경형 공격 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -15206,6 +15425,7 @@
      "slot": "",
      "sysHp": 9900,
      "gsys": "5010101",
+     "sysName": "综合投射武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -15275,6 +15495,7 @@
      "slot": "",
      "sysHp": 9900,
      "gsys": "5010102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -15397,7 +15618,7 @@
     "cmdSysHp": 8300,
     "energySysHp": 8100
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 경형 공격",
    "variants": [
     {
@@ -15409,6 +15630,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010201",
+       "sysName": "快速脉冲炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -15439,6 +15661,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010202",
+       "sysName": "通用投射武器平台",
        "sysType": "무기",
        "weapons": [
         {
@@ -15488,6 +15711,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010203",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -15579,6 +15803,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010301",
+       "sysName": "舰首火炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -15609,6 +15834,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010302",
+       "sysName": "通用投射武器平台",
        "sysType": "무기",
        "weapons": [
         {
@@ -15658,6 +15884,7 @@
        "slot": "",
        "sysHp": 10800,
        "gsys": "5010303",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -15749,6 +15976,7 @@
        "slot": "",
        "sysHp": 9000,
        "gsys": "5010402",
+       "sysName": "通用投射武器平台",
        "sysType": "무기",
        "weapons": [
         {
@@ -15798,6 +16026,7 @@
        "slot": "",
        "sysHp": 9000,
        "gsys": "5010403",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -15884,7 +16113,7 @@
    ]
   },
   {
-   "id": "e8553993-59ed-42cf-b035-445be260a641",
+   "id": "1564c5fe-7b30-4711-86a2-bb526712ad31",
    "name": "CAS066급-범용 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -15897,6 +16126,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5020101",
+     "sysName": "重型鱼雷发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -15929,6 +16159,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5020102",
+     "sysName": "标准综合舰炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -16030,7 +16261,7 @@
     "cmdSysHp": 8550,
     "energySysHp": 8550
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 범용",
    "variants": [
     {
@@ -16042,6 +16273,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5020201",
+       "sysName": "长轴轨道炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -16072,6 +16304,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5020202",
+       "sysName": "防卫火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16163,6 +16396,7 @@
        "slot": "",
        "sysHp": 12250,
        "gsys": "5020302",
+       "sysName": "标准综合舰炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16273,6 +16507,7 @@
        "slot": "",
        "sysHp": 13050,
        "gsys": "5020401",
+       "sysName": "无人机维修系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -16303,6 +16538,7 @@
        "slot": "",
        "sysHp": 12250,
        "gsys": "5020402",
+       "sysName": "标准综合舰炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16407,7 +16643,7 @@
    ]
   },
   {
-   "id": "82a6a644-22a7-4c46-b4b7-5e24802bf24f",
+   "id": "e4c8b7b8-4a75-40bf-9da8-79221a14d5e0",
    "name": "이오급-공성 이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -16420,6 +16656,7 @@
      "slot": "",
      "sysHp": 11700,
      "gsys": "5030101",
+     "sysName": "“雷式”离子炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -16450,6 +16687,7 @@
      "slot": "",
      "sysHp": 11700,
      "gsys": "5030102",
+     "sysName": "联合火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -16499,6 +16737,7 @@
      "slot": "",
      "sysHp": 11700,
      "gsys": "5030103",
+     "sysName": "通用导弹发射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -16575,7 +16814,7 @@
     "cmdSysHp": 11700,
     "energySysHp": 9450
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 공성 이온포",
    "variants": [
     {
@@ -16587,6 +16826,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030201",
+       "sysName": "“雷式”离子炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -16617,6 +16857,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030202",
+       "sysName": "联合火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16666,6 +16907,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030203",
+       "sysName": "对舰导弹发射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16754,6 +16996,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030301",
+       "sysName": "“雷式”离子炮系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -16784,6 +17027,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030303",
+       "sysName": "通用导弹发射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16814,6 +17058,7 @@
        "slot": "",
        "sysHp": 11700,
        "gsys": "5030302",
+       "sysName": "防卫火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -16893,7 +17138,7 @@
    ]
   },
   {
-   "id": "76ef66cd-bae5-46bc-86b7-a04b718f25f7",
+   "id": "b773d379-7660-44bb-93cb-2a8d8d0e1190",
    "name": "칼리스토급-집속 어뢰 습격함",
    "kind": "순양함",
    "squad": "1",
@@ -16906,6 +17151,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5040101",
+     "sysName": "“永远的北极星”大型投射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -16959,6 +17205,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5040102",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -17041,7 +17288,7 @@
     "cmdSysHp": 14850,
     "energySysHp": 11700
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 집속 어뢰",
    "variants": [
     {
@@ -17053,6 +17300,7 @@
        "slot": "",
        "sysHp": 13950,
        "gsys": "5040201",
+       "sysName": "“永远的北极星”大型投射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -17085,6 +17333,7 @@
        "slot": "",
        "sysHp": 13950,
        "gsys": "5040202",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17177,6 +17426,7 @@
        "slot": "",
        "sysHp": 14400,
        "gsys": "5040301",
+       "sysName": "“永远的北极星”大型投射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -17230,6 +17480,7 @@
        "slot": "",
        "sysHp": 14400,
        "gsys": "5040303",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17279,6 +17530,7 @@
        "slot": "",
        "sysHp": 15750,
        "gsys": "5040302",
+       "sysName": "防空无人机系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17344,7 +17596,7 @@
    ]
   },
   {
-   "id": "70131008-84ea-48de-8517-627a956f9b23",
+   "id": "abaef0bf-4a5c-437f-9820-300581d83408",
    "name": "라이트 콘급-종합 미사일 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -17357,6 +17609,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5050101",
+     "sysName": "“矿车”投射矩阵",
      "sysType": "주무기",
      "weapons": [
       {
@@ -17426,6 +17679,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5050102",
+     "sysName": "防卫火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -17475,6 +17729,7 @@
      "slot": "",
      "sysHp": 16200,
      "gsys": "5050103",
+     "sysName": "“苔原”防空无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -17557,7 +17812,7 @@
     "cmdSysHp": 12600,
     "energySysHp": 11700
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 종합 미사일",
    "variants": [
     {
@@ -17569,6 +17824,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5050201",
+       "sysName": "“矿车”投射矩阵",
        "sysType": "주무기",
        "weapons": [
         {
@@ -17618,6 +17874,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5050202",
+       "sysName": "防卫火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17667,6 +17924,7 @@
        "slot": "",
        "sysHp": 16200,
        "gsys": "5050203",
+       "sysName": "“苔原”拦截无人机系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17762,6 +18020,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5050301",
+       "sysName": "“矿车”投射矩阵",
        "sysType": "주무기",
        "weapons": [
         {
@@ -17792,6 +18051,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5050302",
+       "sysName": "通用火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -17916,7 +18176,7 @@
    ]
   },
   {
-   "id": "d44ca170-52d6-4039-8656-9c5e69c8aa8c",
+   "id": "e3e40de2-6620-401f-916d-129f8ac0e149",
    "name": "키메라급-중형 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -17929,6 +18189,7 @@
      "slot": "",
      "sysHp": 14400,
      "gsys": "5060101",
+     "sysName": "“堡垒”火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -17998,6 +18259,7 @@
      "slot": "",
      "sysHp": 14400,
      "gsys": "5060102",
+     "sysName": "导弹攻击系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -18069,7 +18331,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형",
    "variants": [
     {
@@ -18081,6 +18343,7 @@
        "slot": "",
        "sysHp": 14400,
        "gsys": "5060201",
+       "sysName": "“堡垒”火炮系统SP",
        "sysType": "주무기",
        "weapons": [
         {
@@ -18222,6 +18485,7 @@
        "slot": "",
        "sysHp": 16200,
        "gsys": "5060301",
+       "sysName": "综合武器库",
        "sysType": "주무기",
        "weapons": [
         {
@@ -18320,7 +18584,7 @@
    ]
   },
   {
-   "id": "aed3cc4c-7496-4902-95f6-eab9adda5983",
+   "id": "bd9607e2-3e9b-4664-ba43-db7884b7e7b2",
    "name": "프레데터급-함재기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -18333,6 +18597,7 @@
      "slot": "",
      "sysHp": 12150,
      "gsys": "5100101",
+     "sysName": "投射武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -18382,6 +18647,7 @@
      "slot": "",
      "sysHp": 12150,
      "gsys": "5100102",
+     "sysName": "防御火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -18467,7 +18733,7 @@
     "energySysHp": 9900,
     "hangarSysHp": 13500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 함재기",
    "variants": [
     {
@@ -18479,6 +18745,7 @@
        "slot": "",
        "sysHp": 12150,
        "gsys": "5100202",
+       "sysName": "防御火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -18574,6 +18841,7 @@
        "slot": "",
        "sysHp": 12150,
        "gsys": "5100301",
+       "sysName": "防空导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -18603,6 +18871,7 @@
        "slot": "",
        "sysHp": 12150,
        "gsys": "5100302",
+       "sysName": "防御火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -18692,7 +18961,7 @@
    ]
   },
   {
-   "id": "96db863b-30ff-4116-a9a3-1bd710e01c0c",
+   "id": "ca3d91c2-c9d4-435e-8323-ece5d3704c7e",
    "name": "예거급-중형 함재기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -18705,6 +18974,7 @@
      "slot": "",
      "sysHp": 12600,
      "gsys": "5110101",
+     "sysName": "联合火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -18830,7 +19100,7 @@
     "energySysHp": 10800,
     "hangarSysHp": 13500
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 중형 함재기",
    "variants": [
     {
@@ -18842,6 +19112,7 @@
        "slot": "",
        "sysHp": 14400,
        "gsys": "5110201",
+       "sysName": "舰首武器系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -18872,6 +19143,7 @@
        "slot": "",
        "sysHp": 14400,
        "gsys": "5110202",
+       "sysName": "联合火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -19000,7 +19272,7 @@
    ]
   },
   {
-   "id": "5223e875-a305-4b2d-a9e7-377bc389518e",
+   "id": "331397a3-51cd-4f89-9c04-de7277cc53d0",
    "name": "코나마라 카오스급-레일건 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19013,6 +19285,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5120101",
+     "sysName": "舰首轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -19043,6 +19316,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5120102",
+     "sysName": "防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -19125,7 +19399,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 9900
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 레일건",
    "variants": [
     {
@@ -19137,6 +19411,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5120201",
+       "sysName": "舰首等离子体投射系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -19167,6 +19442,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5120202",
+       "sysName": "防空系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -19252,7 +19528,7 @@
    ]
   },
   {
-   "id": "293bb4ba-73d1-462e-904c-5748cbf14188",
+   "id": "d72ee23d-6ca3-482d-b674-65b92fd86555",
    "name": "레인저급-종합 작전 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19265,6 +19541,7 @@
      "slot": "",
      "sysHp": 12150,
      "gsys": "5130101",
+     "sysName": "舰首重炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -19295,6 +19572,7 @@
      "slot": "",
      "sysHp": 12150,
      "gsys": "5130102",
+     "sysName": "综合投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -19383,6 +19661,7 @@
      "slot": "",
      "sysHp": 12150,
      "gsys": "5130103",
+     "sysName": "通用火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -19467,7 +19746,7 @@
     "cmdSysHp": 11700,
     "energySysHp": 10800
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 종합 작전",
    "variants": [
     {
@@ -19479,6 +19758,7 @@
        "slot": "",
        "sysHp": 12150,
        "gsys": "5130201",
+       "sysName": "“伽马风暴”离子攻击系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -19509,6 +19789,7 @@
        "slot": "",
        "sysHp": 12150,
        "gsys": "5130202",
+       "sysName": "能量投射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -19597,7 +19878,7 @@
    ]
   },
   {
-   "id": "163314ae-8ada-4c15-b9a7-1340dcf61278",
+   "id": "be25c4ea-3bb8-486a-9e81-629a14fa0d89",
    "name": "그리즐리급-종합 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -19610,6 +19891,7 @@
      "slot": "",
      "sysHp": 18000,
      "gsys": "5140101",
+     "sysName": "“激光束II型”离子炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -19640,6 +19922,7 @@
      "slot": "",
      "sysHp": 18000,
      "gsys": "5140102",
+     "sysName": "综合武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -19771,7 +20054,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 종합",
    "variants": [
     {
@@ -19783,6 +20066,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5140201",
+       "sysName": "“矿车”防空导弹系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -19832,6 +20116,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5140202",
+       "sysName": "综合武器系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -19946,6 +20231,7 @@
        "slot": "",
        "sysHp": 22500,
        "gsys": "5140301",
+       "sysName": "综合武器系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -19995,6 +20281,7 @@
        "slot": "",
        "sysHp": 22500,
        "gsys": "5140302",
+       "sysName": "导弹发射平台",
        "sysType": "무기",
        "weapons": [
         {
@@ -20103,7 +20390,7 @@
    ]
   },
   {
-   "id": "fc001954-cf03-426a-86ee-65b8a4f7bfd8",
+   "id": "5a1339ae-8e9b-445f-92fe-7ec42104011b",
    "name": "알리오스급-수리 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -20116,6 +20403,7 @@
      "slot": "",
      "sysHp": 18000,
      "gsys": "5200101",
+     "sysName": "巡洋支援系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -20146,6 +20434,7 @@
      "slot": "",
      "sysHp": 18000,
      "gsys": "5200102",
+     "sysName": "综合武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -20247,7 +20536,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 수리",
    "variants": [
     {
@@ -20259,6 +20548,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5200201",
+       "sysName": "主动反应防御系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -20308,6 +20598,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5200202",
+       "sysName": "导弹发射系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -20377,6 +20668,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5200301",
+       "sysName": "小型舰船支援系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -20407,6 +20699,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5200302",
+       "sysName": "综合武器系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -20512,7 +20805,7 @@
    ]
   },
   {
-   "id": "3ccdf26d-a6a9-40e4-908c-6ab3810fcc41",
+   "id": "40e866a7-76fe-42e7-bc00-e431d1202276",
    "name": "크리테이셔스급-전술 무인기 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -20525,6 +20818,7 @@
      "slot": "",
      "sysHp": 18000,
      "gsys": "5210102",
+     "sysName": "综合武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -20651,7 +20945,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 전술 무인기",
    "variants": [
     {
@@ -20663,6 +20957,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5210201",
+       "sysName": "“浮游”载机系统II型",
        "sysType": "주무기",
        "weapons": [
         {
@@ -20712,6 +21007,7 @@
        "slot": "",
        "sysHp": 18000,
        "gsys": "5210202",
+       "sysName": "综合导弹系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -20823,7 +21119,7 @@
    ]
   },
   {
-   "id": "192279a2-457f-4386-a12c-5554c0d50b5f",
+   "id": "f8111eb8-0cac-4478-a11f-04ecf9890fe5",
    "name": "V055급-화포",
    "kind": "순양함",
    "squad": "1",
@@ -20836,6 +21132,7 @@
      "slot": "",
      "sysHp": 10000,
      "gsys": "5220101",
+     "sysName": "密集火炮矩阵系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -20866,6 +21163,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5220102",
+     "sysName": "防卫火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -20946,7 +21244,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 화포",
    "variants": [
     {
@@ -20958,6 +21256,7 @@
        "slot": "",
        "sysHp": 10000,
        "gsys": "5220201",
+       "sysName": "密集导弹矩阵系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -20988,6 +21287,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5220202",
+       "sysName": "防卫火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -21070,7 +21370,7 @@
    ]
   },
   {
-   "id": "4c4dc5b5-3088-4d68-99f7-e6fb27ba5155",
+   "id": "cb91ee0d-0ec8-49a4-a08c-1a5f4d6e813c",
    "name": "스타 스위퍼급-이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21083,6 +21383,7 @@
      "slot": "",
      "sysHp": 10800,
      "gsys": "5710101",
+     "sysName": "舰首离子炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -21113,6 +21414,7 @@
      "slot": "",
      "sysHp": 10800,
      "gsys": "5710102",
+     "sysName": "防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21188,10 +21490,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7900
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "629b5493-fe01-4b34-ab40-c8f363c51d9c",
+   "id": "93809f1e-7ceb-4a77-aa43-c0084793bd0c",
    "name": "크래셔급-무장 수송선",
    "kind": "순양함",
    "squad": "1",
@@ -21204,6 +21506,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "5720102",
+     "sysName": "防御火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21266,7 +21569,7 @@
     "cmdSysHp": 6750,
     "energySysHp": 6300
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 무장",
    "variants": [
     {
@@ -21278,6 +21581,7 @@
        "slot": "",
        "sysHp": 7200,
        "gsys": "5720202",
+       "sysName": "防御火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -21345,7 +21649,7 @@
    ]
   },
   {
-   "id": "43635ad8-827a-4134-9013-b80f41ca5c8a",
+   "id": "b62afc8f-4e01-4796-9672-dcaa7abb99a4",
    "name": "XT-20급-지원 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21358,6 +21662,7 @@
      "slot": "",
      "sysHp": 11950,
      "gsys": "5730301",
+     "sysName": "支援无人机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -21407,6 +21712,7 @@
      "slot": "",
      "sysHp": 9250,
      "gsys": "5730302",
+     "sysName": "防御火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21450,10 +21756,10 @@
     "cmdSysHp": 9900,
     "energySysHp": 9900
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "db45010f-8776-49ee-88d7-56b568a5130d",
+   "id": "a3c4b5ae-88c7-4987-b9b7-40b328dae2ba",
    "name": "V055급-TE",
    "kind": "순양함",
    "squad": "1",
@@ -21466,6 +21772,7 @@
      "slot": "",
      "sysHp": 10000,
      "gsys": "5790101",
+     "sysName": "密集火炮矩阵系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -21496,6 +21803,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5790102",
+     "sysName": "防卫火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21576,7 +21884,7 @@
     "cmdSysHp": 14400,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A TE",
    "variants": [
     {
@@ -21588,6 +21896,7 @@
        "slot": "",
        "sysHp": 10000,
        "gsys": "5790201",
+       "sysName": "密集导弹矩阵系统",
        "sysType": "주무기",
        "weapons": [
         {
@@ -21618,6 +21927,7 @@
        "slot": "",
        "sysHp": 13500,
        "gsys": "5790202",
+       "sysName": "防卫火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -21700,7 +22010,7 @@
    ]
   },
   {
-   "id": "436db782-0b71-44ea-9913-771997566af4",
+   "id": "d4dcbba9-f134-4ac7-841c-59ff6353d4ea",
    "name": "XT-20급-호위 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21713,6 +22023,7 @@
      "slot": "",
      "sysHp": 9250,
      "gsys": "5820102",
+     "sysName": "防御火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21758,7 +22069,7 @@
     "energySysHp": 9900,
     "hangarSysHp": 11950
    },
-   "updatedAt": 1797237135495,
+   "updatedAt": 1797237721212,
    "vlabel": "A 호위",
    "variants": [
     {
@@ -21770,6 +22081,7 @@
        "slot": "",
        "sysHp": 9250,
        "gsys": "5820202",
+       "sysName": "防御火炮系统",
        "sysType": "무기",
        "weapons": [
         {
@@ -21838,7 +22150,7 @@
    ]
   },
   {
-   "id": "04970be5-015e-44f9-867c-3b6446568bce",
+   "id": "0fe9867e-eef1-47c6-87f0-969888d0e352",
    "name": "크래셔급-TE 고속 함재기 수송선",
    "kind": "순양함",
    "squad": "1",
@@ -21851,6 +22163,7 @@
      "slot": "",
      "sysHp": 7200,
      "gsys": "5830102",
+     "sysName": "防御火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -21912,10 +22225,10 @@
     "energySysHp": 6300,
     "hangarSysHp": 9000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "87a0c4f4-4299-49fa-95ef-1b39081f2143",
+   "id": "dc3519b8-c79b-4685-adce-0cdccede831b",
    "name": "스타 스위퍼급-TE 이온포 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -21928,6 +22241,7 @@
      "slot": "",
      "sysHp": 10800,
      "gsys": "5850101",
+     "sysName": "舰首离子炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -21958,6 +22272,7 @@
      "slot": "",
      "sysHp": 10800,
      "gsys": "5850102",
+     "sysName": "防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22036,10 +22351,10 @@
     "cmdSysHp": 9000,
     "energySysHp": 7900
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "7e607069-a1af-4bcc-b51d-94d0ac01a16b",
+   "id": "ce01b1d0-61ca-4281-9755-61305d08e6aa",
    "name": "라이트 콘급-TE 종합 미사일 순양함",
    "kind": "순양함",
    "squad": "1",
@@ -22052,6 +22367,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5860101",
+     "sysName": "“矿车”投射矩阵",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22121,6 +22437,7 @@
      "slot": "",
      "sysHp": 13500,
      "gsys": "5860102",
+     "sysName": "防卫火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22170,6 +22487,7 @@
      "slot": "",
      "sysHp": 16200,
      "gsys": "5860103",
+     "sysName": "“苔原”防空无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22225,10 +22543,10 @@
     "cmdSysHp": 12600,
     "energySysHp": 11700
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "f8c06a7a-4242-4bd8-b2d9-4d50de34c7b2",
+   "id": "c2d11fd7-71df-4081-9670-dc19047aed33",
    "name": "이터널 스톰급-공격 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -22236,11 +22554,12 @@
    "desc": "원문: 永恒风暴级-攻击战列巡洋舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 18000,
      "gsys": "6020101",
+     "sysName": "“雷式”离子生成系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22266,11 +22585,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 18000,
      "gsys": "6020102",
+     "sysName": "实验型等离子投射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22315,80 +22635,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 18000,
-     "gsys": "6020106",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "AG-1120B快速火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 35.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 3.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": {
-        "type": "physical",
-        "damage": 35.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 3.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       }
-      },
-      {
-       "name": "AG-2580型双联装重型火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 350.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 8.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 5.0,
-        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
-        "hitS": 60,
-        "hitM": 70,
-        "hitL": 70
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 18000,
      "gsys": "6020103",
+     "sysName": "“永远的北极星”MARKII投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22453,41 +22705,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
-     "sysHp": 18000,
-     "gsys": "6020111",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "AI-450A型试验性离子炮塔",
-       "ship": {
-        "type": "energy",
-        "damage": 800.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 3.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "이온 캐논",
-        "lock": 5.0,
-        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
-        "hitS": 80,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "E",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 18000,
      "gsys": "6020104",
+     "sysName": "“永远的北极星”MARKII大型投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22513,11 +22736,12 @@
      ]
     },
     {
-     "label": "F",
-     "mod": false,
-     "slot": "",
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 18000,
      "gsys": "6020105",
+     "sysName": "“永远的北极星”MARKII能量投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22582,40 +22806,82 @@
      ]
     },
     {
-     "label": "G",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 18000,
-     "gsys": "6020112",
+     "gsys": "6020106",
+     "sysName": "通用火炮平台",
      "sysType": "무기",
      "weapons": [
       {
-       "name": "AP-130B型速射近防脉冲炮",
-       "ship": null,
-       "aa": {
-        "type": "energy",
-        "damage": 100.0,
+       "name": "AG-1120B快速火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 35.0,
         "weapons": 1,
         "attacks": 1,
-        "cooldown": 2.0,
+        "cooldown": 4.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": {
+        "type": "physical",
+        "damage": 35.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
         "duration": 0.0,
         "roundtrip": 0,
         "coop": 100,
-        "wk": "펄스 캐논",
+        "wk": "캐논",
         "lock": 3.0,
-        "prio": "전투기,호위정,무인기",
-        "hitF": 20,
-        "hitC": 30
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
        }
+      },
+      {
+       "name": "AG-2580型双联装重型火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 350.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 8.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 5.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 60,
+        "hitM": 70,
+        "hitL": 70
+       },
+       "aa": null
       }
      ]
     },
     {
-     "label": "H",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
      "sysHp": 18000,
      "gsys": "6020107",
+     "sysName": "通用近防系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22660,11 +22926,12 @@
      ]
     },
     {
-     "label": "I",
-     "mod": false,
-     "slot": "",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
      "sysHp": 20250,
      "gsys": "6020108",
+     "sysName": "NT无人机防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -22684,6 +22951,87 @@
         "prio": "전투기 > 호위정,무인기",
         "hitF": 60,
         "hitC": 95
+       }
+      }
+     ]
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 20250,
+     "gsys": "6020109",
+     "sysName": "“雷暴”无人机护盾系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 16200,
+     "gsys": "6020110",
+     "sysName": "能量补偿装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 18000,
+     "gsys": "6020111",
+     "sysName": "离子炮塔系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "AI-450A型试验性离子炮塔",
+       "ship": {
+        "type": "energy",
+        "damage": 800.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
+        "duration": 3.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "이온 캐논",
+        "lock": 5.0,
+        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
+        "hitS": 80,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 18000,
+     "gsys": "6020112",
+     "sysName": "脉冲炮塔系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "AP-130B型速射近防脉冲炮",
+       "ship": null,
+       "aa": {
+        "type": "energy",
+        "damage": 100.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 2.0,
+        "duration": 0.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "펄스 캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기",
+        "hitF": 20,
+        "hitC": 30
        }
       }
      ]
@@ -22735,10 +23083,10 @@
     "cmdSysHp": 20250,
     "energySysHp": 18000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "3ab4d015-a43d-4207-8fae-78c8881caab1",
+   "id": "cf469f86-8711-4605-98a5-03b6d518783c",
    "name": "ST59급-방어 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -22746,11 +23094,12 @@
    "desc": "원문: ST59级-防御战列巡洋舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 15750,
      "gsys": "6030101",
+     "sysName": "攻坚轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22776,11 +23125,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 15750,
      "gsys": "6030102",
+     "sysName": "舰首火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22806,11 +23156,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
      "sysHp": 15750,
      "gsys": "6030103",
+     "sysName": "攻坚鱼雷系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -22838,11 +23189,12 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 15750,
      "gsys": "6030104",
+     "sysName": "大型火炮平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -22907,11 +23259,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 15750,
      "gsys": "6030105",
+     "sysName": "轨道炮塔阵列",
      "sysType": "무기",
      "weapons": [
       {
@@ -22937,41 +23290,12 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
-     "sysHp": 15750,
-     "gsys": "6030107",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "K-ST-12-255A型3X4集束鱼雷发射系统",
-       "ship": {
-        "type": "physical",
-        "damage": 300.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 30.0,
-        "duration": 4.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "어뢰",
-        "lock": 4.0,
-        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
-        "hitS": 70,
-        "hitM": 75,
-        "hitL": 75
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "F",
-     "mod": false,
-     "slot": "",
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 15750,
      "gsys": "6030106",
+     "sysName": "脉冲炮塔阵列",
      "sysType": "무기",
      "weapons": [
       {
@@ -23014,6 +23338,87 @@
        }
       }
      ]
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 15750,
+     "gsys": "6030107",
+     "sysName": "综合投射武器平台",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "K-ST-12-255A型3X4集束鱼雷发射系统",
+       "ship": {
+        "type": "physical",
+        "damage": 300.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 30.0,
+        "duration": 4.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "어뢰",
+        "lock": 4.0,
+        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함,지원함,전투함",
+        "hitS": 70,
+        "hitM": 75,
+        "hitL": 75
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 15300,
+     "gsys": "6030108",
+     "sysName": "舰载机系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 15300,
+     "gsys": "6030109",
+     "sysName": "区域火控系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 15750,
+     "gsys": "6030110",
+     "sysName": "附加装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 15750,
+     "gsys": "6030111",
+     "sysName": "电磁装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 15750,
+     "gsys": "6030112",
+     "sysName": "防卫重型装甲系统",
+     "sysType": "무기",
+     "weapons": []
     }
    ],
    "def": {
@@ -23079,10 +23484,10 @@
     "energySysHp": 13500,
     "hangarSysHp": 15300
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "6d21184b-144c-4993-a7c2-b3a06061cc05",
+   "id": "1993d798-3d8e-4704-a77e-c71a99565f09",
    "name": "우라노스의 창급-중형 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -23090,11 +23495,12 @@
    "desc": "원문: 乌拉诺斯之矛级-重型战列巡洋舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 19800,
      "gsys": "6050101",
+     "sysName": "舰首轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -23120,11 +23526,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 19800,
      "gsys": "6050102",
+     "sysName": "离子炮塔系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -23150,11 +23557,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6050103",
+     "sysName": "堡垒火炮系统A型",
      "sysType": "무기",
      "weapons": [
       {
@@ -23219,11 +23627,43 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "6050104",
+     "sysName": "堡垒火炮系统B型",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "BG-1950型重型火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 1200.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 18.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 5.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 60,
+        "hitM": 70,
+        "hitL": 70
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6050105",
+     "sysName": "堡垒火炮系统F型",
      "sysType": "무기",
      "weapons": [
       {
@@ -23307,11 +23747,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 19800,
      "gsys": "6050106",
+     "sysName": "矿车投射矩阵系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23356,11 +23797,70 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "6050107",
+     "sysName": "护航艇坞舱",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "6050108",
+     "sysName": "综合损管系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-3型工程机器人维修仓",
+       "ship": {
+        "type": "physical",
+        "damage": 500.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 32.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": ""
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 18000,
+     "gsys": "6050109",
+     "sysName": "分布式武器控制系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 27000,
+     "gsys": "6050110",
+     "sysName": "附加装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
      "sysHp": 19800,
      "gsys": "6050111",
+     "sysName": "反导拦截系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23381,63 +23881,6 @@
         "hitF": 30,
         "hitC": 50
        }
-      }
-     ]
-    },
-    {
-     "label": "F",
-     "mod": false,
-     "slot": "",
-     "sysHp": 19800,
-     "gsys": "6050104",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "BG-1950型重型火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 1200.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 18.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 5.0,
-        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
-        "hitS": 60,
-        "hitM": 70,
-        "hitL": 70
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "G",
-     "mod": false,
-     "slot": "",
-     "sysHp": 19800,
-     "gsys": "6050108",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-3型工程机器人维修仓",
-       "ship": {
-        "type": "physical",
-        "damage": 500.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 32.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": ""
-       },
-       "aa": null
       }
      ]
     }
@@ -23476,10 +23919,10 @@
     "cmdSysHp": 19800,
     "energySysHp": 18000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "3fa585b1-0ea3-4097-9b5d-324b98c102b7",
+   "id": "d15e69cd-b1b0-403c-a530-626fb554c06e",
    "name": "썬더볼트 스타급-종합 무기고함",
    "kind": "전투순양함",
    "squad": "1",
@@ -23487,11 +23930,12 @@
    "desc": "원문: 雷火之星-综合武库舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23400,
      "gsys": "6060101",
+     "sysName": "“雷火之星”舰首武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -23517,41 +23961,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6060103",
-     "sysType": "주무기",
-     "weapons": [
-      {
-       "name": "HI-1250T型试验型超高能离子炮",
-       "ship": {
-        "type": "energy",
-        "damage": 2400.0,
-        "weapons": 1,
-        "attacks": 6,
-        "cooldown": 20.0,
-        "duration": 10.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "이온 캐논",
-        "lock": 15.0,
-        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23400,
      "gsys": "6060102",
+     "sysName": "“雷火之星”舰首投射武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -23579,11 +23994,43 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 23400,
+     "gsys": "6060103",
+     "sysName": "“雷火之星”舰首高能武器系统",
+     "sysType": "주무기",
+     "weapons": [
+      {
+       "name": "HI-1250T型试验型超高能离子炮",
+       "ship": {
+        "type": "energy",
+        "damage": 2400.0,
+        "weapons": 1,
+        "attacks": 6,
+        "cooldown": 20.0,
+        "duration": 10.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "이온 캐논",
+        "lock": 15.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 23400,
      "gsys": "6060104",
+     "sysName": "快速反舰武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23628,11 +24075,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 23400,
      "gsys": "6060105",
+     "sysName": "中型反舰武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23658,150 +24106,12 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6060113",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "HG-1220A型多目标反舰火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 110.0,
-        "weapons": 1,
-        "attacks": 15,
-        "cooldown": 10.0,
-        "duration": 20.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 4.0,
-        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": {
-        "type": "physical",
-        "damage": 110.0,
-        "weapons": 1,
-        "attacks": 15,
-        "cooldown": 10.0,
-        "duration": 20.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 4.0,
-        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       }
-      }
-     ]
-    },
-    {
-     "label": "F",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6060114",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "HG-1120B型多目标防空炮塔",
-       "ship": null,
-       "aa": {
-        "type": "physical",
-        "damage": 75.0,
-        "weapons": 1,
-        "attacks": 25,
-        "cooldown": 12.0,
-        "duration": 18.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 2.0,
-        "prio": "전투기,호위정,무인기",
-        "hitF": 20,
-        "hitC": 30
-       }
-      }
-     ]
-    },
-    {
-     "label": "G",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6060107",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "HP-100B型反导脉冲阵列",
-       "ship": null,
-       "aa": {
-        "type": "energy",
-        "damage": 40.0,
-        "weapons": 1,
-        "attacks": 15,
-        "cooldown": 12.0,
-        "duration": 15.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "펄스 캐논",
-        "lock": 2.0,
-        "prio": "전투기,호위정,무인기",
-        "hitF": 20,
-        "hitC": 30
-       }
-      }
-     ]
-    },
-    {
-     "label": "H",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6060112",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "HT-1-450型大型鱼雷发射器",
-       "ship": {
-        "type": "physical",
-        "damage": 540.0,
-        "weapons": 1,
-        "attacks": 8,
-        "cooldown": 15.0,
-        "duration": 15.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "어뢰",
-        "lock": 10.0,
-        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
-        "hitS": 55,
-        "hitM": 65,
-        "hitL": 65,
-        "crit": 10,
-        "critDmg": 100
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "I",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 23400,
      "gsys": "6060106",
+     "sysName": "主动防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23846,11 +24156,62 @@
      ]
     },
     {
-     "label": "J",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 23400,
+     "gsys": "6060107",
+     "sysName": "范围拦截系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "HP-100B型反导脉冲阵列",
+       "ship": null,
+       "aa": {
+        "type": "energy",
+        "damage": 40.0,
+        "weapons": 1,
+        "attacks": 15,
+        "cooldown": 12.0,
+        "duration": 15.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "펄스 캐논",
+        "lock": 2.0,
+        "prio": "전투기,호위정,무인기",
+        "hitF": 20,
+        "hitC": 30
+       }
+      }
+     ]
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 23400,
+     "gsys": "6060109",
+     "sysName": "武器协同运作中枢",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 23400,
+     "gsys": "6060110",
+     "sysName": "火控校准系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
      "sysHp": 23400,
      "gsys": "6060111",
+     "sysName": "精确投射武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -23890,6 +24251,119 @@
         "hitS": 70,
         "hitM": 80,
         "hitL": 80
+       }
+      }
+     ]
+    },
+    {
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 23400,
+     "gsys": "6060112",
+     "sysName": "大型投射武器系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "HT-1-450型大型鱼雷发射器",
+       "ship": {
+        "type": "physical",
+        "damage": 540.0,
+        "weapons": 1,
+        "attacks": 8,
+        "cooldown": 15.0,
+        "duration": 15.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "어뢰",
+        "lock": 10.0,
+        "prio": "순양함,전투순양함,전투함,항공모함 > 지원함 > 호위함,구축함",
+        "hitS": 55,
+        "hitM": 65,
+        "hitL": 65,
+        "crit": 10,
+        "critDmg": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "E1",
+     "mod": true,
+     "slot": "E",
+     "sysHp": 23400,
+     "gsys": "6060113",
+     "sysName": "多目标武器系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "HG-1220A型多目标反舰火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 110.0,
+        "weapons": 1,
+        "attacks": 15,
+        "cooldown": 10.0,
+        "duration": 20.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 4.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": {
+        "type": "physical",
+        "damage": 110.0,
+        "weapons": 1,
+        "attacks": 15,
+        "cooldown": 10.0,
+        "duration": 20.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 4.0,
+        "prio": "호위함,구축함 > 전투기,호위정,무인기 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       }
+      }
+     ]
+    },
+    {
+     "label": "E2",
+     "mod": true,
+     "slot": "E",
+     "sysHp": 23400,
+     "gsys": "6060114",
+     "sysName": "多目标防空系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "HG-1120B型多目标防空炮塔",
+       "ship": null,
+       "aa": {
+        "type": "physical",
+        "damage": 75.0,
+        "weapons": 1,
+        "attacks": 25,
+        "cooldown": 12.0,
+        "duration": 18.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 2.0,
+        "prio": "전투기,호위정,무인기",
+        "hitF": 20,
+        "hitC": 30
        }
       }
      ]
@@ -23943,10 +24417,10 @@
     "cmdSysHp": 18000,
     "energySysHp": 14400
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a85d458a-2e68-4113-baaa-b456349d741e",
+   "id": "a76b6d88-3a12-42e7-be29-a4ac00e22c8b",
    "name": "플루투스의 방패급-방호 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -23954,11 +24428,12 @@
    "desc": "원문: 普鲁图斯之盾级-防护战列巡洋舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23400,
      "gsys": "6070101",
+     "sysName": "综合武器系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24023,11 +24498,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23400,
      "gsys": "6070102",
+     "sysName": "综合火炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24092,11 +24568,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23400,
      "gsys": "6070103",
+     "sysName": "矿车投射矩阵系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24122,11 +24599,101 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 23400,
+     "gsys": "6070104",
+     "sysName": "\"堡垒\"护卫系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CIT-A型护卫无人机库",
+       "ship": {
+        "type": "energy",
+        "damage": 100.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 16.0,
+        "duration": 4.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 5.0,
+        "prio": "호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 85,
+        "hitM": 95,
+        "hitL": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 23400,
+     "gsys": "6070105",
+     "sysName": "\"堡垒\"区域火控系统A型",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 23400,
+     "gsys": "6070106",
+     "sysName": "\"堡垒\"区域火控系统B型",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "6070107",
+     "sysName": "损管系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-3型工程机器人维修仓",
+       "ship": {
+        "type": "physical",
+        "damage": 500.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 32.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": ""
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 27000,
+     "gsys": "6070108",
+     "sysName": "附加装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
      "sysHp": 18000,
      "gsys": "6070109",
+     "sysName": "反导拦截系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24171,11 +24738,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
      "sysHp": 27000,
      "gsys": "6070110",
+     "sysName": "武器多目标反击系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24240,11 +24808,12 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
      "sysHp": 23400,
      "gsys": "6070111",
+     "sysName": "防空拦截系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24289,11 +24858,12 @@
      ]
     },
     {
-     "label": "F",
-     "mod": false,
-     "slot": "",
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
      "sysHp": 23400,
      "gsys": "6070112",
+     "sysName": "重型投射武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24315,63 +24885,6 @@
         "hitL": 80,
         "crit": 15,
         "critDmg": 170
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "G",
-     "mod": false,
-     "slot": "",
-     "sysHp": 23400,
-     "gsys": "6070104",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CIT-A型护卫无人机库",
-       "ship": {
-        "type": "energy",
-        "damage": 100.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 16.0,
-        "duration": 4.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 5.0,
-        "prio": "호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitS": 85,
-        "hitM": 95,
-        "hitL": 100
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "H",
-     "mod": false,
-     "slot": "",
-     "sysHp": 19800,
-     "gsys": "6070107",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-3型工程机器人维修仓",
-       "ship": {
-        "type": "physical",
-        "damage": 500.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 32.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": ""
        },
        "aa": null
       }
@@ -24434,10 +24947,10 @@
     "cmdSysHp": 19800,
     "energySysHp": 18000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "c2834417-0f50-4ceb-baf2-64f48c20ae00",
+   "id": "248aae34-1454-48c4-ad9b-b1bae60bcd28",
    "name": "안톤타스 소드베어러급-지휘함",
    "kind": "전투순양함",
    "squad": "1",
@@ -24445,11 +24958,12 @@
    "desc": "원문: 安东塔斯持剑者级-指挥舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 19800,
      "gsys": "6080101",
+     "sysName": "“蜂群”无人机作战中枢",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24494,11 +25008,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 19800,
      "gsys": "6080102",
+     "sysName": "“联合”无人机作战中枢",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24524,11 +25039,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
      "sysHp": 19800,
      "gsys": "6080103",
+     "sysName": "“同频”无人机作战中枢",
      "sysType": "주무기",
      "weapons": [
       {
@@ -24554,11 +25070,12 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6080104",
+     "sysName": "“利剑”指挥系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24623,11 +25140,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6080105",
+     "sysName": "“短剑”指挥系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24653,11 +25171,12 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6080106",
+     "sysName": "“阔剑”指挥系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24703,11 +25222,22 @@
      ]
     },
     {
-     "label": "F",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 18000,
+     "gsys": "6080107",
+     "sysName": "护航艇搭载系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
      "sysHp": 18000,
      "gsys": "6080108",
+     "sysName": "导弹发射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24752,11 +25282,12 @@
      ]
     },
     {
-     "label": "G",
-     "mod": false,
-     "slot": "",
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
      "sysHp": 15750,
      "gsys": "6080109",
+     "sysName": "脉冲炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24785,11 +25316,63 @@
      ]
     },
     {
-     "label": "H",
-     "mod": false,
-     "slot": "",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 18000,
+     "gsys": "6080110",
+     "sysName": "强化装甲系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CST-200型纳米修复系统",
+       "ship": {
+        "type": "physical",
+        "damage": 400.0,
+        "weapons": 1,
+        "attacks": 3,
+        "cooldown": 8.0,
+        "duration": 3.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
+        "hitS": 100,
+        "hitM": 100,
+        "hitL": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 19800,
+     "gsys": "6080111",
+     "sysName": "电磁能量装甲",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 19800,
+     "gsys": "6080112",
+     "sysName": "附加装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
      "sysHp": 15750,
      "gsys": "6080113",
+     "sysName": "防空导弹系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24814,11 +25397,12 @@
      ]
     },
     {
-     "label": "I",
-     "mod": false,
-     "slot": "",
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
      "sysHp": 15750,
      "gsys": "6080114",
+     "sysName": "矿车投射矩阵系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24844,11 +25428,12 @@
      ]
     },
     {
-     "label": "J",
-     "mod": false,
-     "slot": "",
+     "label": "D3",
+     "mod": true,
+     "slot": "D",
      "sysHp": 15750,
      "gsys": "6080115",
+     "sysName": "导弹投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24868,36 +25453,6 @@
         "hitS": 70,
         "hitM": 80,
         "hitL": 80
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "K",
-     "mod": false,
-     "slot": "",
-     "sysHp": 18000,
-     "gsys": "6080110",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CST-200型纳米修复系统",
-       "ship": {
-        "type": "physical",
-        "damage": 400.0,
-        "weapons": 1,
-        "attacks": 3,
-        "cooldown": 8.0,
-        "duration": 3.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
-        "hitS": 100,
-        "hitM": 100,
-        "hitL": 100
        },
        "aa": null
       }
@@ -24936,10 +25491,10 @@
     "energySysHp": 15750,
     "hangarSysHp": 18000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "ccafdc86-a332-4486-ab45-c146ce27c0c7",
+   "id": "70acba3c-ceef-42a9-ba0a-f439ecb72597",
    "name": "메그레즈급-중형 방어 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -24947,11 +25502,42 @@
    "desc": "원문: 天权级-重型防御战列巡洋舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 25200,
+     "gsys": "6130101",
+     "sysName": "“磐石”I型防御系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 25200,
+     "gsys": "6130102",
+     "sysName": "“磐石”II型防御系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 25200,
+     "gsys": "6130103",
+     "sysName": "“磐石”III型防御系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6130104",
+     "sysName": "导弹发射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -24996,11 +25582,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 19800,
      "gsys": "6130105",
+     "sysName": "能量投射武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25028,11 +25615,22 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "6130106",
+     "sysName": "护航艇搭载系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
      "sysHp": 18000,
      "gsys": "6130107",
+     "sysName": "投射矩阵系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25097,11 +25695,12 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
      "sysHp": 18000,
      "gsys": "6130108",
+     "sysName": "防空导弹系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25126,11 +25725,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
      "sysHp": 19800,
      "gsys": "6130109",
+     "sysName": "维修无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25154,6 +25754,16 @@
        "aa": null
       }
      ]
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 18000,
+     "gsys": "6130110",
+     "sysName": "强化装甲系统",
+     "sysType": "무기",
+     "weapons": []
     }
    ],
    "def": {
@@ -25176,10 +25786,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 19800
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "a93f16ec-8ff6-43f1-b5ad-a12d3bf61238",
+   "id": "2efa7c10-4de6-4ba5-afc2-f2b516ad5f65",
    "name": "인디패티거블급-TE 미사일 전투순양함",
    "kind": "전투순양함",
    "squad": "1",
@@ -25187,11 +25797,72 @@
    "desc": "원문: 不屈级-TE-导弹战列巡洋舰",
    "systems": [
     {
-     "label": "M",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 13500,
+     "gsys": "6820103",
+     "sysName": "护航艇坞舱",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 15750,
+     "gsys": "6820104",
+     "sysName": "通用火炮系统",
+     "sysType": "주무기",
+     "weapons": [
+      {
+       "name": "FG-1120型通用火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 50.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": {
+        "type": "physical",
+        "damage": 50.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
+        "duration": 0.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       }
+      }
+     ]
+    },
+    {
+     "label": "A",
      "mod": false,
      "slot": "",
      "sysHp": 15750,
      "gsys": "6820101",
+     "sysName": "“凛冽寒风”MK2-火箭发射系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -25275,11 +25946,12 @@
      ]
     },
     {
-     "label": "A",
+     "label": "B",
      "mod": false,
      "slot": "",
      "sysHp": 15750,
      "gsys": "6820102",
+     "sysName": "舰首轨道炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25303,55 +25975,6 @@
        "aa": null
       }
      ]
-    },
-    {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 15750,
-     "gsys": "6820104",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "FG-1120型通用火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 50.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": {
-        "type": "physical",
-        "damage": 50.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       }
-      }
-     ]
     }
    ],
    "def": {
@@ -25373,10 +25996,10 @@
     "cmdSysHp": 15300,
     "energySysHp": 13500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "215c4836-c69a-45ad-9518-6c1dec1e341c",
+   "id": "f05c13d0-b4cd-4c1d-a500-d803a30f6109",
    "name": "FSV830급-고속 전술 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -25384,11 +26007,170 @@
    "desc": "원문: FSV830-快速战术支援舰",
    "systems": [
     {
-     "label": "M",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 21500,
+     "gsys": "7030104",
+     "sysName": "护卫舰生产系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 21500,
+     "gsys": "7030105",
+     "sysName": "护航艇生产系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 21000,
+     "gsys": "7030106",
+     "sysName": "战机生产系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 22000,
+     "gsys": "7030109",
+     "sysName": "预警指挥系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 22000,
+     "gsys": "7030110",
+     "sysName": "协同指挥系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 22000,
+     "gsys": "7030111",
+     "sysName": "干扰指挥系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 22000,
+     "gsys": "7030102",
+     "sysName": "工程维修系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 22000,
+     "gsys": "7030103",
+     "sysName": "战略资源存储系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 21500,
+     "gsys": "7030107",
+     "sysName": "舰载机系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 21500,
+     "gsys": "7030108",
+     "sysName": "维修无人机系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-3型工程机器人维修仓",
+       "ship": {
+        "type": "physical",
+        "damage": 500.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 32.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": ""
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 22000,
+     "gsys": "7030112",
+     "sysName": "区域防空系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "SM-4x40B型防空导弹发射井",
+       "ship": null,
+       "aa": {
+        "type": "physical",
+        "damage": 105.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 5.0,
+        "duration": 4.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기",
+        "hitF": 35,
+        "hitC": 55
+       }
+      }
+     ]
+    },
+    {
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 22000,
+     "gsys": "7030113",
+     "sysName": "护航艇坞舱",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "E",
      "mod": false,
      "slot": "",
      "sysHp": 22000,
      "gsys": "7030101",
+     "sysName": "综合支援平台",
      "sysType": "주무기",
      "weapons": [
       {
@@ -25429,62 +26211,6 @@
         "hitM": 85,
         "hitL": 85
        }
-      }
-     ]
-    },
-    {
-     "label": "A",
-     "mod": false,
-     "slot": "",
-     "sysHp": 22000,
-     "gsys": "7030112",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "SM-4x40B型防空导弹发射井",
-       "ship": null,
-       "aa": {
-        "type": "physical",
-        "damage": 105.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 5.0,
-        "duration": 4.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "미사일",
-        "lock": 3.0,
-        "prio": "전투기,호위정,무인기",
-        "hitF": 35,
-        "hitC": 55
-       }
-      }
-     ]
-    },
-    {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 21500,
-     "gsys": "7030108",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-3型工程机器人维修仓",
-       "ship": {
-        "type": "physical",
-        "damage": 500.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 32.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": ""
-       },
-       "aa": null
       }
      ]
     }
@@ -25569,10 +26295,10 @@
     "energySysHp": 22000,
     "hangarSysHp": 21000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "69579e2a-e5ae-406c-8ce6-a9efc0bca379",
+   "id": "b2460f26-4ec4-4daf-a404-3f7c3e0c520d",
    "name": "가니메데급-종합 전술 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -25580,11 +26306,120 @@
    "desc": "원문: 木卫三-综合战术支援舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 22950,
+     "gsys": "7040105",
+     "sysName": "舰载机系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 22950,
+     "gsys": "7040106",
+     "sysName": "护航艇坞舱",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "7040110",
+     "sysName": "态势感知系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "7040111",
+     "sysName": "综合指挥系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "7040102",
+     "sysName": "工程维修系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "7040103",
+     "sysName": "嵌入式仓储平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19800,
+     "gsys": "7040104",
+     "sysName": "小型嵌入式维修平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 22950,
+     "gsys": "7040107",
+     "sysName": "信息支援平台",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-3型工程机器人维修仓",
+       "ship": {
+        "type": "physical",
+        "damage": 500.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 32.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": ""
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 22950,
+     "gsys": "7040108",
+     "sysName": "舰载机平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
      "sysHp": 20700,
      "gsys": "7040109",
+     "sysName": "通用导弹防御系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25610,11 +26445,32 @@
      ]
     },
     {
-     "label": "A",
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 19800,
+     "gsys": "7040112",
+     "sysName": "木卫-3型强化系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 19800,
+     "gsys": "7040113",
+     "sysName": "木卫-3型支援系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "E",
      "mod": false,
      "slot": "",
      "sysHp": 20700,
      "gsys": "7040114",
+     "sysName": "联合火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -25696,33 +26552,6 @@
        }
       }
      ]
-    },
-    {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 22950,
-     "gsys": "7040107",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-3型工程机器人维修仓",
-       "ship": {
-        "type": "physical",
-        "damage": 500.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 32.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": ""
-       },
-       "aa": null
-      }
-     ]
     }
    ],
    "def": {
@@ -25796,10 +26625,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 22950
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "9d19cb3f-fd3e-4f06-8e74-22a6e911c8a3",
+   "id": "fc237657-7ea7-4516-821a-50aa2d0b7585",
    "name": "에디아카라급-중형 화력 지원함",
    "kind": "지원함",
    "squad": "1",
@@ -25807,11 +26636,12 @@
    "desc": "원문: 埃迪卡拉级-重型火力支援舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 18900,
      "gsys": "7050101",
+     "sysName": "堡垒舰首重炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -25876,11 +26706,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 18900,
      "gsys": "7050102",
+     "sysName": "堡垒攻坚轨道炮系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -25947,41 +26778,42 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 18000,
-     "gsys": "7050113",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "7050104",
+     "sysName": "护卫舰生产系统",
      "sysType": "무기",
-     "weapons": [
-      {
-       "name": "BST-300型纳米修复系统",
-       "ship": {
-        "type": "physical",
-        "damage": 1120.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 18.0,
-        "duration": 34.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 5.0,
-        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
-        "hitS": 100,
-        "hitM": 100,
-        "hitL": 100
-       },
-       "aa": null
-      }
-     ]
+     "weapons": []
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "7050105",
+     "sysName": "护航艇生产系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 19800,
+     "gsys": "7050106",
+     "sysName": "驱逐舰生产系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 19350,
      "gsys": "7050109",
+     "sysName": "“苔原”拦截无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -26006,11 +26838,22 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 19350,
+     "gsys": "7050110",
+     "sysName": "“蜂鸟”火力侦察无人机系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
      "sysHp": 19350,
      "gsys": "7050111",
+     "sysName": "“巨像”护卫无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -26029,6 +26872,67 @@
         "prio": "호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
         "hitS": 85,
         "hitM": 95,
+        "hitL": 100
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 19350,
+     "gsys": "7050107",
+     "sysName": "战机搭载系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 19350,
+     "gsys": "7050108",
+     "sysName": "护航艇坞舱",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 18000,
+     "gsys": "7050112",
+     "sysName": "重型附加装甲系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
+     "sysHp": 18000,
+     "gsys": "7050113",
+     "sysName": "纳米级自维修系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "BST-300型纳米修复系统",
+       "ship": {
+        "type": "physical",
+        "damage": 1120.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 18.0,
+        "duration": 34.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 5.0,
+        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
+        "hitS": 100,
+        "hitM": 100,
         "hitL": 100
        },
        "aa": null
@@ -26055,10 +26959,10 @@
     "energySysHp": 19800,
     "hangarSysHp": 19350
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "4ab5d7f4-dce7-4984-9c39-9b7139fe5b5e",
+   "id": "0bbbdd5e-1ea8-4351-ae56-86c0f64e349b",
    "name": "솔라 웨일급-무장 전략 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -26066,11 +26970,32 @@
    "desc": "원문: 太阳鲸-武装战略航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 24750,
+     "gsys": "8010101",
+     "sysName": "护航艇坞舱",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 24750,
+     "gsys": "8010102",
+     "sysName": "大型载机系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 27000,
      "gsys": "8010103",
+     "sysName": "综合武器库",
      "sysType": "무기",
      "weapons": [
       {
@@ -26096,11 +27021,43 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 27000,
+     "gsys": "8010104",
+     "sysName": "投射武器平台",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "“雷域”MK5-BM-16x180型反舰导弹阵列",
+       "ship": {
+        "type": "physical",
+        "damage": 120.0,
+        "weapons": 1,
+        "attacks": 16,
+        "cooldown": 40.0,
+        "duration": 12.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 5.0,
+        "prio": "호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 80,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 27000,
      "gsys": "8010105",
+     "sysName": "综合火炮平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -26184,41 +27141,73 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 27000,
-     "gsys": "8010104",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 25200,
+     "gsys": "8010106",
+     "sysName": "舰船维护系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 24750,
+     "gsys": "8010107",
+     "sysName": "护航艇搭载平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24750,
+     "gsys": "8010108",
+     "sysName": "舰载机平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24750,
+     "gsys": "8010109",
+     "sysName": "攻城无人机系统",
      "sysType": "무기",
      "weapons": [
       {
-       "name": "“雷域”MK5-BM-16x180型反舰导弹阵列",
+       "name": "CST-6型攻城无人机吊舱",
        "ship": {
         "type": "physical",
-        "damage": 120.0,
+        "damage": 900.0,
         "weapons": 1,
-        "attacks": 16,
-        "cooldown": 40.0,
-        "duration": 12.0,
+        "attacks": 1,
+        "cooldown": 15.0,
+        "duration": 10.0,
         "roundtrip": 0,
         "coop": 100,
-        "wk": "미사일",
-        "lock": 5.0,
-        "prio": "호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitS": 80,
-        "hitM": 85,
-        "hitL": 85
+        "wk": "무인기",
+        "lock": 8.0,
+        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
+        "hitS": 30,
+        "hitM": 66,
+        "hitL": 66
        },
        "aa": null
       }
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
      "sysHp": 27000,
      "gsys": "8010110",
+     "sysName": "防空导弹平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -26261,36 +27250,6 @@
        }
       }
      ]
-    },
-    {
-     "label": "D",
-     "mod": false,
-     "slot": "",
-     "sysHp": 24750,
-     "gsys": "8010109",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CST-6型攻城无人机吊舱",
-       "ship": {
-        "type": "physical",
-        "damage": 900.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 15.0,
-        "duration": 10.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 8.0,
-        "prio": "순양함,전투순양함,지원함,전투함,항공모함 > 호위함,구축함",
-        "hitS": 30,
-        "hitM": 66,
-        "hitL": 66
-       },
-       "aa": null
-      }
-     ]
     }
    ],
    "def": {
@@ -26316,10 +27275,10 @@
     "energySysHp": 25200,
     "hangarSysHp": 24750
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "1683d193-8f5e-4ccc-9bfb-1cffcf248e84",
+   "id": "fc42ea4b-b2f0-4211-b2f5-6b0f11a3fe69",
    "name": "CV3000급-고속 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -26327,11 +27286,22 @@
    "desc": "원문: CV3000级-快速航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 23850,
+     "gsys": "8020101",
+     "sysName": "综合舰载机搭载平台",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 23850,
      "gsys": "8020102",
+     "sysName": "综合战机系统",
      "sysType": "주무기",
      "weapons": [
       {
@@ -26357,11 +27327,22 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 23850,
+     "gsys": "8020103",
+     "sysName": "大型舰载机系统",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 25200,
      "gsys": "8020104",
+     "sysName": "“龙式”火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -26426,60 +27407,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
-     "sysHp": 25200,
-     "gsys": "8020106",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "“天火”MK3-SM-6x400B/C型导弹发射阵列",
-       "ship": {
-        "type": "physical",
-        "damage": 70.0,
-        "weapons": 1,
-        "attacks": 6,
-        "cooldown": 12.0,
-        "duration": 6.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "미사일",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 10,
-        "hitC": 15,
-        "hitS": 80,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": {
-        "type": "physical",
-        "damage": 70.0,
-        "weapons": 1,
-        "attacks": 6,
-        "cooldown": 12.0,
-        "duration": 6.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "미사일",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 10,
-        "hitC": 15,
-        "hitS": 80,
-        "hitM": 85,
-        "hitL": 85
-       }
-      }
-     ]
-    },
-    {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 25200,
      "gsys": "8020105",
+     "sysName": "防空导弹平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -26524,11 +27457,82 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 25200,
+     "gsys": "8020106",
+     "sysName": "导弹防御系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "“天火”MK3-SM-6x400B/C型导弹发射阵列",
+       "ship": {
+        "type": "physical",
+        "damage": 70.0,
+        "weapons": 1,
+        "attacks": 6,
+        "cooldown": 12.0,
+        "duration": 6.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 10,
+        "hitC": 15,
+        "hitS": 80,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": {
+        "type": "physical",
+        "damage": 70.0,
+        "weapons": 1,
+        "attacks": 6,
+        "cooldown": 12.0,
+        "duration": 6.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "미사일",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 10,
+        "hitC": 15,
+        "hitS": 80,
+        "hitM": 85,
+        "hitL": 85
+       }
+      }
+     ]
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 23850,
+     "gsys": "8020107",
+     "sysName": "护航艇搭载系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 23850,
+     "gsys": "8020108",
+     "sysName": "信息无人机支援平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B4",
+     "mod": true,
+     "slot": "B",
      "sysHp": 23850,
      "gsys": "8020113",
+     "sysName": "无人机作战系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -26577,10 +27581,10 @@
     "energySysHp": 24300,
     "hangarSysHp": 23850
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "3f76ed56-1139-4cb8-8cd0-85601db9d545",
+   "id": "f9a3b25a-a25c-4012-a945-9ca6976eb3b9",
    "name": "마셜 크럭스급-무장 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -26588,80 +27592,12 @@
    "desc": "원문: 南十字星元帅级-武装航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
-     "sysHp": 28800,
-     "gsys": "8030102",
-     "sysType": "주무기",
-     "weapons": [
-      {
-       "name": "CG-1105B型通用火炮",
-       "ship": {
-        "type": "physical",
-        "damage": 20.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 3.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       },
-       "aa": {
-        "type": "physical",
-        "damage": 40.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 4.0,
-        "duration": 0.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "캐논",
-        "lock": 3.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 8,
-        "hitC": 15,
-        "hitS": 70,
-        "hitM": 85,
-        "hitL": 85
-       }
-      },
-      {
-       "name": "CR-1650型轨道炮",
-       "ship": {
-        "type": "physical",
-        "damage": 1000.0,
-        "weapons": 1,
-        "attacks": 3,
-        "cooldown": 5.0,
-        "duration": 3.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "레일건",
-        "lock": 2.0,
-        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함 > 지원함,전투함",
-        "hitS": 55,
-        "hitM": 65,
-        "hitL": 65
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 28800,
      "gsys": "8030101",
+     "sysName": "“白色闪光”综合对舰武器库",
      "sysType": "주무기",
      "weapons": [
       {
@@ -26726,11 +27662,132 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 28800,
+     "gsys": "8030102",
+     "sysName": "“白色闪光”综合防空武器库",
+     "sysType": "주무기",
+     "weapons": [
+      {
+       "name": "CG-1105B型通用火炮",
+       "ship": {
+        "type": "physical",
+        "damage": 20.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       },
+       "aa": {
+        "type": "physical",
+        "damage": 40.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 4.0,
+        "duration": 0.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "캐논",
+        "lock": 3.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 8,
+        "hitC": 15,
+        "hitS": 70,
+        "hitM": 85,
+        "hitL": 85
+       }
+      },
+      {
+       "name": "CR-1650型轨道炮",
+       "ship": {
+        "type": "physical",
+        "damage": 1000.0,
+        "weapons": 1,
+        "attacks": 3,
+        "cooldown": 5.0,
+        "duration": 3.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "레일건",
+        "lock": 2.0,
+        "prio": "순양함,전투순양함,항공모함 > 호위함,구축함 > 지원함,전투함",
+        "hitS": 55,
+        "hitM": 65,
+        "hitL": 65
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 25200,
+     "gsys": "8030103",
+     "sysName": "综合舰载机搭载平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 25200,
+     "gsys": "8030104",
+     "sysName": "护航艇坞舱",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 27000,
+     "gsys": "8030108",
+     "sysName": "附加能源系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 27000,
+     "gsys": "8030109",
+     "sysName": "火控辅助校准系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 25200,
+     "gsys": "8030105",
+     "sysName": "附加舰载机系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
      "sysHp": 28800,
      "gsys": "8030106",
+     "sysName": "导弹防御系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -26773,6 +27830,16 @@
        }
       }
      ]
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 25200,
+     "gsys": "8030107",
+     "sysName": "侦察无人机系统",
+     "sysType": "무기",
+     "weapons": []
     }
    ],
    "def": {
@@ -26827,10 +27894,10 @@
     "energySysHp": 27000,
     "hangarSysHp": 25200
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "593980c7-5879-40c7-acd3-a2833a3d23a2",
+   "id": "a7264137-34bb-49ec-aa12-0002d5b3c8fa",
    "name": "이터널 헤븐스급-무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -26838,11 +27905,12 @@
    "desc": "원문: 永恒苍穹级-无人机航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 24500,
      "gsys": "8040101",
+     "sysName": "联合作战机库I型",
      "sysType": "주무기",
      "weapons": [
       {
@@ -26887,11 +27955,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 24500,
      "gsys": "8040102",
+     "sysName": "联合作战机库II型",
      "sysType": "주무기",
      "weapons": [
       {
@@ -26916,11 +27985,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
      "sysHp": 24500,
      "gsys": "8040103",
+     "sysName": "联合作战机库III型",
      "sysType": "주무기",
      "weapons": [
       {
@@ -26945,11 +28015,12 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
      "sysHp": 26000,
      "gsys": "8040104",
+     "sysName": "联合火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27014,11 +28085,12 @@
      ]
     },
     {
-     "label": "D",
-     "mod": false,
-     "slot": "",
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
      "sysHp": 26000,
      "gsys": "8040105",
+     "sysName": "试验型离子炮塔系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27083,11 +28155,12 @@
      ]
     },
     {
-     "label": "E",
-     "mod": false,
-     "slot": "",
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
      "sysHp": 26000,
      "gsys": "8040106",
+     "sysName": "脉冲防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27151,11 +28224,12 @@
      ]
     },
     {
-     "label": "F",
-     "mod": false,
-     "slot": "",
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8040107",
+     "sysName": "反舰投射系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27201,11 +28275,12 @@
      ]
     },
     {
-     "label": "G",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8040108",
+     "sysName": "防御拦截系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27250,11 +28325,12 @@
      ]
     },
     {
-     "label": "H",
-     "mod": false,
-     "slot": "",
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8040109",
+     "sysName": "防空导弹平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -27318,11 +28394,32 @@
      ]
     },
     {
-     "label": "I",
-     "mod": false,
-     "slot": "",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24500,
+     "gsys": "8040110",
+     "sysName": "附加载机机库",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24500,
+     "gsys": "8040111",
+     "sysName": "附加护航艇舱坞",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C3",
+     "mod": true,
+     "slot": "C",
      "sysHp": 24500,
      "gsys": "8040112",
+     "sysName": "支援维修无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27371,10 +28468,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 24500
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "044468d1-c1a3-44c7-8647-9b8773ff991c",
+   "id": "3a8a09d4-b574-46c8-a61b-e8f399dbf106",
    "name": "두베급-지원 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -27382,11 +28479,12 @@
    "desc": "원문: 天枢级-支援航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
      "sysHp": 24500,
      "gsys": "8080101",
+     "sysName": "联合作战平台I",
      "sysType": "주무기",
      "weapons": [
       {
@@ -27431,11 +28529,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
      "sysHp": 24500,
      "gsys": "8080102",
+     "sysName": "联合作战平台II",
      "sysType": "주무기",
      "weapons": [
       {
@@ -27480,11 +28579,163 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 24500,
+     "gsys": "8080103",
+     "sysName": "“北斗I型”维修无人机系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-10型维修无人机吊舱",
+       "ship": {
+        "type": "energy",
+        "damage": 10.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 10.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 10.0,
+        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 85,
+        "hitM": 95,
+        "hitL": 95
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 26000,
+     "gsys": "8080104",
+     "sysName": "“北斗II型”维修无人机系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-11型维修无人机吊舱",
+       "ship": {
+        "type": "energy",
+        "damage": 10.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 10.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 10.0,
+        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 85,
+        "hitM": 95,
+        "hitL": 95
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 26000,
+     "gsys": "8080105",
+     "sysName": "“北斗III型”维修无人机系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-12型维修无人机吊舱",
+       "ship": {
+        "type": "energy",
+        "damage": 10.0,
+        "weapons": 1,
+        "attacks": 1,
+        "cooldown": 10.0,
+        "duration": 0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 10.0,
+        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
+        "hitS": 85,
+        "hitM": 95,
+        "hitL": 95
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 26000,
+     "gsys": "8080106",
+     "sysName": "护航艇平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
+     "sysHp": 26000,
+     "gsys": "8080107",
+     "sysName": "战机搭载平台",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 26000,
+     "gsys": "8080108",
+     "sysName": "飞行管控系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 26000,
+     "gsys": "8080109",
+     "sysName": "附加维修系统",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "CRT-15型维修无人机吊舱",
+       "ship": {
+        "type": "physical",
+        "damage": 600.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 20.0,
+        "duration": 10.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "수리 무인기",
+        "lock": 0.0,
+        "prio": ""
+       },
+       "aa": null
+      }
+     ]
+    },
+    {
+     "label": "D1",
+     "mod": true,
+     "slot": "D",
      "sysHp": 24500,
      "gsys": "8080110",
+     "sysName": "综合防空平台",
      "sysType": "무기",
      "weapons": [
       {
@@ -27568,121 +28819,14 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
+     "label": "D2",
+     "mod": true,
+     "slot": "D",
      "sysHp": 24500,
-     "gsys": "8080103",
+     "gsys": "8080111",
+     "sysName": "附加装甲系统",
      "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-10型维修无人机吊舱",
-       "ship": {
-        "type": "energy",
-        "damage": 10.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 10.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 10.0,
-        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
-        "hitS": 85,
-        "hitM": 95,
-        "hitL": 95
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "D",
-     "mod": false,
-     "slot": "",
-     "sysHp": 26000,
-     "gsys": "8080104",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-11型维修无人机吊舱",
-       "ship": {
-        "type": "energy",
-        "damage": 10.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 10.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 10.0,
-        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
-        "hitS": 85,
-        "hitM": 95,
-        "hitL": 95
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "E",
-     "mod": false,
-     "slot": "",
-     "sysHp": 26000,
-     "gsys": "8080105",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-12型维修无人机吊舱",
-       "ship": {
-        "type": "energy",
-        "damage": 10.0,
-        "weapons": 1,
-        "attacks": 1,
-        "cooldown": 10.0,
-        "duration": 0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 10.0,
-        "prio": "호위함,구축함,순양함,전투순양함,지원함,전투함,항공모함",
-        "hitS": 85,
-        "hitM": 95,
-        "hitL": 95
-       },
-       "aa": null
-      }
-     ]
-    },
-    {
-     "label": "F",
-     "mod": false,
-     "slot": "",
-     "sysHp": 26000,
-     "gsys": "8080109",
-     "sysType": "무기",
-     "weapons": [
-      {
-       "name": "CRT-15型维修无人机吊舱",
-       "ship": {
-        "type": "physical",
-        "damage": 600.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 20.0,
-        "duration": 10.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "수리 무인기",
-        "lock": 0.0,
-        "prio": ""
-       },
-       "aa": null
-      }
-     ]
+     "weapons": []
     }
    ],
    "def": {
@@ -27708,10 +28852,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 26000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "5c34760f-4e73-42b2-8093-33bfa91bed0f",
+   "id": "9f86aa70-204f-42fa-b29d-ba0d15ce1f06",
    "name": "썬더러스 래디언스급-무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -27719,11 +28863,112 @@
    "desc": "원문: 雷火之辉-无人机航空母舰",
    "systems": [
     {
-     "label": "M",
-     "mod": false,
-     "slot": "",
+     "label": "M1",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 24500,
+     "gsys": "8090101",
+     "sysName": "战术支援平台I型",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M2",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 24500,
+     "gsys": "8090102",
+     "sysName": "战术支援平台II型",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "M3",
+     "mod": true,
+     "slot": "M",
+     "sysHp": 24500,
+     "gsys": "8090103",
+     "sysName": "战术支援平台III型",
+     "sysType": "주무기",
+     "weapons": []
+    },
+    {
+     "label": "A1",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 26000,
+     "gsys": "8090104",
+     "sysName": "无人艇综合搭载平台",
+     "sysType": "무기",
+     "weapons": [
+      {
+       "name": "“雷火之辉”特种作战无人艇坞舱",
+       "ship": {
+        "type": "energy",
+        "damage": 100.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 3.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 65,
+        "hitC": 95,
+        "hitS": 95,
+        "hitM": 95,
+        "hitL": 100
+       },
+       "aa": {
+        "type": "energy",
+        "damage": 100.0,
+        "weapons": 1,
+        "attacks": 4,
+        "cooldown": 12.0,
+        "duration": 3.0,
+        "roundtrip": 0,
+        "coop": 100,
+        "wk": "무인기",
+        "lock": 8.0,
+        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
+        "hitF": 65,
+        "hitC": 95,
+        "hitS": 95,
+        "hitM": 95,
+        "hitL": 100
+       }
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 26000,
+     "gsys": "8090105",
+     "sysName": "大型护航艇坞舱",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "A3",
+     "mod": true,
+     "slot": "A",
+     "sysHp": 26000,
+     "gsys": "8090106",
+     "sysName": "大型舰载机系统",
+     "sysType": "무기",
+     "weapons": []
+    },
+    {
+     "label": "B1",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8090107",
+     "sysName": "综合防空系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27807,11 +29052,12 @@
      ]
     },
     {
-     "label": "A",
-     "mod": false,
-     "slot": "",
+     "label": "B2",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8090108",
+     "sysName": "反导拦截系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27836,11 +29082,12 @@
      ]
     },
     {
-     "label": "B",
-     "mod": false,
-     "slot": "",
+     "label": "B3",
+     "mod": true,
+     "slot": "B",
      "sysHp": 26000,
      "gsys": "8090109",
+     "sysName": "投射武器系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27868,53 +29115,24 @@
      ]
     },
     {
-     "label": "C",
-     "mod": false,
-     "slot": "",
-     "sysHp": 26000,
-     "gsys": "8090104",
+     "label": "C1",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24500,
+     "gsys": "8090110",
+     "sysName": "协同运作附加系统",
      "sysType": "무기",
-     "weapons": [
-      {
-       "name": "“雷火之辉”特种作战无人艇坞舱",
-       "ship": {
-        "type": "energy",
-        "damage": 100.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 3.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 65,
-        "hitC": 95,
-        "hitS": 95,
-        "hitM": 95,
-        "hitL": 100
-       },
-       "aa": {
-        "type": "energy",
-        "damage": 100.0,
-        "weapons": 1,
-        "attacks": 4,
-        "cooldown": 12.0,
-        "duration": 3.0,
-        "roundtrip": 0,
-        "coop": 100,
-        "wk": "무인기",
-        "lock": 8.0,
-        "prio": "전투기,호위정,무인기 > 호위함,구축함 > 순양함,전투순양함,지원함,전투함,항공모함",
-        "hitF": 65,
-        "hitC": 95,
-        "hitS": 95,
-        "hitM": 95,
-        "hitL": 100
-       }
-      }
-     ]
+     "weapons": []
+    },
+    {
+     "label": "C2",
+     "mod": true,
+     "slot": "C",
+     "sysHp": 24500,
+     "gsys": "8090111",
+     "sysName": "火控校准附加系统",
+     "sysType": "무기",
+     "weapons": []
     }
    ],
    "def": {
@@ -27940,10 +29158,10 @@
     "energySysHp": 26000,
     "hangarSysHp": 26000
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   },
   {
-   "id": "37f78f3f-85eb-40df-aa1b-15560dd9c6b5",
+   "id": "0ecebdf9-8d2e-45ef-925d-ab1a862f2774",
    "name": "솔라 웨일급-TE 무인기 항공모함",
    "kind": "항공모함",
    "squad": "1",
@@ -27956,6 +29174,7 @@
      "slot": "",
      "sysHp": 27000,
      "gsys": "8820104",
+     "sysName": "反舰火炮系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -27986,6 +29205,7 @@
      "slot": "",
      "sysHp": 24750,
      "gsys": "8820102",
+     "sysName": "无人机支援系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -28033,6 +29253,7 @@
      "slot": "",
      "sysHp": 24750,
      "gsys": "8820103",
+     "sysName": "“毒刺”综合无人机系统",
      "sysType": "무기",
      "weapons": [
       {
@@ -28096,7 +29317,7 @@
     "energySysHp": 25200,
     "hangarSysHp": 24750
    },
-   "updatedAt": 1797237135495
+   "updatedAt": 1797237721212
   }
  ],
  "comparisons": [],

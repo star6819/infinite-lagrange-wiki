@@ -50,8 +50,8 @@ textarea{width:100%;min-height:92px;border:1px solid #d0d5dd;border-radius:10px;
 
 <section id="graph" class="view hidden">
 <div class="panel"><h2 id="gTitle">DPM 그래프</h2>
-<div class="grid"><div><label>공격 대상</label><select id="target"><option value="ship">대함 DPM</option><option value="aa">대공 DPM</option></select></div><div><label>가로축</label><select id="axis"><option value="shield">실드치 (0~100%)</option><option value="armor">장갑 수치 (0~1000)</option></select></div><div><label id="fixLabel">고정 장갑 수치</label><input id="fixV" type="number" min="0" step="any" value="0"></div></div>
-<p class="note">에너지 대미지 무기는 실드치, 실탄 대미지 무기는 장갑을 적용해요. 가로축이 아닌 쪽은 고정값으로 계산합니다.</p></div>
+<div class="grid"><div><label>공격 대상</label><select id="target"><option value="ship">대함 DPM</option><option value="aa">대공 DPM</option></select></div><div><label>가로축</label><select id="axis"><option value="shield">실드치 (0~100%)</option><option value="armor">장갑 수치 (0~1000)</option></select></div><div><label id="fixLabel">고정 장갑 수치</label><input id="fixV" type="number" min="0" step="any" value="0"></div><div><label>명중률 반영 (상대 함종)</label><select id="hitCls"><option value="">반영 안 함 (100% 명중)</option><option value="hitS">소형 (호위함·구축함)</option><option value="hitM">중형 (순양함)</option><option value="hitL">대형 (전투순양함 이상)</option><option value="hitF">전투기</option><option value="hitC">호위정</option></select></div></div>
+<p class="note">에너지 대미지 무기는 실드치, 실탄 대미지 무기는 장갑을 적용해요. 가로축이 아닌 쪽은 고정값으로 계산합니다. 명중률을 반영하면 무기마다 입력된 상대 함종별 기본 명중률을 곱하고(입력이 없으면 100%), 대공 보정 대신 명중률을 써요.</p></div>
 <div class="panel"><h3>그래프에 함선 추가</h3>
 <div class="grid3"><div><label>분류</label><select id="addKind"></select></div><div><label>함선 / 함재기</label><select id="addShip"></select></div><div id="addVarBox"><label>변형</label><select id="addVar"></select></div></div>
 <div class="actions"><button class="primary" id="addLine">+ 이 함선 그래프에 추가</button></div><p class="note" id="addMsg"></p></div>
@@ -69,7 +69,7 @@ textarea{width:100%;min-height:92px;border:1px solid #d0d5dd;border-radius:10px;
 <div class="actions"><button class="primary" id="ghPush">공용 데이터로 GitHub에 저장</button><button id="ghReload">공용 데이터 다시 불러오기</button></div><p class="note" id="ghMsg"></p></details>
 </section>
 <section id="sim" class="view hidden"><div id="simRoot"></div></section>
-<p class="note">계산식: 시스템별 [무기별 단발 대미지×(1+대미지 증가) → 방어 적용 → ×무기 수×공격 횟수×60 ÷ (쿨타임×(1−n)+지속시간×(1−n)+max(1,왕복시간×(1−n))) ×방공 협약 효율(대공만)]을 사용 중인 시스템의 무기끼리(선택한 공격 대상 모드만) 합산하고, 전투기는 편대 수를 곱합니다. 대공 DPM은 마지막에 분류별 대공 보정을 곱합니다(함선류 ×15%, 전투기·호위정 ×60%). 최종 DPM은 소수점을 버립니다. 자체 버프와 모함 버프는 같은 항목끼리 합산합니다. 명중·회피·요격은 포함하지 않습니다.</p>
+<p class="note">계산식: 시스템별 [무기별 단발 대미지×(1+대미지 증가) → 방어 적용 → ×무기 수×공격 횟수×60 ÷ (쿨타임×(1−n)+지속시간×(1−n)+max(1,왕복시간×(1−n))) ×방공 협약 효율(대공만)]을 사용 중인 시스템의 무기끼리(선택한 공격 대상 모드만) 합산하고, 전투기는 편대 수를 곱합니다. 대공 DPM은 마지막에 분류별 대공 보정을 곱합니다(함선류 ×15%, 전투기·호위정 ×60%). 최종 DPM은 소수점을 버립니다. 자체 버프와 모함 버프는 같은 항목끼리 합산합니다. 명중률은 그래프에서 상대 함종을 고르면 반영되고(이때 대공 보정 대신 명중률 사용), 회피·요격은 시뮬레이터에서 계산합니다.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id),N=v=>Math.max(0,Number(v)||0);
@@ -91,7 +91,7 @@ const normShip=s=>{(s.systems||[]).forEach(normSys);(s.variants||[]).forEach(v=>
 function migrate(r){return normShip({id:r.id||uid(),name:r.name||'',kind:r.kind==='함선'?'전투함':(r.kind||'전투함'),squad:r.squad||1,rating:r.evaluation||r.rating||'',desc:r.description||r.desc||'',updatedAt:r.updatedAt||0,systems:[{label:'M',mod:false,slot:'',type:r.type||'energy',attack:r.attack||'ship',damage:r.damage??100,weapons:r.weapons??1,attacks:r.attacks??1,cooldown:r.cooldown??10,duration:r.duration??0,roundtrip:r.roundtrip??0,coop:r.coop??100}]})}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&o.ships)return{ships:o.ships.map(normShip),comparisons:o.comparisons||[],fleets:o.fleets||[],deleted:o.deleted||[]}}catch{}
  try{return{ships:JSON.parse(localStorage.getItem('dpmGraphRecords')||'[]').map(migrate),comparisons:[],fleets:[],deleted:[]}}catch{return{ships:[],comparisons:[],fleets:[],deleted:[]}}}
-const S=loadLocal();S.deleted=S.deleted||[];S.fleets=S.fleets||[];let vi=0,draft=null,lines=[],axis='shield',target='ship',fixV=0,probeX=null;
+const S=loadLocal();S.deleted=S.deleted||[];S.fleets=S.fleets||[];let vi=0,draft=null,lines=[],axis='shield',target='ship',fixV=0,probeX=null,hitCls='';
 function persist(){const o={deleted:S.deleted};COLS.forEach(c=>o[c]=S[c].filter(r=>{const q=SH[c].get(r.id);return !q||(r.updatedAt||0)>(q.updatedAt||0)}));try{localStorage.setItem(LK,JSON.stringify(o))}catch{}}
 function put(col,o){o.updatedAt=Date.now();const i=S[col].findIndex(x=>x.id===o.id);if(i<0)S[col].push(o);else S[col][i]=o;persist()}
 function drop(col,id){S[col]=S[col].filter(x=>x.id!==id);S.deleted=S.deleted.filter(d=>!(d.c===col&&d.id===id));S.deleted.push({c:col,id,t:Date.now()});persist()}
@@ -113,10 +113,11 @@ function used(sh,l){const pick=l.pick||{},off=l.off||{},list=sysOf(sh,l)||[];ret
 function modeDpm(m,b,sh,ar){const raw=N(m.damage)*(1+b.d/100),def=m.type==='energy'?sh:ar;
  const hit=m.type==='energy'?raw*(1-Math.min(100,def)/100):Math.max(raw-def,raw*.1);
  const cd=Math.max(.01,N(m.cooldown)*(1-b.c/100)),du=Math.max(0,N(m.duration)*(1-b.u/100));let rt=N(m.roundtrip)||N(m.out)+N(m.inb);rt=rt>0?Math.max(1,rt*(1-b.r/100)):0;
- return hit*N(m.weapons)*N(m.attacks)*60/(cd+du+rt)*(target==='aa'?N(m.coop)/100:1)}
+ const hc=hitCls&&m[hitCls]!==undefined&&m[hitCls]!==''?Math.min(100,N(m[hitCls]))/100:1;
+ return hit*hc*N(m.weapons)*N(m.attacks)*60/(cd+du+rt)*(target==='aa'?N(m.coop)/100:1)}
 const AA_RATE={'전투기':.6,'호위정':.6};const aaRate=k=>AA_RATE[k]??.15;
 function shipDpm(sh,l,b,x){const e=axis==='shield'?x:fixV,a=axis==='armor'?x:fixV,sq=sh.kind==='전투기'?Math.max(1,N(sh.squad)):1;let t=0;
- used(sh,l).forEach(s=>{const x=(l.sysBuff||{})[s.label],bb=x?{d:b.d+N(x.d),c:b.c+N(x.c),u:b.u+N(x.u),r:b.r+N(x.r)}:b;(s.weapons||[]).forEach(w=>{const m=w[target];if(m)t+=modeDpm(m,bb,e,a)})});return Math.floor(t*sq*(target==='aa'?aaRate(sh.kind):1)+1e-7)}
+ used(sh,l).forEach(s=>{const x=(l.sysBuff||{})[s.label],bb=x?{d:b.d+N(x.d),c:b.c+N(x.c),u:b.u+N(x.u),r:b.r+N(x.r)}:b;(s.weapons||[]).forEach(w=>{const m=w[target];if(m)t+=modeDpm(m,bb,e,a)})});return Math.floor(t*sq*(target==='aa'&&!hitCls?aaRate(sh.kind):1)+1e-7)}
 /* 위키 */
 function renderShips(){const q=$('q').value.trim().toLowerCase(),k=$('fk').value;
  const a=S.ships.filter(s=>(!k||s.kind===k)&&(!q||String(s.name).toLowerCase().includes(q))).sort(byName);
@@ -126,7 +127,7 @@ function newSys(mod,list){const u=new Set(list.map(x=>x.label));let label;if(mod
 function modeHTML(m,i,j,k){const a=`data-si="${i}" data-wi="${j}" data-m="${k}"`,f=(key,l)=>`<div><label>${l}</label><input ${a} data-k="${key}" type="number" step="any" min="0" value="${esc(m[key])}"></div>`;
  return `<div class="group" style="margin-top:8px"><h3>${k==='ship'?'대함 설정':'대공 설정'}</h3><div class="grid"><div><label>대미지 유형</label><select ${a} data-k="type"><option value="energy" ${m.type==='energy'?'selected':''}>에너지 대미지</option><option value="physical" ${m.type==='physical'?'selected':''}>실탄 대미지</option></select></div>${f('damage','단발 대미지')}${f('weapons','무기 수')}${f('attacks','공격 횟수')}${f('cooldown','쿨타임 (초)')}${f('duration','지속시간 (초)')}${f('roundtrip','왕복시간 (초)')}${k==='aa'?f('coop','방공 협약 효율 (%)'):''}</div>${simModeHTML(m,a,k)}</div>`}
 function simModeHTML(m,a,k){const f=(key,l,t)=>`<div><label>${l}</label><input ${a} data-k="${key}" type="${t||'number'}" ${t?'':'step="any" min="0"'} value="${esc(m[key]??'')}"></div>`;
- return `<details style="margin-top:8px"><summary class="note"><b>시뮬레이터 설정</b> · 무기 종류, 록온, 우선순위, 명중</summary><div class="grid" style="margin-top:8px"><div><label>무기 종류</label><select ${a} data-k="wk"><option value="">미지정 (직사로 계산)</option>${WKINDS.map(x=>`<option ${m.wk===x?'selected':''}>${x}</option>`).join('')}</select></div>${f('lock','록온 시간 (초)')}${f('out','출항 시간 (초, 함재기)')}${f('inb','귀항 시간 (초, 함재기)')}${k==='aa'?f('lockEff','록온 효율 (%)'):''}${f('sysEff','시스템 공격 효율 (%)')}${f('sysCoef','시스템 대미지 계수')}${f('crit','치명타율 (%)')}${f('critDmg','치명타 추가 피해 (%)')}<div class="wide"><label>타깃 우선순위 (예: 호위함,구축함 > 호위정 > 전투기)</label><input ${a} data-k="prio" type="text" value="${esc(m.prio??'')}"></div></div><label style="margin-top:8px">기본 명중률 (%) · 비우면 100%</label><div class="grid3">${f('hitS','소형 (호위·구축)')}${f('hitM','중형 (순양)')}${f('hitL','대형')}${f('hitF','전투기')}${f('hitC','호위정')}</div></details>`}
+ return `<details style="margin-top:8px"><summary class="note"><b>시뮬레이터 설정</b> · 무기 종류, 록온, 우선순위, 치명타</summary><div class="grid" style="margin-top:8px"><div><label>무기 종류</label><select ${a} data-k="wk"><option value="">미지정 (직사로 계산)</option>${WKINDS.map(x=>`<option ${m.wk===x?'selected':''}>${x}</option>`).join('')}</select></div>${f('lock','록온 시간 (초)')}${f('out','출항 시간 (초, 함재기)')}${f('inb','귀항 시간 (초, 함재기)')}${k==='aa'?f('lockEff','록온 효율 (%)'):''}${f('sysEff','시스템 공격 효율 (%)')}${f('sysCoef','시스템 대미지 계수')}${f('crit','치명타율 (%)')}${f('critDmg','치명타 추가 피해 (%)')}<div class="wide"><label>타깃 우선순위 (예: 호위함,구축함 > 호위정 > 전투기)</label><input ${a} data-k="prio" type="text" value="${esc(m.prio??'')}"></div></div></details><label style="margin-top:8px">상대 함종별 기본 명중률 (%) · 비우면 100%</label><div class="grid3">${f('hitS','소형 (호위·구축)')}${f('hitM','중형 (순양)')}${f('hitL','대형')}${f('hitF','전투기')}${f('hitC','호위정')}</div>`}
 function weaponHTML(w,i,j){const cb=k=>`<label class="itemline" style="display:inline-flex;margin-right:16px"><input type="checkbox" data-mt="${i}:${j}:${k}" ${w[k]?'checked':''}> ${k==='ship'?'대함 사용':'대공 사용'}</label>`;
  return `<div class="item"><div class="row"><input data-si="${i}" data-wi="${j}" data-k="name" value="${esc(w.name)}" placeholder="무기 이름"><button class="danger" data-wd="${i}:${j}" style="flex:0 0 auto">무기 삭제</button></div><div style="margin-top:6px">${cb('ship')}${cb('aa')}</div>${w.ship?modeHTML(w.ship,i,j,'ship'):''}${w.aa?modeHTML(w.aa,i,j,'aa'):''}</div>`}
 function sysHTML(s,i){const f=(k,l)=>`<div><label>${l}</label><input data-si="${i}" data-k="${k}" type="text" value="${esc(s[k])}"></div>`;
@@ -205,10 +206,11 @@ function lineHTML(l,i){const sh=shipOf(l)||{systems:[]};const list=sysOf(sh,l)||
  const slots=[...new Set(list.filter(s=>s.mod).map(s=>s.slot||s.label))];
  const mods=slots.map(k=>{const ms=list.filter(s=>s.mod&&(s.slot||s.label)===k),c=l.pick[k]!==undefined?l.pick[k]:ms[0].label;return `<div><label>모듈 슬롯 ${esc(k)}</label><select data-pick="${i}" data-s="${esc(k)}">${ms.map(m=>`<option value="${esc(m.label)}" ${m.label===c?'selected':''}>${esc(m.label)}</option>`).join('')}<option value="" ${c===''?'selected':''}>사용 안 함</option></select></div>`}).join('');
  return `<div class="panel"><div class="row"><select data-sel="${i}">${opt}</select>${vsel}<button class="danger" data-rm="${i}" style="flex:0 0 auto">선 삭제</button></div><div style="margin:10px 0"><label>사용할 무기 시스템</label>${base||'<small>없음</small>'}</div>${mods?`<div class="grid" style="margin-bottom:10px">${mods}</div>`:''}<div class="grid" ${isAir(sh.kind)?'':'style="grid-template-columns:1fr"'}>${g('own',isAir(sh.kind)?'함재기 자체 버프':'함선 자체 버프')}${isAir(sh.kind)?g('car','모함 버프'):''}</div>${sbh}</div>`}
-function renderLines(){renderAdd();$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
+function renderLines(){renderAdd();$('target').value=target;$('axis').value=axis;$('fixV').value=fixV;$('hitCls').value=hitCls;$('lineList').innerHTML=lines.map(lineHTML).join('');draw()}
 $('target').onchange=e=>{target=e.target.value;draw()};
 $('axis').onchange=e=>{axis=e.target.value;draw();$('fixLabel').textContent=axis==='shield'?'고정 장갑 수치':'고정 실드치 (%)'};
 $('fixV').oninput=e=>{fixV=N(e.target.value);draw()};
+$('hitCls').onchange=e=>{hitCls=e.target.value;draw()};
 $('addLine').onclick=()=>{if(!addSel.sid){$('addMsg').textContent='위키에 함선을 먼저 등록해 주세요.';return}$('addMsg').textContent='';const l=newLine(addSel.sid);l.variant=addSel.variant||'';lines.push(l);renderLines()};
 $('lineList').oninput=e=>{const d=e.target.dataset;if(d.li!==undefined){lines[+d.li][d.g][d.k]=e.target.value;draw()}
  if(d.sb!==undefined){const l=lines[+d.sb];l.sysBuff=l.sysBuff||{};const v=l.sysBuff[d.l]=l.sysBuff[d.l]||{d:0,c:0,u:0,r:0};v[d.k]=e.target.value;draw()}};
@@ -220,7 +222,7 @@ $('lineList').onchange=e=>{const d=e.target.dataset,t=e.target;
 $('lineList').onclick=e=>{const r=e.target.dataset.rm;if(r!==undefined){lines.splice(+r,1);renderLines()}};
 function draw(){const cv=$('chart'),wp=cv.parentElement,w=wp.clientWidth-16,h=wp.clientHeight-16,dpr=window.devicePixelRatio||1;if(w<=0)return;
  cv.width=w*dpr;cv.height=h*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
- const en=axis==='shield',maxX=en?100:1000,step=en?10:100;$('gTitle').textContent=(en?'실드치':'장갑 수치')+'에 따른 '+(target==='aa'?'대공':'대함')+' DPM';
+ const en=axis==='shield',maxX=en?100:1000,step=en?10:100;$('gTitle').textContent=(en?'실드치':'장갑 수치')+'에 따른 '+(target==='aa'?'대공':'대함')+' DPM'+(hitCls?' (명중률 반영)':'');
  const ser=lines.map((l,i)=>({l,s:shipOf(l),color:colors[i%colors.length]})).filter(o=>o.s);
  ser.forEach(o=>{o.b=bsum(o.l);const b=o.b,p=[];if(b.d)p.push('대미지+'+fmt(b.d)+'%');if(b.c)p.push('쿨−'+fmt(b.c)+'%');if(b.u)p.push('지속−'+fmt(b.u)+'%');if(b.r)p.push('왕복−'+fmt(b.r)+'%');o.label=o.s.name+((o.s.variants&&o.s.variants.length)?' '+(o.l.variant||o.s.vlabel||'A')+'형':'')+' ['+used(o.s,o.l).map(x=>x.label).join('+')+']'+(p.length?' ('+p.join(' ')+')':'')+(Object.values(o.l.sysBuff||{}).some(v=>['d','c','u','r'].some(k=>N(v[k])))?' +시스템별 버프':'')});
  let maxY=1;ser.forEach(o=>{for(let x=0;x<=maxX;x+=maxX/50)maxY=Math.max(maxY,shipDpm(o.s,o.l,o.b,x))});maxY*=1.12;
@@ -238,18 +240,19 @@ $('chart').addEventListener('pointerdown',probe);$('chart').addEventListener('po
 window.addEventListener('resize',()=>{if(!$('graph').classList.contains('hidden'))draw()});
 /* 비교 세트 */
 $('saveCmp').onclick=()=>{const n=$('cmpName').value.trim();if(!n){toast('cmpMsg','세트 이름을 입력해 주세요.');return}if(!lines.length){toast('cmpMsg','저장할 선이 없어요.');return}
- put('comparisons',{id:uid(),name:n,axis,target,fixV,lines:JSON.parse(JSON.stringify(lines))});toast('cmpMsg','저장했어요. 저장·관리 탭에서 볼 수 있어요.')};
+ put('comparisons',{id:uid(),name:n,axis,target,fixV,hitCls,lines:JSON.parse(JSON.stringify(lines))});toast('cmpMsg','저장했어요. 저장·관리 탭에서 볼 수 있어요.')};
 function renderSaved(){$('cmpList').innerHTML=S.comparisons.length?S.comparisons.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(c=>`<div class="item"><b>${esc(c.name)}</b><br><small>${esc(c.lines.map(l=>{const sh=S.ships.find(s=>s.id===l.sid);if(!sh)return'(삭제된 함선)';return sh.name+((sh.variants||[]).length?' '+(l.variant||sh.vlabel||'A')+'형':'')}).join(' · '))}</small><div class="row" style="margin-top:6px"><button data-load="${esc(c.id)}">불러오기</button><button class="danger" data-del="${esc(c.id)}">삭제</button></div></div>`).join(''):'<p>저장된 비교 세트가 없어요.</p>'}
-$('cmpList').onclick=e=>{const d=e.target.dataset;if(d.load){const c=S.comparisons.find(x=>x.id===d.load);if(c){axis=c.axis||'shield';target=c.target||'ship';fixV=c.fixV||0;lines=JSON.parse(JSON.stringify(c.lines));switchTab('graph')}}if(d.del)arm(e.target,()=>{drop('comparisons',d.del);renderSaved()})};
+$('cmpList').onclick=e=>{const d=e.target.dataset;if(d.load){const c=S.comparisons.find(x=>x.id===d.load);if(c){axis=c.axis||'shield';target=c.target||'ship';fixV=c.fixV||0;hitCls=c.hitCls||'';lines=JSON.parse(JSON.stringify(c.lines));switchTab('graph')}}if(d.del)arm(e.target,()=>{drop('comparisons',d.del);renderSaved()})};
 let libSel=null;
 const TYPE={energy:'에너지',physical:'실탄'};
+const hitTxt=m=>{const k=[['hitS','소'],['hitM','중'],['hitL','대'],['hitF','전투기'],['hitC','호위정']].filter(([x])=>m[x]!==undefined&&m[x]!=='');return k.length?k.map(([x,n])=>n+' '+fmt(m[x])+'%').join(' · '):''};
 function sysTable(sys){const rows=(sys.weapons||[]).map((w,j)=>{const a=w.ship,b=w.aa;if(!a&&!b)return'';
  const pair=(f,fm)=>{const g=m=>fm?fm(m[f]):fmt(m[f]);const x=a?g(a):null,y=b?g(b):null;return x!==null&&y!==null?(x===y?x:x+' / '+y):(x!==null?x:y)};
- return `<tr><td>${esc(w.name||'무기 '+(j+1))}</td><td>${a&&b?'대함·대공':a?'대함':'대공'}</td><td>${pair('type',t=>TYPE[t]||esc(t))}</td><td>${pair('damage')}</td><td>${pair('weapons')}</td><td>${pair('attacks')}</td><td>${pair('cooldown')}</td><td>${pair('duration')}</td><td>${pair('roundtrip')}</td><td>${b?fmt(b.coop)+'%':'-'}</td><td>${pair('wk',v=>esc(v||'-'))}</td><td>${pair('lock',v=>v===undefined||v===''?'-':fmt(v))}</td><td>${pair('prio',v=>esc(v||'-'))}</td></tr>`}).join('');
- return `<div class="tblwrap"><table class="tbl"><tr><th>무기</th><th>공격</th><th>대미지 유형</th><th>단발 대미지</th><th>무기 수</th><th>공격 횟수</th><th>쿨타임(초)</th><th>지속시간(초)</th><th>왕복시간(초)</th><th>방공 협약 효율</th><th>무기 종류</th><th>록온(초)</th><th>타깃 우선순위</th></tr>${rows||'<tr><td colspan="13">등록된 무기가 없어요</td></tr>'}</table></div>`}
+ return `<tr><td>${esc(w.name||'무기 '+(j+1))}</td><td>${a&&b?'대함·대공':a?'대함':'대공'}</td><td>${pair('type',t=>TYPE[t]||esc(t))}</td><td>${pair('damage')}</td><td>${pair('weapons')}</td><td>${pair('attacks')}</td><td>${pair('cooldown')}</td><td>${pair('duration')}</td><td>${pair('roundtrip')}</td><td>${b?fmt(b.coop)+'%':'-'}</td><td>${pair('wk',v=>esc(v||'-'))}</td><td>${pair('lock',v=>v===undefined||v===''?'-':fmt(v))}</td><td>${pair('prio',v=>esc(v||'-'))}</td><td style="text-align:left">${[a,b].filter(Boolean).map(m=>hitTxt(m)).filter((x,i,A)=>A.indexOf(x)===i).join(' / ')||'-'}</td></tr>`}).join('');
+ return `<div class="tblwrap"><table class="tbl"><tr><th>무기</th><th>공격</th><th>대미지 유형</th><th>단발 대미지</th><th>무기 수</th><th>공격 횟수</th><th>쿨타임(초)</th><th>지속시간(초)</th><th>왕복시간(초)</th><th>방공 협약 효율</th><th>무기 종류</th><th>록온(초)</th><th>타깃 우선순위</th><th>명중률 (소·중·대·전투기·호위정)</th></tr>${rows||'<tr><td colspan="14">등록된 무기가 없어요</td></tr>'}</table></div>`}
 function sysBlocks(list){let h='';const slots=[];
  list.forEach(sy=>{if(sy.mod){const k=sy.slot||sy.label;if(!slots.includes(k))slots.push(k)}});
- const sh2=sy=>sy.sysHp?` <span class="badge">${esc(sy.sysType||'')} 시스템 체력 ${fmt(sy.sysHp)}</span>`:'';
+ const sh2=sy=>(sy.sysName?` <span class="note">${esc(sy.sysName)}</span>`:'')+(sy.sysHp?` <span class="badge">${esc(sy.sysType||'')} 시스템 체력 ${fmt(sy.sysHp)}</span>`:'');
  list.filter(sy=>!sy.mod).forEach(sy=>{h+=`<h3 class="libhd">시스템 ${esc(sy.label)}${sh2(sy)}</h3>`+sysTable(sy)});
  slots.forEach(k=>{const ms=list.filter(x=>x.mod&&(x.slot||x.label)===k);h+=`<h3 class="libhd">모듈 슬롯 ${esc(k)}${ms.length>1?' (교체 가능: '+esc(ms.map(m=>m.label).join(' / '))+')':''}</h3>`;
   ms.forEach(m=>{h+=`<p class="note" style="margin:8px 0 0"><b>모듈 ${esc(m.label)}</b>${sh2(m)}</p>`+sysTable(m)})});
@@ -266,7 +269,7 @@ function renderLibView(sh){$('libListBox').classList.add('hidden');const v=$('li
  const dt=d=>{d=d||{};const it=[['role','역할'],['co','회사'],['hp','체력'],['armor','장갑'],['shield','실드(%)'],['evade','회피(%)'],['row','열'],['techRow','테크 열'],['airType','함재기 방식'],['icpt','요격률(%)'],['icptScope','요격 범위'],['armorSysHp','장갑 시스템'],['powerSysHp','동력 시스템'],['cmdSysHp','지휘 시스템'],['energySysHp','에너지 시스템'],['hangarSysHp','격납고 시스템']].filter(([k])=>d[k]!==undefined&&d[k]!=='');
   if(!it.length)return'<p class="note">전투 스탯이 아직 없어요.</p>';
   const fx=(d.fx||[]).length?`<h3 class="libhd">특수 효과</h3>`+d.fx.map(f=>`<p class="note" style="margin:4px 0"><b>${esc(f.n||'')}</b> ${f.src?`<span class="badge">${esc(f.src)}</span>`:''} ${esc(window.fxText?fxText(f):'')}</p>`).join(''):'';
-  return `<div class="tblwrap"><table class="tbl"><tr>${it.map(([,n])=>`<th>${n}</th>`).join('')}</tr><tr>${it.map(([k])=>`<td>${isNaN(d[k])?esc(d[k]):fmt(d[k])}</td>`).join('')}</tr></table></div>${fx}${d.src?`<p class="note">출처: ${esc(d.src)}</p>`:''}`};
+  return `<div class="tblwrap"><table class="tbl"><tr>${it.map(([,n])=>`<th>${n}</th>`).join('')}</tr><tr>${it.map(([k])=>`<td>${isNaN(d[k])?esc(d[k]):fmt(d[k])}</td>`).join('')}</tr></table></div>${fx}${window.techTreeHTML?techTreeHTML(d.gid):''}${d.src?`<p class="note">출처: ${esc(d.src)}</p>`:''}`};
  const blk=x=>`<h3 class="libhd">전투 스탯</h3>${dt(x.def)}`+sysBlocks(x.systems);
  v.innerHTML=`<div class="actions" style="margin:0 0 10px"><button id="libBack" style="flex:0 0 auto">← 목록</button></div><h2>${esc(sh.name)} <span class="badge">${esc(sh.kind)}</span></h2>${sh.kind==='전투기'?`<p>편대 구성 수: <b style="color:var(--txt)">${esc(sh.squad)}</b></p>`:''}
  <h3 class="libhd">평가</h3><div class="txt">${esc(sh.rating)||'<span class="muted">평가가 없어요.</span>'}</div>
